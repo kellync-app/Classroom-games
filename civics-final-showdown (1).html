@@ -1,0 +1,455 @@
+<title>Civics Final Showdown</title>
+<meta name="claude:search" content="A Kahoot-style review game for a high school civics final on political parties, elections, Congress and the presidency, with an optional foundations and Constitution round. In class mode the teacher projects each question with four colored shape answers and a countdown, taps each team captain's answer and shows a leaderboard and podium. In solo study mode a student answers on a phone or laptop, sees an explanation after every question and retries the ones missed. Also known as a quiz show, trivia game or test review game.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a classroom game show on a projector, loud and legible from the back row
+   IDEA a quiz-show stage: navy studio, one big question card, four coloured answer buttons
+   PICTURE the question card with its four shape tiles, filling the screen; the podium at the end
+   COLOUR navy studio #0E1C38, white card, brass #E3B33C accent; answer red, blue, gold, green
+   TYPE Alfa Slab One for display + Source Sans 3 for everything read
+   LAYOUT laptop: header strip, question card, 2x2 tiles, team dock along the bottom; phone: one column */
+:root{color-scheme:dark;--bg:#0E1C38;--bg2:#16294D;--card:#FFFFFF;--ink:#14192A;--soft:#B9C4DA;--line:#2C3E66;--brass:#E3B33C;--good:#2FB36A;--bad:#E04A4A;--a0:#D7263D;--a1:#1B6FD1;--a2:#C98500;--a3:#2A8A2A;--display:"Alfa Slab One",Rockwell,Georgia,serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body,#app{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:20px/1.4 var(--body);overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.wrap{padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+.btn{border:0;border-radius:12px;padding:.7em 1.3em;font-weight:800;font-size:1.1rem;background:var(--brass);color:#1A1405;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid var(--line)}
+.btn.big{font-size:1.4rem;padding:.75em 1.6em}
+/* setup */
+.setup{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(24px,4vw,56px)}
+.setup h1{font:400 clamp(2.6rem,5.4vw,4.6rem)/1 var(--display);margin:0 0 .35em;letter-spacing:-.01em}
+.setup h1 span{display:block;color:var(--brass)}
+.lede{color:var(--soft);margin:0 0 1.4em;font-size:1.15rem;max-width:34em}
+.group{margin-bottom:1.2em}
+.group>label,.group>.lab{display:block;font-weight:800;margin-bottom:.45em}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.5em}
+.teams input{width:100%;font:inherit;font-size:1.05rem;padding:.5em .7em;border-radius:10px;border:2px solid var(--line);background:var(--bg2);color:#fff}
+.seg{display:flex;flex-wrap:wrap;gap:.4em}
+.seg button{border:2px solid var(--line);background:var(--bg2);border-radius:10px;padding:.45em .9em;font-weight:700;font-size:1rem}
+.seg button[aria-pressed=true]{background:var(--brass);border-color:var(--brass);color:#1A1405}
+.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.howto{margin-top:1.4em;color:var(--soft);font-size:1rem;line-height:1.5;max-width:36em}
+.howto b{color:#fff}
+.preview{background:var(--bg2);border-radius:22px;padding:clamp(14px,2vw,26px);box-shadow:0 0 0 2px var(--line) inset}
+.preview .qcard{font-size:clamp(1.2rem,2vw,1.8rem);min-height:0}
+.preview .tiles{margin-top:14px}
+.preview .tile{min-height:84px;font-size:clamp(1rem,1.6vw,1.35rem)}
+.preview .tile.ok{outline:5px solid #fff}
+.preview .cap{display:flex;justify-content:space-between;color:var(--soft);font-size:.95rem;margin:0 4px 10px}
+/* game */
+.game{min-height:100%;display:flex;flex-direction:column;gap:clamp(8px,1.2vh,16px);padding-block:clamp(10px,1.6vh,20px)}
+.top{display:flex;align-items:center;gap:1em;flex-wrap:wrap}
+.top .meta{font-weight:800;font-size:1.2rem}
+.top .meta small{display:block;font-weight:600;color:var(--soft);font-size:.95rem}
+.top .spacer{flex:1}
+.timer{position:relative;width:84px;height:84px;flex:none}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font:400 2rem var(--display)}
+.count{font-weight:800;font-size:1.2rem;text-align:right}
+.count small{display:block;font-weight:600;color:var(--soft);font-size:.95rem}
+.qcard{background:var(--card);color:var(--ink);border-radius:20px;padding:clamp(14px,2.4vh,30px) clamp(16px,3vw,40px);font-weight:800;font-size:clamp(1.6rem,3.3vw,3rem);line-height:1.15;text-align:center;display:grid;place-items:center;min-height:16vh;text-wrap:balance}
+.tiles{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,1.2vw,16px);min-height:0}
+.tile{display:flex;align-items:center;gap:.6em;border-radius:16px;padding:.5em .8em;font-weight:800;font-size:clamp(1.3rem,2.3vw,2.1rem);line-height:1.15;color:#fff;min-height:9vh;transition:opacity .3s,transform .3s}
+.tile .sh{flex:none;width:1.7em;height:1.7em}
+.tile .lt{flex:none;font:400 1.1em var(--display);opacity:.9}
+.tile .tx{flex:1}
+.tile .n{flex:none;font-size:.8em;background:rgba(0,0,0,.25);border-radius:999px;padding:.1em .6em}
+.c0{background:var(--a0)}.c1{background:var(--a1)}.c2{background:var(--a2)}.c3{background:var(--a3)}
+.revealed .tile.no{opacity:.28;transform:scale(.97)}
+.revealed .tile.ok{box-shadow:0 0 0 6px #fff;transform:scale(1.01)}
+.why{background:var(--bg2);border-left:6px solid var(--brass);border-radius:12px;padding:.6em 1em;font-size:clamp(1.1rem,1.7vw,1.5rem)}
+.why b{color:var(--brass)}
+.dock{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.team{background:var(--bg2);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent}
+.team.in{border-color:var(--brass)}
+.team .nm{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:1.05rem}
+.team .nm span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team .st{color:var(--soft);font-weight:700;white-space:nowrap}
+.picks{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
+.picks button{border:0;border-radius:8px;height:38px;display:grid;place-items:center;opacity:.45;font:400 1rem var(--display);color:#fff}
+.picks button svg{width:20px;height:20px}
+.picks button[aria-pressed=true]{opacity:1;box-shadow:0 0 0 3px #fff inset}
+.picks button:disabled{cursor:default}
+.gain{font-weight:800;font-size:1.15rem}
+.gain.y{color:var(--good)}.gain.n{color:var(--bad)}
+.bar{display:flex;gap:.6em;align-items:center;flex-wrap:wrap}
+.bar .spacer{flex:1}
+.hint{color:var(--soft);font-size:.95rem}
+/* leaderboard */
+.board{height:100%;display:flex;flex-direction:column;gap:14px;padding-block:clamp(16px,3vh,40px);max-width:1100px;margin:0 auto}
+.board h2,.final h2{font:400 clamp(2rem,4vw,3.4rem)/1 var(--display);margin:0}
+.board h2 small{display:block;font:600 1.1rem var(--body);color:var(--soft);margin-top:.4em}
+.ranks{display:flex;flex-direction:column;gap:10px;flex:1}
+.rk{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:center;gap:.6em;font-size:clamp(1.2rem,2vw,1.7rem);font-weight:800}
+.rk .pos{font:400 1.2em var(--display);color:var(--brass);text-align:center}
+.rk .track{position:relative;background:var(--bg2);border-radius:10px;height:2.1em;overflow:hidden}
+.rk .fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--brass) 75%,var(--bg));border-radius:10px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.rk .lbl{position:absolute;inset:0;display:flex;align-items:center;padding:0 .6em;gap:.5em;white-space:nowrap;overflow:hidden}
+.rk .lbl em{font-style:normal;font-size:.7em;color:#1A1405;background:#fff;border-radius:6px;padding:0 .35em}
+.rk .sc{font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--good);font-size:.75em}.dn{color:var(--bad);font-size:.75em}
+/* final */
+.final{min-height:100%;padding-block:clamp(16px,3vh,40px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;max-width:1300px;margin:0 auto}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:10px;margin-top:20px;height:min(52vh,440px)}
+.pd{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;text-align:center}
+.pd .who{font-weight:800;font-size:clamp(1.1rem,2vw,1.6rem);line-height:1.1;margin-bottom:.3em}
+.pd .pts{color:var(--soft);font-weight:700;margin-bottom:.4em}
+.pd .blk{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:start center;padding-top:.3em;font:400 clamp(2.2rem,4vw,3.6rem) var(--display);color:#1A1405}
+.pd.p1 .blk{height:62%;background:var(--brass)}
+.pd.p2 .blk{height:44%;background:#C9D1DE}
+.pd.p3 .blk{height:30%;background:#C98A5A}
+.rest{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.rest li{display:flex;justify-content:space-between;background:var(--bg2);border-radius:10px;padding:.35em .8em;font-weight:700}
+.missed h3{font:400 1.6rem var(--display);margin:0 0 .2em}
+.missed p.hint{margin:0 0 .8em}
+.missed ol{margin:0;padding-left:1.4em;display:grid;gap:.7em}
+.missed li{font-size:1.05rem}
+.missed li b{display:block}
+.missed li span{color:var(--brass);font-weight:700}
+.tile{border:0;width:100%;text-align:left;font-family:var(--body)}
+button.tile:not(:disabled):hover{filter:brightness(1.1)}
+button.tile:disabled{cursor:default}
+.revealed .tile.no.mine{opacity:.75;box-shadow:0 0 0 6px var(--bad)}
+.why b.y{color:var(--good)}.why b.n{color:#FF7A7A}
+.scorecard{background:var(--bg2);border-radius:20px;padding:clamp(18px,3vw,32px);margin:18px 0}
+.scorecard .big{font:400 clamp(4rem,10vw,7rem)/1 var(--display);color:var(--brass)}
+.scorecard .big span{font-size:.4em;color:var(--soft)}
+.scorecard .sub{font-weight:800;font-size:1.3rem;margin-top:.3em}
+.meter{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0}
+.meter i{display:block;height:100%;background:var(--good);border-radius:99px}
+.scorecard .hint{margin:0;font-size:1.05rem}
+.missed li{line-height:1.45}
+@media(max-width:999px){.setup{grid-template-columns:1fr}.final{grid-template-columns:1fr}}
+@media(max-width:640px){body{font-size:17px}.tiles{grid-template-columns:1fr}.tile{min-height:64px}.timer{width:64px;height:64px}.timer b{font-size:1.5rem}.dock{grid-template-columns:1fr 1fr}.podium{height:300px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="app"></div>
+
+<script>
+{
+/* ---------- question bank: written from the Units 3-4 exam topics and the review packet ---------- */
+/* a[0] is the correct answer; options are shuffled every game */
+const Q=[
+{u:3,q:"Whose feud inside George Washington's cabinet gave rise to the first political parties?",a:["Alexander Hamilton and Thomas Jefferson","George Washington and John Adams","Andrew Jackson and Henry Clay","Abraham Lincoln and Stephen Douglas"],why:"Hamilton (Treasury) and Jefferson (State) clashed over the national bank and how strong the national government should be."},
+{u:3,q:"Which party did Alexander Hamilton lead?",a:["The Federalists","The Democratic-Republicans","The Whigs","The Anti-Federalists"],why:"Hamilton's Federalists wanted a strong national government, a national bank and support for business and trade."},
+{u:3,q:"Thomas Jefferson's Democratic-Republicans mainly supported:",a:["States' rights, farmers and a limited national government","A strong national government and a national bank","High taxes to pay for a large army","Rule by a king"],why:"Jefferson's party backed farmers, states' rights and a strict reading of the Constitution."},
+{u:3,q:"It's 1796. A farmer wants a small national government and no national bank. Which party fits him best?",a:["The Democratic-Republicans","The Federalists","The Whigs","The Republicans"],why:"Limited government, states' rights and farmers = Jefferson's Democratic-Republicans."},
+{u:3,q:"The Federalists and Anti-Federalists are best described as:",a:["The first political factions, who argued over ratifying the Constitution","The first two true political parties","Two parties that formed to fight over slavery","Parties founded after the War of 1812"],why:"They were factions in the ratification debate. The first true parties came next: Federalists vs. Democratic-Republicans."},
+{u:3,q:"What were the first two TRUE political parties in the United States?",a:["Federalists and Democratic-Republicans","Federalists and Anti-Federalists","Whigs and Democrats","Democrats and Republicans"],why:"Factions first (Federalists vs. Anti-Federalists), then the first real parties: Federalists vs. Democratic-Republicans."},
+{u:3,q:"Why was the period after the War of 1812 called the “Era of Good Feelings”?",a:["One party dominated and the nation felt united","Two evenly matched parties worked together","The country paid off all of its debt","Slavery was ended nationwide"],why:"With the Federalists fading, the Democratic-Republicans stood nearly alone, so there was little party fighting."},
+{u:3,q:"What contributed most to the collapse of the Federalist Party?",a:["Its opposition to the War of 1812","Losing the Civil War","Signing the Constitution","The election of 1824"],why:"Opposing the War of 1812 made the Federalists look disloyal, and the party never recovered."},
+{u:3,q:"In the “Corrupt Bargain,” the House chose John Quincy Adams as President. Which election was it?",a:["1824","1828","1800","1860"],why:"No one won an electoral majority in 1824. The House picked Adams, who then made Henry Clay Secretary of State."},
+{u:3,q:"Who won the most popular votes in 1824 but lost the presidency when the House decided?",a:["Andrew Jackson","Henry Clay","John Quincy Adams","Thomas Jefferson"],why:"Jackson's supporters called Adams's win the “Corrupt Bargain.”"},
+{u:3,q:"Andrew Jackson finally won the presidency in which election?",a:["1828","1824","1816","1840"],why:"Four years after the Corrupt Bargain, Jackson beat John Quincy Adams in 1828."},
+{u:3,q:"What was a core belief of Jacksonian Democrats?",a:["Power for the “common man” over the wealthy elite","A strong national bank","Letting only property owners vote","Federal money for roads and canals"],why:"Jackson presented himself as the champion of ordinary people against the elite."},
+{u:3,q:"How did the donkey become the symbol of the Democratic Party?",a:["Jackson's critics called him a “jackass,” and cartoonists spread the image","Thomas Jefferson picked it to stand for hard work","It was George Washington's favorite farm animal","The party chose it in 1860 to show strength"],why:"Jackson turned the insult into a symbol, and later political cartoonists made it stick."},
+{u:3,q:"Why did critics call Andrew Jackson “King Andrew”?",a:["They said he used presidential power like a monarch","He refused to leave office after two terms","He was born in England","He asked to be crowned at his inauguration"],why:"Examples: vetoing the national bank's recharter, Indian removal and the Trail of Tears, and the spoils system."},
+{u:3,q:"Which action helped earn Andrew Jackson the nickname “King Andrew”?",a:["Vetoing the recharter of the national bank","Signing the Bill of Rights","Creating the Electoral College","Freeing enslaved people in the South"],why:"Jackson used the veto more than every president before him combined, and the bank veto was the most famous."},
+{u:3,q:"The Whig Party was formed mainly to oppose:",a:["Andrew Jackson and his use of presidential power","The spread of slavery","Immigration and Catholic influence","Ratification of the Constitution"],why:"The name came from the British Whigs, who opposed the power of the king, a jab at “King Andrew.”"},
+{u:3,q:"The Know Nothing Party mainly opposed:",a:["Immigration and Catholic influence","The abolition of slavery","Industrialization","The national bank"],why:"Members of this 1850s movement were told to answer “I know nothing” when asked about it."},
+{u:3,q:"The Republican Party was founded mainly to:",a:["Stop the spread of slavery into new territories","Limit immigration","Support a stronger national bank","Lower tariffs"],why:"Founded in 1854, the Republicans elected Abraham Lincoln, their first president, in 1860."},
+{u:3,q:"What are the two main political parties in the United States today?",a:["Democrats and Republicans","Whigs and Know Nothings","Federalists and Whigs","Libertarians and Greens"],why:"Democrats trace back to Jackson; Republicans to the anti-slavery party of the 1850s."},
+{u:3,q:"What is the minimum voting age in the United States?",a:["18","16","17","21"],why:"The 26th Amendment (1971) lowered the voting age from 21 to 18."},
+{u:3,q:"What does the “popular vote” mean?",a:["The total votes cast by citizens","The votes electors cast in December","The number of states a candidate wins","The votes cast by members of Congress"],why:"The popular vote is every citizen's ballot added together."},
+{u:3,q:"How many electoral votes are there in total?",a:["538","435","270","100"],why:"435 Representatives + 100 Senators + 3 for Washington, D.C. = 538."},
+{u:3,q:"How many electoral votes does a candidate need to win the presidency?",a:["270","538","300","218"],why:"270 is a majority of the 538 total."},
+{u:3,q:"Where does the total of 538 electoral votes come from?",a:["435 Representatives + 100 Senators + 3 for D.C.","One elector for every 600,000 people","Ten electors per state plus 38 at-large","435 Representatives + 100 Senators + 3 Cabinet members"],why:"Each state gets electors equal to its House seats plus its two Senators; D.C. gets 3."},
+{u:3,q:"What is the purpose of the Electoral College?",a:["To elect the President and Vice President","To elect members of Congress","To elect state governors","To approve the President's Cabinet"],why:"Electors from each state formally choose the President and Vice President."},
+{u:3,q:"On Election Day, citizens are technically voting for:",a:["A slate of electors pledged to a candidate","The President and Vice President directly","Delegates to the party convention","Members of the House"],why:"Your vote picks your state's electors, who then vote for President in December."},
+{u:3,q:"A candidate wins the popular vote in Texas by ONE vote. Under winner-take-all, she receives:",a:["All of Texas's electoral votes","Half of Texas's electoral votes","Electoral votes split by vote share","No electoral votes until a recount"],why:"Winner-take-all: win the state's popular vote, even by one, and you get all its electors."},
+{u:3,q:"Which two states do NOT use winner-take-all for electoral votes?",a:["Maine and Nebraska","California and Texas","Florida and Ohio","Alaska and Hawaii"],why:"Maine and Nebraska can split their electors. The other 48 states and D.C. are winner-take-all."},
+{u:3,q:"How can a candidate lose the national popular vote but still win the presidency?",a:["The President is chosen by electoral votes, not the national popular vote","Congress chooses the winner","The popular vote is counted after Inauguration Day","Only Senators vote for President"],why:"Winning many states narrowly can add up to 270 electoral votes even with fewer total votes."},
+{u:3,q:"What would it take to get rid of the Electoral College?",a:["A constitutional amendment","An executive order from the President","A majority vote in the House","A ruling from a state court"],why:"The Electoral College is in the Constitution, so only an amendment can remove it."},
+{u:3,q:"In 2000, Al Gore won the national popular vote. Who became President?",a:["George W. Bush","Al Gore","Bill Clinton","John McCain"],why:"Bush won the Electoral College 271 to 266."},
+{u:3,q:"Which state decided the 2000 presidential election?",a:["Florida","Ohio","California","Texas"],why:"Bush won Florida by just 537 votes, giving him its electoral votes and the presidency."},
+{u:3,q:"How was the 2000 election in Florida finally settled?",a:["The Supreme Court stopped the recount in Bush v. Gore","Congress voted to pick the winner","Florida held a brand-new election","Gore won after a full statewide recount"],why:"The Supreme Court's ruling ended the recount, leaving Bush ahead in Florida."},
+{u:4,q:"Which branch of government makes the laws?",a:["The legislative branch","The executive branch","The judicial branch","The military"],why:"Congress (House + Senate) is the legislative branch."},
+{u:4,q:"The President is in charge of which branch?",a:["The executive branch","The legislative branch","The judicial branch","The military branch"],why:"The executive branch carries out the laws. There is no “military branch” of government."},
+{u:4,q:"How is the number of seats each state gets in the House decided?",a:["By state population","Equally among all states","By land area","By the state's economy"],why:"More people = more Representatives. The Senate is the chamber with equal representation."},
+{u:4,q:"How many voting members are in the House of Representatives?",a:["435","100","538","270"],why:"The House has 435 voting members, divided among the states by population."},
+{u:4,q:"How many Senators are there in total?",a:["100","50","435","535"],why:"Two Senators per state × 50 states = 100."},
+{u:4,q:"How long is a term in the House of Representatives?",a:["2 years","4 years","6 years","No set term"],why:"Every House seat is up for election every two years."},
+{u:4,q:"How long is a term for a U.S. Senator?",a:["6 years","2 years","4 years","8 years"],why:"Senate terms are staggered, so about one-third of seats are up every two years."},
+{u:4,q:"What are the constitutional requirements to be a U.S. Senator?",a:["At least 30, a citizen for 9 years, lives in the state","At least 25, a citizen for 7 years, lives in the state","At least 35, born in the U.S., 14 years a resident","At least 21, a citizen, lives in the state"],why:"Senator: 30 / 9 years / state resident. House: 25 / 7 years / state resident."},
+{u:4,q:"Maya is 27, has been a citizen for 8 years and lives in her state. She can run for:",a:["The House, but not the Senate","The Senate, but not the House","Both the House and the Senate","Neither one"],why:"House needs 25 and 7 years (she qualifies). Senate needs 30 and 9 years (she doesn't yet)."},
+{u:4,q:"What happens every 10 years to representation in the House?",a:["The census is used to reapportion seats among the states","All members are replaced","Senators are redistricted","Term limits change"],why:"States that gain population can gain seats; states that lose population can lose them."},
+{u:4,q:"What is gerrymandering?",a:["Drawing district lines to favor a political party","Reapportioning seats every 10 years","Drawing districts with equal population","Holding a midterm election"],why:"Named for Elbridge Gerry, whose oddly shaped district looked like a salamander."},
+{u:4,q:"What is up for election in a midterm election?",a:["All House seats and about one-third of the Senate","Only the President","Every Senator and Representative","No federal offices"],why:"Midterms fall halfway through a President's term. Two-year House terms mean every seat is up."},
+{u:4,q:"Who is the leader of the House of Representatives?",a:["The Speaker of the House","The President pro tempore","The Vice President","The Chief Justice"],why:"The Speaker is chosen by the House members and is second in line for the presidency."},
+{u:4,q:"Who is the presiding officer of the Senate?",a:["The Vice President","The Speaker of the House","The Chief Justice","The Secretary of State"],why:"The Vice President leads the Senate and votes only to break a tie."},
+{u:4,q:"Who presides over the Senate when the Vice President is absent?",a:["The President pro tempore","The Speaker of the House","The Chief Justice","The House Majority Leader"],why:"“Pro tempore” means “for the time being.”"},
+{u:4,q:"What does a conference committee do?",a:["Works out differences between the House and Senate versions of a bill","Approves the President's appointments","Holds impeachment trials","Investigates ethics violations"],why:"Both chambers must pass the exact same bill before it goes to the President."},
+{u:4,q:"A Senator talks for 24 hours straight to keep a bill from coming to a vote. This is a:",a:["Filibuster","Veto","Rider","Quorum"],why:"A filibuster is unlimited debate used to delay or block a vote. It only happens in the Senate."},
+{u:4,q:"What is a rider?",a:["An unrelated provision attached to a bill","A bill that affects the whole nation","A committee recommendation","A temporary law for emergencies"],why:"Riders “ride along” on a bill that's likely to pass."},
+{u:4,q:"When the President rejects a bill passed by Congress, it is called a:",a:["Veto","Filibuster","Rider","Quorum"],why:"Veto is Latin for “I forbid.”"},
+{u:4,q:"How can Congress override a presidential veto?",a:["A two-thirds vote in both houses","A simple majority in the House only","A ruling from the Supreme Court","A three-fourths vote of the states"],why:"Two-thirds of the House AND two-thirds of the Senate turns the vetoed bill into law."},
+{u:4,q:"All treaties with foreign nations must be approved by:",a:["The Senate","The House of Representatives","The Supreme Court","The Cabinet"],why:"The President negotiates treaties; two-thirds of the Senate must approve them."},
+{u:4,q:"In an impeachment, which chamber brings the formal charges?",a:["The House of Representatives","The Senate","The Supreme Court","The Cabinet"],why:"The House impeaches (charges) by a majority vote."},
+{u:4,q:"Who acts as the jury during an impeachment trial?",a:["The Senate","The House of Representatives","The Supreme Court","A federal court"],why:"The Senate holds the trial; a two-thirds vote is needed to remove the official."},
+{u:4,q:"What is an executive order?",a:["A rule issued by the President that carries the weight of law","A presidential veto","A bill passed by Congress","A Supreme Court decision"],why:"Executive orders direct how the executive branch carries out the law."},
+{u:4,q:"Which clause lets Congress pass laws not specifically listed in the Constitution?",a:["The Necessary and Proper Clause","The Supremacy Clause","The Equal Protection Clause","The Commerce Clause"],why:"It's also called the “Elastic Clause” because it stretches Congress's powers."},
+{u:4,q:"What is the President's annual salary?",a:["$400,000","$250,000","$350,000","$500,000"],why:"The salary has been $400,000 a year since 2001."},
+{u:4,q:"What is the main job of the Department of Housing and Urban Development (HUD)?",a:["Ensuring fair and equal housing for all","Managing national parks","Housing military personnel","Collecting property taxes"],why:"HUD enforces fair housing laws and runs housing programs."},
+{u:4,q:"Which department was created in response to the 9/11 terrorist attacks?",a:["The Department of Homeland Security","The Department of Defense","The Department of the Interior","The Department of Transportation"],why:"Homeland Security was created in 2002 to protect the country from attacks at home."},
+{u:4,q:"Which is a check the legislative branch has on the President?",a:["The Senate approves the President's appointments","The President vetoes a bill","The President issues an executive order","The President commands the military"],why:"Other congressional checks: overriding vetoes, approving treaties, impeachment, controlling spending."},
+{u:4,q:"Which is a check the President has on Congress?",a:["Vetoing a bill","Approving treaties","Overriding a veto","Impeaching a member of Congress"],why:"The veto is the President's main check on Congress."},
+{u:4,q:"Only Congress has the power to:",a:["Declare war","Issue executive orders","Veto bills","Appoint federal judges"],why:"The President commands the military, but only Congress can declare war."},
+{u:1,q:"People give up some freedoms to a government in exchange for protection and order. What is this idea called?",a:["The social contract","The divine right of kings","Feudalism","A command economy"],why:"Thomas Hobbes helped develop social contract theory (also John Locke and Rousseau)."},
+{u:1,q:"European monarchs claimed they got their power directly from God. This belief is called:",a:["The divine right of kings","The social contract","Federalism","Legitimacy"],why:"Claiming divine right helped kings strengthen their legitimacy."},
+{u:1,q:"A ruler's legitimacy depends mainly on:",a:["The people's acceptance of the ruler's authority","The size of the ruler's army","The ruler's personal wealth","How long the ruler has lived"],why:"Legitimacy = the people accept the ruler's right to hold power."},
+{u:1,q:"Patients follow their doctor's advice. Which source of power is the doctor using?",a:["Expertise","Coercion","Formal authority","Rewards"],why:"The five sources: formal authority, expertise, coercion, rewards, persuasion."},
+{u:1,q:"The government fines or jails people who break the law. Which source of power is this?",a:["Coercion","Persuasion","Expertise","Rewards"],why:"Coercion is power that comes from the ability to punish."},
+{u:1,q:"A volunteer group gives speeches to convince people to donate. Which source of power is it using?",a:["Persuasion","Coercion","Formal authority","Expertise"],why:"Persuasion means convincing people with arguments and appeals."},
+{u:1,q:"In which system is the leader chosen by the majority party in the legislature?",a:["A parliamentary democracy","A presidential democracy","A direct democracy","An absolute monarchy"],why:"The majority party chooses a prime minister. The U.S. is a presidential democracy."},
+{u:1,q:"A government in which citizens vote directly on every law is called:",a:["A direct democracy","A representative democracy","An oligarchy","A monarchy"],why:"In a representative democracy, citizens elect people to make laws for them."},
+{u:1,q:"The United States is a representative democracy (a republic) because:",a:["Citizens elect people to make laws for them","Citizens vote on every law themselves","A king shares power with Congress","The states hold all the power"],why:"Representatives make the laws on the people's behalf."},
+{u:1,q:"In a unitary system:",a:["The central government holds most of the power","Power is split between national and state governments","Each state is fully independent","Citizens vote on every law"],why:"Federalism divides power. A unitary system concentrates it in the central government."},
+{u:1,q:"What is the oldest form of government still in use today?",a:["Monarchy","Democracy","Federalism","Oligarchy"],why:"Monarchies have existed for thousands of years and some still rule today."},
+{u:1,q:"In which type of economy does the government decide how much to produce?",a:["A command economy","A market economy","A traditional economy","A barter economy"],why:"In a command economy, central planners make production decisions."},
+{u:2,q:"What was the first governing document of the United States?",a:["The Articles of Confederation","The Constitution","The Declaration of Independence","The Bill of Rights"],why:"The Articles created a weak national government and were replaced by the Constitution."},
+{u:2,q:"Which was a major weakness of the Articles of Confederation?",a:["Congress could not collect taxes","The President had too much power","The Supreme Court was too strong","The states had too little power"],why:"Other weaknesses: no national executive or courts, couldn't regulate trade, one vote per state."},
+{u:2,q:"Which uprising by farmers over debts showed the weakness of the Articles?",a:["Shays' Rebellion","The Whiskey Rebellion","The Boston Tea Party","Nat Turner's Rebellion"],why:"The national government was too weak to respond to Shays' Rebellion, pushing leaders toward a new constitution."},
+{u:2,q:"Which plan did the large states favor at the Constitutional Convention?",a:["The Virginia Plan","The New Jersey Plan","The Three-Fifths Compromise","The Bill of Rights"],why:"The Virginia Plan based representation on population. The New Jersey Plan gave every state an equal vote."},
+{u:2,q:"What did the Great Compromise create?",a:["A two-house Congress: House by population, Senate equal for all states","A one-house Congress with equal votes","A Congress chosen by the President","A Senate based on population"],why:"It blended the Virginia Plan (population) and the New Jersey Plan (equality)."},
+{u:2,q:"Giving every state two Senators was the part of the Great Compromise that satisfied:",a:["The small states","The large states","The Southern states only","The Anti-Federalists"],why:"Small states wanted equal representation, and the Senate gave them that."},
+{u:2,q:"What did the Three-Fifths Compromise decide?",a:["How enslaved people would be counted for representation","How many Senators each state gets","How the President is elected","How amendments are ratified"],why:"Three of every five enslaved people were counted toward a state's population."},
+{u:2,q:"Which group insisted on a Bill of Rights before it would support the Constitution?",a:["The Anti-Federalists","The Federalists","The Whigs","The Know Nothings"],why:"Anti-Federalists feared a strong national government would threaten individual liberties."},
+{u:2,q:"The Bill of Rights is:",a:["The first ten amendments to the Constitution","The first governing document of the U.S.","A list of the President's powers","The agreement that created the Senate"],why:"James Madison promised it to win Virginia's ratification."},
+{u:2,q:"Which amendment reserves powers to the states?",a:["The 10th Amendment","The 1st Amendment","The 5th Amendment","The 26th Amendment"],why:"Powers not given to the national government belong to the states or the people."},
+{u:2,q:"Dividing power among the legislative, executive and judicial branches is called:",a:["Separation of powers","Federalism","Ratification","Popular sovereignty"],why:"Federalism splits power between national and state governments. Separation of powers splits it among branches."},
+{u:2,q:"Under federalism, which power belongs to the state governments?",a:["Running elections and setting up schools","Coining money","Making treaties","Declaring war"],why:"Coining money, treaties and war are national powers."}
+];
+
+const COLORS=["c0","c1","c2","c3"],LET=["A","B","C","D"];
+const SHAPES=[
+ '<svg class="sh" viewBox="0 0 40 40"><path d="M20 4 37 34H3Z" fill="#fff"/></svg>',
+ '<svg class="sh" viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="#fff"/></svg>',
+ '<svg class="sh" viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>',
+ '<svg class="sh" viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="2" fill="#fff"/></svg>'];
+const ROUNDS={exam:{label:"Exam focus: Units 3–4",units:[3,4]},found:{label:"Units 1–2",units:[1,2]},all:{label:"All four units",units:[1,2,3,4]}};
+const DEFAULT_TEAMS=["Federalists","Whigs","Bull Moose","Know Nothings","Free Soilers","Mugwumps"];
+const KEY="civics-showdown-v1";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const app=document.getElementById("app");
+
+let S=null,tick=null,last=0;
+const cfg={mode:"team",round:"exam",len:25,time:30,teams:DEFAULT_TEAMS.slice()};
+/* the link students get ends in #solo so it opens straight into study mode */
+if(location.hash==="#solo"){cfg.mode="solo";cfg.time=0;}
+
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");return s&&s.screen&&s.screen!=="final"?s:null;}catch(e){return null;}}
+function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+/* ---------- setup ---------- */
+function renderSetup(){
+  stopTimer();
+  const saved=loadSaved(),solo=cfg.mode==="solo";
+  const pool=Q.filter(q=>ROUNDS[cfg.round].units.includes(q.u)).length;
+  const times=solo?[0,20,30,45]:[20,30,45,60];
+  app.innerHTML=`<section class="setup wrap">
+  <div>
+    <h1>Civics Final<span>Showdown</span></h1>
+    <p class="lede">${solo?"Study on your own for the Principles of American Democracy final. Answer at your own pace and get a quick explanation after every question.":"Team review for the Principles of American Democracy final. Questions come from the exam topics and the review packet. Answer choices are reshuffled every game."}</p>
+    <div class="group"><span class="lab">Mode</span><div class="seg" id="mode"><button data-v="solo" aria-pressed="${solo}">Solo study</button><button data-v="team" aria-pressed="${!solo}">Class game (projector)</button></div></div>
+    ${solo?"":`<div class="group"><span class="lab">Teams (leave a box blank to drop it)</span>
+      <div class="teams">${Array.from({length:8},(_,i)=>`<input id="team${i}" aria-label="Team ${i+1} name" value="${esc(cfg.teams[i]||"")}" placeholder="Team ${i+1}" maxlength="22">`).join("")}</div></div>`}
+    <div class="group"><span class="lab">Round</span><div class="seg" id="round">${Object.entries(ROUNDS).map(([k,r])=>`<button data-v="${k}" aria-pressed="${cfg.round===k}">${r.label}</button>`).join("")}</div></div>
+    <div class="group"><span class="lab">Questions <span class="hint">(${pool} in this round)</span></span><div class="seg" id="len">${[15,25,40,0].map(n=>`<button data-v="${n}" aria-pressed="${cfg.len===n}">${n||"All "+pool}</button>`).join("")}</div></div>
+    <div class="group"><span class="lab">${solo?"Timer":"Seconds per question"}</span><div class="seg" id="time">${times.map(n=>`<button data-v="${n}" aria-pressed="${cfg.time===n}">${n?n+(solo?" sec":""):"Off"}</button>`).join("")}</div></div>
+    <div class="row">
+      <button class="btn big" id="start">${solo?"Start studying":"Start game"}</button>
+      ${saved?`<button class="btn ghost" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button>`:""}
+    </div>
+    ${solo?`<p class="howto"><b>How to study:</b> tap an answer, or press 1 to 4 on a keyboard. You'll see right away if you got it, with a short explanation. At the end you get a list of every question you missed, and you can retry just those until you've got them all. Every new game shuffles the questions and the answer choices.</p>`
+    :`<p class="howto"><b>How to play:</b> each team picks a captain. When a question appears, captains hold up 1 to 4 fingers (A = 1, B = 2, C = 3, D = 4) the moment their team agrees. Tap that team's answer in the strip at the bottom of the screen. A correct answer is worth 500 to 1,000 points, depending on how fast you logged it, plus a streak bonus. <b>Space</b> moves the game forward; <b>P</b> pauses the timer.</p>`}
+  </div>
+  <div class="preview" aria-hidden="true">
+    <div class="cap"><span>Question 7 of 25 · Unit 3</span><span>${solo?"Correct! +1,000":"4 of 6 teams in"}</span></div>
+    <div class="qcard">How many electoral votes does a candidate need to win the presidency?</div>
+    <div class="tiles">${["538","270","300","218"].map((t,k)=>`<div class="tile ${COLORS[k]} ${k===1?"ok":""}">${SHAPES[k]}<span class="lt">${LET[k]}</span><span class="tx">${t}</span></div>`).join("")}</div>
+  </div></section>`;
+  const bindSeg=(id,key,num)=>document.getElementById(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;readTeams();cfg[key]=num?+b.dataset.v:b.dataset.v;renderSetup();};
+  bindSeg("round","round");bindSeg("len","len",1);bindSeg("time","time",1);
+  document.getElementById("mode").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.v===cfg.mode)return;readTeams();cfg.mode=b.dataset.v;cfg.time=cfg.mode==="solo"?0:30;renderSetup();};
+  document.getElementById("start").onclick=()=>startGame();
+  if(saved)document.getElementById("resume").onclick=()=>{S=saved;S.paused=S.screen==="q";go();};
+}
+function readTeams(){if(!document.getElementById("team0"))return;cfg.teams=Array.from({length:8},(_,i)=>document.getElementById("team"+i).value.trim());}
+
+function startGame(retry){
+  readTeams();
+  const solo=cfg.mode==="solo";
+  let names=solo?["You"]:cfg.teams.filter(Boolean);
+  if(!solo&&names.length<2)names=DEFAULT_TEAMS.slice(0,2);
+  let order;
+  if(Array.isArray(retry))order=shuffle(retry);
+  else{const idx=shuffle(Q.map((q,i)=>i).filter(i=>ROUNDS[cfg.round].units.includes(Q[i].u)));order=cfg.len?idx.slice(0,cfg.len):idx;}
+  S={screen:"q",solo,round:cfg.round,total:cfg.time,order,i:0,
+     opts:order.map(()=>shuffle([0,1,2,3])),
+     teams:names.map(n=>({name:n,score:0,streak:0,gain:0,prevRank:0})),
+     answers:{},left:cfg.time,paused:false,results:[]};
+  go();
+}
+
+/* ---------- question + reveal ---------- */
+function go(){
+  save();
+  if(S.screen==="q"||S.screen==="reveal")renderQ();
+  else if(S.screen==="board")renderBoard();
+  else if(S.screen==="final")S.solo?renderSoloFinal():renderFinal();
+}
+function cur(){return Q[S.order[S.i]];}
+function optText(k){return cur().a[S.opts[S.i][k]];}
+function isOk(k){return S.opts[S.i][k]===0;}
+
+function renderQ(){
+  const q=cur(),rev=S.screen==="reveal",n=S.teams.length,inCount=Object.keys(S.answers).length,timed=S.total>0,me=S.teams[0];
+  const counts=[0,0,0,0];Object.values(S.answers).forEach(a=>counts[a.pick]++);
+  const okK=[0,1,2,3].find(isOk),mine=S.solo&&S.answers[0]?S.answers[0].pick:-1,lastQ=S.i+1>=S.order.length;
+  const tile=k=>{const cls=`tile ${COLORS[k]} ${rev?(isOk(k)?"ok":"no"):""} ${k===mine?"mine":""}`,inner=`${SHAPES[k]}<span class="lt">${LET[k]}</span><span class="tx">${esc(optText(k))}</span>`;
+    return S.solo?`<button class="${cls}" data-k="${k}" ${rev?"disabled":""}>${inner}</button>`:`<div class="${cls}">${inner}${rev?`<span class="n">${counts[k]}</span>`:""}</div>`;};
+  let why="";
+  if(rev&&S.solo){const got=mine===okK;why=`<div class="why"><b class="${got?"y":"n"}">${got?"Correct! +"+me.gain.toLocaleString():mine<0?"Time's up.":"Not quite."}</b> ${got?"":`The answer is <b>${LET[okK]}: ${esc(optText(okK))}</b>. `}${esc(q.why)}</div>`;}
+  else if(rev)why=`<div class="why"><b>${LET[okK]}: ${esc(optText(okK))}.</b> ${esc(q.why)}</div>`;
+  app.innerHTML=`<section class="game wrap ${rev?"revealed":""} ${S.solo?"solo":""}">
+   <div class="top">
+     <div class="meta">Question ${S.i+1} of ${S.order.length}<small>Unit ${q.u} · ${ROUNDS[S.round].label.replace("Exam focus: ","")}</small></div>
+     <div class="spacer"></div>
+     ${rev||!timed?"":`<div class="timer" title="Time left"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#2C3E66" stroke-width="9"/><circle id="ring" cx="42" cy="42" r="36" fill="none" stroke="#E3B33C" stroke-width="9" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="0"/></svg><b id="secs">${Math.ceil(S.left)}</b></div>`}
+     ${S.solo?`<div class="count">${me.score.toLocaleString()}<small>${me.streak>1?me.streak+" in a row":"points"}</small></div>`:`<div class="count">${inCount} of ${n}<small>teams in</small></div>`}
+   </div>
+   <div class="qcard">${esc(q.q)}</div>
+   <div class="tiles">${[0,1,2,3].map(tile).join("")}</div>
+   ${why}
+   ${S.solo?"":`<div class="dock">${S.teams.map((t,ti)=>{const a=S.answers[ti];return `<div class="team ${a?"in":""}">
+      <div class="nm"><span>${esc(t.name)}</span>${rev?`<span class="gain ${t.gain?"y":"n"}">${t.gain?"+"+t.gain:"+0"}</span>`:`<span class="st">${t.streak>1?t.streak+" in a row":t.score.toLocaleString()}</span>`}</div>
+      <div class="picks">${[0,1,2,3].map(k=>`<button class="${COLORS[k]}" data-t="${ti}" data-k="${k}" aria-label="${esc(t.name)} answers ${LET[k]}" aria-pressed="${a&&a.pick===k?"true":"false"}" ${rev?"disabled":""}>${LET[k]}</button>`).join("")}</div></div>`;}).join("")}</div>`}
+   <div class="bar">
+     <button class="btn ghost" id="quit">${S.solo?"Finish":"End game"}</button>
+     ${rev||!timed?"":`<button class="btn ghost" id="pause">${S.paused?"Resume timer":"Pause"}</button>`}
+     <span class="hint">${rev?"":S.solo?"Tap an answer, or press 1 to 4.":"Tap a team's letter when its captain holds up fingers. Tap again to undo."}</span>
+     <div class="spacer"></div>
+     ${rev||!S.solo?`<button class="btn big" id="next">${rev?(S.solo?(lastQ?"See my results":"Next question"):"Leaderboard"):"Reveal answer"}</button>`:""}
+   </div></section>`;
+  if(S.solo)app.querySelector(".tiles").onclick=e=>{const b=e.target.closest("button[data-k]");if(b&&!b.disabled)pick(0,+b.dataset.k);};
+  else app.querySelector(".dock").onclick=e=>{const b=e.target.closest("button[data-k]");if(b&&!b.disabled)pick(+b.dataset.t,+b.dataset.k);};
+  const nx=document.getElementById("next");if(nx){nx.onclick=primary;if(rev&&S.solo)nx.focus();}
+  document.getElementById("quit").onclick=()=>{S.screen="final";stopTimer();go();};
+  const p=document.getElementById("pause");if(p)p.onclick=togglePause;
+  if(!rev&&timed){drawTimer();if(!S.paused)startTimer();}
+}
+function pick(ti,k){
+  if(S.screen!=="q")return;
+  if(S.solo){S.answers[0]={pick:k,left:S.left};reveal();return;}
+  if(S.answers[ti]&&S.answers[ti].pick===k)delete S.answers[ti];
+  else S.answers[ti]={pick:k,left:S.left};
+  if(Object.keys(S.answers).length===S.teams.length){reveal();return;}
+  const live=S.left;renderQ();S.left=live;drawTimer();save();
+}
+function startTimer(){stopTimer();if(!S.total)return;last=performance.now();tick=setInterval(()=>{const now=performance.now();S.left=Math.max(0,S.left-(now-last)/1000);last=now;drawTimer();if(S.left<=0)reveal();},100);}
+function stopTimer(){if(tick){clearInterval(tick);tick=null;}}
+function togglePause(){if(!S.total)return;S.paused=!S.paused;if(S.paused)stopTimer();else startTimer();const p=document.getElementById("pause");if(p)p.textContent=S.paused?"Resume timer":"Pause";save();}
+function drawTimer(){const r=document.getElementById("ring"),s=document.getElementById("secs");if(!r)return;r.setAttribute("stroke-dashoffset",(226.2*(1-S.left/S.total)).toFixed(1));r.setAttribute("stroke",S.left<=5?"#E04A4A":"#E3B33C");s.textContent=Math.ceil(S.left);}
+function reveal(){
+  if(S.screen!=="q")return;
+  stopTimer();
+  const ranked=rankOrder();S.teams.forEach((t,i)=>t.prevRank=ranked.indexOf(i));
+  let right=0;
+  S.teams.forEach((t,ti)=>{const a=S.answers[ti];
+    if(a&&isOk(a.pick)){t.streak++;right++;const bonus=Math.min(100*(t.streak-1),500),speed=S.total?a.left/S.total:1;t.gain=Math.round(500+500*speed)+bonus;t.score+=t.gain;}
+    else{t.streak=0;t.gain=0;}});
+  S.results.push({qi:S.order[S.i],right,n:S.teams.length});
+  S.screen="reveal";go();
+}
+function place(ti){return 1+S.teams.filter(t=>t.score>S.teams[ti].score).length;}
+function rankOrder(){return S.teams.map((t,i)=>i).sort((a,b)=>S.teams[b].score-S.teams[a].score);}
+
+/* ---------- leaderboard ---------- */
+function renderBoard(){
+  const order=rankOrder(),max=Math.max(1,...S.teams.map(t=>t.score)),lastQ=S.i+1>=S.order.length;
+  app.innerHTML=`<section class="board wrap">
+   <h2>Leaderboard<small>After question ${S.i+1} of ${S.order.length}</small></h2>
+   <div class="ranks">${order.map((ti,r)=>{const t=S.teams[ti],mv=t.prevRank-r;return `<div class="rk"><span class="pos">${place(ti)}</span>
+     <div class="track"><div class="fill" style="width:0%" data-w="${Math.max(4,t.score/max*100)}"></div><div class="lbl">${esc(t.name)}${t.streak>1?`<em>${t.streak} in a row</em>`:""}${mv>0?`<span class="up">▲${mv}</span>`:mv<0?`<span class="dn">▼${-mv}</span>`:""}</div></div>
+     <span class="sc">${t.score.toLocaleString()}</span></div>`;}).join("")}</div>
+   <div class="bar"><button class="btn ghost" id="quit">End game</button><div class="spacer"></div><button class="btn big" id="next">${lastQ?"Final results":"Next question"}</button></div></section>`;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>app.querySelectorAll(".fill").forEach(f=>f.style.width=f.dataset.w+"%")));
+  document.getElementById("next").onclick=primary;
+  document.getElementById("quit").onclick=()=>{S.screen="final";go();};
+}
+
+/* ---------- final (class game) ---------- */
+function renderFinal(){
+  stopTimer();clearSaved();
+  const order=rankOrder(),T=i=>S.teams[order[i]];
+  const pd=(i,cls)=>order[i]===undefined?`<div class="pd"></div>`:`<div class="pd ${cls}"><div class="who">${esc(T(i).name)}</div><div class="pts">${T(i).score.toLocaleString()}</div><div class="blk">${place(order[i])}</div></div>`;
+  const missed=S.results.filter(r=>r.right/r.n<.5).sort((a,b)=>a.right/a.n-b.right/b.n).slice(0,6);
+  app.innerHTML=`<section class="final wrap">
+   <div><h2>Final results</h2>
+     <div class="podium">${pd(1,"p2")}${pd(0,"p1")}${pd(2,"p3")}</div>
+     ${order.length>3?`<ol class="rest">${order.slice(3).map(ti=>`<li><span>${place(ti)}. ${esc(S.teams[ti].name)}</span><span>${S.teams[ti].score.toLocaleString()}</span></li>`).join("")}</ol>`:""}
+     <div class="row" style="margin-top:20px"><button class="btn big" id="again">New game</button></div>
+   </div>
+   <div class="missed"><h3>Worth reviewing</h3>
+     ${S.results.length===0?`<p class="hint">No questions were played.</p>`:missed.length?`<p class="hint">Fewer than half the teams got these right.</p><ol>${missed.map(r=>`<li><b>${esc(Q[r.qi].q)}</b><span>${esc(Q[r.qi].a[0])}</span> · ${r.right} of ${r.n} teams correct</li>`).join("")}</ol>`:`<p class="hint">At least half the teams got every question right across ${S.results.length} questions.</p>`}
+   </div></section>`;
+  document.getElementById("again").onclick=()=>{S=null;renderSetup();};
+}
+
+/* ---------- final (solo study) ---------- */
+function renderSoloFinal(){
+  stopTimer();clearSaved();
+  const me=S.teams[0],n=S.results.length,right=S.results.filter(r=>r.right).length,pct=n?Math.round(right/n*100):0;
+  const missed=S.results.filter(r=>!r.right);
+  const msg=!n?"You didn't answer any questions this time.":pct>=90?"You're in great shape for the exam. Try another round to keep it fresh.":pct>=70?"Close. Go over the questions you missed, then retry them.":"Go through the missed questions with your review packet, then retry them.";
+  app.innerHTML=`<section class="final wrap">
+   <div><h2>Your results</h2>
+     <div class="scorecard"><div class="big">${right}<span> / ${n}</span></div>
+       <div class="sub">${pct}% correct · ${me.score.toLocaleString()} points</div>
+       <div class="meter"><i style="width:${pct}%"></i></div>
+       <p class="hint">${msg}</p></div>
+     <div class="row">${missed.length?`<button class="btn big" id="retry">Retry the ${missed.length} I missed</button>`:""}<button class="btn ${missed.length?"ghost":"big"}" id="again">New game</button></div>
+   </div>
+   <div class="missed"><h3>${missed.length?"Study these":n?"Perfect round":"Nothing to review yet"}</h3>
+     ${missed.length?`<ol>${missed.map(r=>`<li><b>${esc(Q[r.qi].q)}</b><span>${esc(Q[r.qi].a[0])}</span>. ${esc(Q[r.qi].why)}</li>`).join("")}</ol>`:`<p class="hint">${n?"You got every question right. Try a longer round, a different unit or turn on the timer.":"Start a new game to practice."}</p>`}
+   </div></section>`;
+  const rt=document.getElementById("retry");
+  if(rt)rt.onclick=()=>{cfg.mode="solo";cfg.round=S.round;cfg.time=S.total;startGame(missed.map(r=>r.qi));};
+  document.getElementById("again").onclick=()=>{cfg.mode="solo";S=null;renderSetup();};
+}
+
+function primary(){
+  if(!S)return;
+  if(S.screen==="q"){if(!S.solo)reveal();}
+  else if(S.screen==="reveal"){if(S.solo)advance();else{S.screen="board";go();}}
+  else if(S.screen==="board")advance();
+}
+function advance(){
+  if(S.i+1>=S.order.length)S.screen="final";
+  else{S.i++;S.answers={};S.left=S.total;S.paused=false;S.screen="q";}
+  go();
+}
+document.addEventListener("keydown",e=>{
+  if(!S||e.target.tagName==="INPUT")return;
+  if(S.solo&&S.screen==="q"&&/^[1-4]$/.test(e.key)){pick(0,+e.key-1);return;}
+  if(e.target.tagName==="BUTTON")return;
+  if(e.code==="Space"||e.key==="Enter"){e.preventDefault();primary();}
+  else if((e.key==="p"||e.key==="P")&&S.screen==="q")togglePause();
+});
+
+window.claude?.hot?.snapshot?.(()=>S?{S}:{});
+const start=data=>{if(data&&data.S&&data.S.screen){S=data.S;if(S.screen==="q")S.paused=true;go();}else renderSetup();};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
