@@ -1,5 +1,5 @@
 <title>Civics Final Showdown</title>
-<meta name="claude:search" content="A Kahoot-style review game for a high school civics final on political parties, elections, Congress and the presidency, with an optional foundations and Constitution round. In class mode the teacher projects each question with four colored shape answers and a countdown, taps each team captain's answer and shows a leaderboard and podium. In solo study mode a student answers on a phone or laptop, sees an explanation after every question and retries the ones missed. Also known as a quiz show, trivia game or test review game.">
+<meta name="claude:search" content="A Kahoot-style review game for a high school civics final on political parties, elections, Congress and the presidency, with an optional foundations and Constitution round, plus every short-answer question from the review packet and the exam. In class mode the teacher projects each question with four colored shape answers and a countdown, taps each team captain's answer and shows a leaderboard and podium. In solo study mode a student answers on a phone or laptop, sees an explanation after every question and retries the ones missed. Also known as a quiz show, trivia game or test review game.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,7 +127,53 @@ button.tile:disabled{cursor:default}
 .meter i{display:block;height:100%;background:var(--good);border-radius:99px}
 .scorecard .hint{margin:0;font-size:1.05rem}
 .missed li{line-height:1.45}
-@media(max-width:999px){.setup{grid-template-columns:1fr}.final{grid-template-columns:1fr}}
+/* short answer */
+.chipsa{display:inline-block;background:var(--brass);color:#1A1405;border-radius:999px;padding:.05em .7em;font-weight:800;font-size:.85rem;margin-left:.4em;vertical-align:.1em}
+.qcard.sa{font-size:clamp(1.5rem,2.8vw,2.6rem);min-height:0;text-align:left;place-items:start}
+.qcard.sa .pv{display:block;font:700 .55em var(--body);color:#56607A;margin-top:.35em}
+.saform{background:var(--bg2);border-radius:16px;padding:clamp(12px,1.8vw,22px) clamp(14px,2.2vw,28px);font-size:clamp(1.2rem,1.9vw,1.7rem);line-height:1.45}
+.saform .hint{font-size:1em;color:var(--soft)}
+.saform ol{margin:0;padding-left:1.4em}
+.saform .blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--soft);margin:0 .2em}
+.saform .lab2{font-weight:800;color:var(--brass);margin-right:.4em}
+.sat{width:100%;border-collapse:collapse;font-size:1em}
+.sat th,.sat td{border:2px solid var(--line);padding:.35em .6em;text-align:left;vertical-align:top}
+.sat th{color:var(--brass)}
+.sat td.e{height:1.8em}
+.sarev{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(10px,1.4vw,18px);align-items:start}
+.ansbox{background:var(--card);color:var(--ink);border-radius:18px;padding:clamp(12px,1.8vw,24px) clamp(14px,2.2vw,30px);font-size:clamp(1.2rem,1.9vw,1.75rem);line-height:1.4}
+.ansbox h3,.rub h3{margin:0 0 .4em;font:400 1.05em var(--display)}
+.ansbox h3{color:#9A6B00}
+.ansbox ul{margin:0;padding-left:1.2em;display:grid;gap:.15em}
+.ansbox .sat th,.ansbox .sat td{border-color:#D5DBE6}
+.ansbox .sat th{color:#9A6B00}
+.ansbox p{margin:0 0 .45em}
+.ansbox .lab2{font-weight:800;color:#9A6B00;margin-right:.35em}
+.rub{background:var(--bg2);border-radius:18px;padding:clamp(12px,1.8vw,22px);font-size:clamp(1.1rem,1.6vw,1.45rem);line-height:1.35}
+.rub h3{color:var(--brass)}
+.rub.big{font-size:clamp(1.35rem,2.2vw,2rem);padding:clamp(14px,2vw,28px) clamp(18px,2.6vw,36px)}
+.rub ul{margin:0;padding-left:1.2em;display:grid;gap:.3em}
+.rub ul.cols{display:block;columns:2;column-gap:2.2em}
+.rub ul.cols li{break-inside:avoid;margin-bottom:.3em}
+@media(max-width:820px){.rub ul.cols{columns:1}}
+.rub ol{margin:0;padding-left:1.3em;display:grid;gap:.35em}
+.rub label{display:flex;gap:.6em;align-items:flex-start;cursor:pointer;padding:.2em 0}
+.rub input{width:1.3em;height:1.3em;flex:none;margin-top:.1em;accent-color:var(--brass)}
+.rub .tot{margin-top:.6em;font-weight:800;color:var(--soft);font-size:.9em}
+.stepper{display:grid;grid-template-columns:38px 1fr 38px 52px;gap:5px;align-items:center}
+.stepper button{border:0;border-radius:8px;height:38px;background:var(--line);font-weight:800;font-size:1.2rem}
+.stepper button.full{background:var(--brass);color:#1A1405;font-size:.95rem}
+.stepper button.full[aria-pressed=true]{box-shadow:0 0 0 3px #fff inset}
+.stepper b{text-align:center;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.writer textarea{width:100%;min-height:170px;font:inherit;font-size:1.15rem;line-height:1.45;padding:.8em 1em;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+.writer textarea:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.yours{background:var(--bg2);border-radius:14px;padding:.7em 1em;font-size:1.1rem;white-space:pre-wrap}
+.yours b{display:block;color:var(--brass);margin-bottom:.2em}
+.missed li .sap{display:block;color:var(--soft);font-weight:400;font-size:.95em;margin-top:.15em}
+.final{align-content:start}
+.saform .row2{display:flex;align-items:flex-end;gap:.2em}
+.saform .row2 .blank{flex:1;max-width:28em}
+@media(max-width:999px){.setup{grid-template-columns:1fr}.final{grid-template-columns:1fr}.sarev{grid-template-columns:1fr}}
 @media(max-width:640px){body{font-size:17px}.tiles{grid-template-columns:1fr}.tile{min-height:64px}.timer{width:64px;height:64px}.timer b{font-size:1.5rem}.dock{grid-template-columns:1fr 1fr}.podium{height:300px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -203,6 +249,16 @@ const Q=[
 {u:4,q:"Which is a check the legislative branch has on the President?",a:["The Senate approves the President's appointments","The President vetoes a bill","The President issues an executive order","The President commands the military"],why:"Other congressional checks: overriding vetoes, approving treaties, impeachment, controlling spending."},
 {u:4,q:"Which is a check the President has on Congress?",a:["Vetoing a bill","Approving treaties","Overriding a veto","Impeaching a member of Congress"],why:"The veto is the President's main check on Congress."},
 {u:4,q:"Only Congress has the power to:",a:["Declare war","Issue executive orders","Veto bills","Appoint federal judges"],why:"The President commands the military, but only Congress can declare war."},
+{u:4,q:"Which house of Congress gives every state equal representation?",a:["The Senate","The House of Representatives","Both houses","Neither house"],why:"Every state has 2 Senators. Seats in the House are based on population."},
+{u:4,q:"How many Senators does each state have?",a:["2","1","It depends on the state's population","4"],why:"Two per state × 50 states = 100 Senators."},
+{u:4,q:"Which of these is an example of gerrymandering?",a:["Drawing district lines to split up one party's voters so they can't win seats","Moving House seats from one state to another after the census","Counting the population every 10 years","Letting House members send official mail for free"],why:"Gerrymandering draws district lines to help one party. Moving seats after the census is reapportionment."},
+{u:4,q:"The Elastic Clause is another name for the:",a:["Necessary and Proper Clause","Supremacy Clause","Commerce Clause","Equal Protection Clause"],why:"It “stretches” Congress's listed powers by letting it pass the laws needed to carry them out."},
+{u:4,q:"Thomas Jefferson believed Congress should:",a:["Use only the powers specifically listed in the Constitution","Have unlimited power","Be replaced by the state legislatures","Control the Supreme Court"],why:"Jefferson wanted a strict interpretation of Congress's powers. Hamilton wanted a broad (loose) one."},
+{u:4,q:"The President doesn't sign a bill, and Congress adjourns within 10 days. What happens?",a:["A pocket veto: the bill dies","The bill becomes law","A filibuster","A special session"],why:"If Congress is still in session after 10 days (Sundays excepted), the bill becomes law without a signature. If Congress adjourns first, it's a pocket veto."},
+{u:4,q:"Which of the following requires Senate approval?",a:["Appointing a Supreme Court justice","An executive order","An executive agreement","Sending a veto message to Congress"],why:"The Senate approves treaties and confirms judges, ambassadors and Cabinet members. Executive orders and executive agreements don't need its approval."},
+{u:4,q:"A quorum is:",a:["The minimum number of members needed to conduct business","A two-thirds majority","A vote to end debate","A temporary committee"],why:"Without a quorum, the House or Senate can't hold a vote. A vote to end debate is called cloture."},
+{u:4,q:"The War Powers Resolution was passed in order to:",a:["Limit how long the President can keep troops in combat without Congress's approval","Give the President the power to declare war","Create the Department of Defense","Let the Senate command the military"],why:"The President must notify Congress within 48 hours and bring the troops home within 60 days unless Congress approves."},
+{u:4,q:"A person born in Mexico who becomes a U.S. citizen has gone through:",a:["Naturalization","Emigration","Reapportionment","Ratification"],why:"Setting the rules for naturalization is one of Congress's expressed powers."},
 {u:1,q:"People give up some freedoms to a government in exchange for protection and order. What is this idea called?",a:["The social contract","The divine right of kings","Feudalism","A command economy"],why:"Thomas Hobbes helped develop social contract theory (also John Locke and Rousseau)."},
 {u:1,q:"European monarchs claimed they got their power directly from God. This belief is called:",a:["The divine right of kings","The social contract","Federalism","Legitimacy"],why:"Claiming divine right helped kings strengthen their legitimacy."},
 {u:1,q:"A ruler's legitimacy depends mainly on:",a:["The people's acceptance of the ruler's authority","The size of the ruler's army","The ruler's personal wealth","How long the ruler has lived"],why:"Legitimacy = the people accept the ruler's right to hold power."},
@@ -229,6 +285,60 @@ const Q=[
 {u:2,q:"Under federalism, which power belongs to the state governments?",a:["Running elections and setting up schools","Coining money","Making treaties","Declaring war"],why:"Coining money, treaties and war are national powers."}
 ];
 
+/* ---------- short answer: every question from Part 4 of the Units 3-4 review packet (p:n),
+   plus the exam's Units 1-2 short answers from the answer key. Each is worth 3 points.
+   pts = what a full-credit answer includes, from the answer key. any:true = any three of the bullets earn the 3 points ---------- */
+const SA=[
+{p:1,u:3,q:"Name the first two political parties in the United States, the leader of each, and one belief each party held.",
+ pts:["Parties: the Federalists and the Democratic-Republicans","Leaders: Alexander Hamilton (Federalists) and Thomas Jefferson (Democratic-Republicans)","One belief for each: Federalists, a strong national government, a national bank and support for business and trade; Democratic-Republicans, states' rights, a limited national government, support for farmers and a strict reading of the Constitution"]},
+{p:2,u:3,q:"Explain how the Electoral College works. Include the total number of electoral votes, the number needed to win, and how winner-take-all works.",
+ pts:["There are 538 electoral votes in total","A candidate needs 270, a majority, to win","Winner-take-all: in 48 states and D.C., the candidate who wins the state's popular vote gets all of its electoral votes (Maine and Nebraska split theirs)"]},
+{p:3,u:3,q:"Why was the Whig Party formed, why was the Republican Party formed, and what are the two major parties today?",
+ pts:["The Whigs formed to oppose Andrew Jackson and his use of presidential power (“King Andrew”)","The Republicans formed to oppose the spread of slavery into new territories","The two major parties today are the Democrats and the Republicans"]},
+{p:4,u:3,q:"Explain the election of 2000. Who were the two main candidates, which state decided the election, and how was the outcome in that state finally settled?",
+ pts:["The two main candidates were George W. Bush and Al Gore","Florida decided the election","The Supreme Court stopped the Florida recount (Bush v. Gore), so Bush won Florida and the presidency"]},
+{p:5,u:3,q:"Why did critics call Andrew Jackson “King Andrew”? Give two examples of his actions, and name the party that formed to oppose him.",
+ pts:["Critics said he used presidential power like a king","Two examples, such as vetoing the national bank's recharter, the Indian Removal Act and the Trail of Tears, or the spoils system (giving government jobs to supporters)","The Whig Party formed to oppose him"]},
+{p:6,u:3,q:"How are Electoral College electors chosen? Who is not allowed to be an elector? Why is it so difficult to get rid of the Electoral College?",
+ pts:["Each state's political parties choose slates of electors, and voters pick a slate on Election Day","Members of Congress (and other federal officeholders) can't be electors","It's in the Constitution, so getting rid of it takes a constitutional amendment ratified by three-fourths of the states"]},
+{p:7,u:4,q:"What are the constitutional requirements to be a member of the House of Representatives?",
+ pts:["At least 25 years old","A U.S. citizen for at least 7 years","A resident of the state they represent"]},
+{p:8,u:4,q:"List three of the expressed powers given to Congress in the Constitution.",hint:"Think about money, trade, war and the mail.",any:true,
+ pts:["Lay and collect taxes","Borrow money","Regulate commerce with foreign nations and among the states","Coin money","Establish post offices","Declare war","Raise and support an army and navy","Set rules for naturalization","Establish federal courts below the Supreme Court","Grant patents and copyrights"]},
+{p:9,u:4,q:"Give three examples of how the legislative and executive branches check each other's power.",any:true,
+ pts:["The President can veto bills","Congress can override a veto with a two-thirds vote","The Senate must approve treaties","The Senate must approve appointments (ambassadors, judges, Cabinet members)","The House can impeach and the Senate can remove the President","Congress controls spending (the power of the purse)","Only Congress can declare war"]},
+{p:10,u:4,q:"What are the constitutional requirements to be a U.S. Senator?",
+ pts:["At least 30 years old","A U.S. citizen for at least 9 years","A resident of the state they represent"]},
+{p:11,u:4,q:"List three of the powers denied to Congress as spelled out in the Constitution.",hint:"Look at Article I, Section 9.",any:true,
+ pts:["Suspend the writ of habeas corpus (except in rebellion or invasion)","Pass bills of attainder","Pass ex post facto laws","Tax exports from any state","Favor one state's ports over another's","Spend money without a law appropriating it","Grant titles of nobility"]},
+{p:12,u:4,q:"Describe three steps a bill takes to become a law.",hint:"Any three steps, in a sensible order.",any:true,
+ pts:["A member of Congress introduces the bill","It's sent to a committee that studies it and may change it","It's debated and voted on by the full House or Senate","It passes the other house","A conference committee settles any differences","The President signs it into law or vetoes it","Congress may override a veto with a two-thirds vote"]},
+{p:13,u:4,q:"What does the War Powers Resolution require when the President sends troops into combat? Include both time limits and what Congress must do for the troops to stay.",
+ pts:["The President must notify Congress within 48 hours","Troops must come home within 60 days (plus up to 30 more days to withdraw)","For the troops to stay, Congress must declare war or authorize the action"]},
+{p:14,u:4,q:"What was the issue in the Supreme Court case McCulloch v. Maryland? What two decisions did Chief Justice John Marshall hand down?",
+ pts:["The issue: whether Congress could create a national bank, and whether Maryland could tax it","Decision 1: Congress could create the bank using its implied powers from the Necessary and Proper Clause","Decision 2: a state cannot tax the federal government, so Maryland's tax was unconstitutional"]},
+{p:15,u:4,q:"Explain the impeachment process. What is the role of the House, what is the role of the Senate, and what vote is needed to remove an official?",
+ pts:["The House impeaches, meaning it brings formal charges, by a majority vote","The Senate holds the trial and acts as the jury","A two-thirds vote of the Senate is needed to convict and remove the official"]},
+{u:1,q:"Name three of the five sources of power and give an example of each.",hint:"Each source needs an example to earn its point.",any:true,
+ pts:["Formal authority: a police officer or principal using the power of the position","Expertise: a doctor giving medical advice","Coercion: the government fining or jailing lawbreakers","Rewards: an employer giving a raise or bonus","Persuasion: a candidate giving a speech to win votes"]},
+{u:1,q:"Compare a parliamentary democracy and a presidential democracy. How is the leader chosen in each, and which one does the United States have?",
+ pts:["Parliamentary: the prime minister is chosen by the party or coalition with a majority in the legislature","Presidential: the president is elected separately from the legislature (in the U.S., through the Electoral College)","The United States is a presidential democracy"]},
+{u:1,q:"What is the social contract theory? Name one thinker who helped develop it, and explain what people give up and what they receive in return.",
+ pts:["The idea that people agree to give up some freedoms to a government in exchange for protection and order","A thinker: Thomas Hobbes (John Locke or Jean-Jacques Rousseau also count)","People give up some freedom (the right to do whatever they want) and receive safety, order and protection of their rights"]},
+{u:2,q:"List three weaknesses of the Articles of Confederation.",any:true,
+ pts:["Congress could not collect taxes","Congress could not regulate trade between states","There was no national executive to enforce laws","There was no national court system","Each state had only one vote, regardless of size","Laws needed 9 of 13 states to pass","Amendments needed all 13 states","Congress could not raise an army"]},
+{u:2,q:"Explain the Great Compromise. What did the large states want, what did the small states want, and what was the solution?",
+ pts:["Large states wanted representation based on population (the Virginia Plan)","Small states wanted equal representation for every state (the New Jersey Plan)","The solution was a two-house Congress: the House based on population and the Senate with two Senators per state"]},
+{u:2,q:"Who were the Federalists and the Anti-Federalists, and how did the Bill of Rights help settle their disagreement?",
+ pts:["Federalists supported the new Constitution and a stronger national government","Anti-Federalists opposed it because they feared a strong national government would take away states' rights and individual liberties","Federalists promised to add a Bill of Rights protecting individual freedoms, which won enough support for ratification"]},
+{u:2,q:"What is federalism? Give one example of a power held by the national government and one held by the state governments.",
+ pts:["Federalism divides power between a national government and state governments","A national power, such as coining money, declaring war, making treaties or regulating interstate commerce","A state power, such as running elections, setting up schools, issuing licenses or creating local governments"]}
+];
+const SA_MAX=3;
+const SA_PT=300; /* game points per rubric point */
+const isSA=x=>typeof x==="string";
+const saOf=x=>SA[+x.slice(1)];
+
 const COLORS=["c0","c1","c2","c3"],LET=["A","B","C","D"];
 const SHAPES=[
  '<svg class="sh" viewBox="0 0 40 40"><path d="M20 4 37 34H3Z" fill="#fff"/></svg>',
@@ -243,7 +353,7 @@ const shuffle=arr=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Ma
 const app=document.getElementById("app");
 
 let S=null,tick=null,last=0;
-const cfg={mode:"team",round:"exam",len:25,time:30,teams:DEFAULT_TEAMS.slice()};
+const cfg={mode:"team",round:"exam",len:25,time:30,sa:"mix",teams:DEFAULT_TEAMS.slice()};
 /* the link students get ends in #solo so it opens straight into study mode */
 if(location.hash==="#solo"){cfg.mode="solo";cfg.time=0;}
 
@@ -255,24 +365,26 @@ function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
 function renderSetup(){
   stopTimer();
   const saved=loadSaved(),solo=cfg.mode==="solo";
-  const pool=Q.filter(q=>ROUNDS[cfg.round].units.includes(q.u)).length;
+  const units=ROUNDS[cfg.round].units,mcPool=Q.filter(q=>units.includes(q.u)).length,saPool=SA.filter(s=>units.includes(s.u)).length;
+  const saMode=saPool?cfg.sa:"off",pool=saMode==="only"?saPool:saMode==="off"?mcPool:mcPool+saPool;
   const times=solo?[0,20,30,45]:[20,30,45,60];
   app.innerHTML=`<section class="setup wrap">
   <div>
     <h1>Civics Final<span>Showdown</span></h1>
-    <p class="lede">${solo?"Study on your own for the Principles of American Democracy final. Answer at your own pace and get a quick explanation after every question.":"Team review for the Principles of American Democracy final. Questions come from the exam topics and the review packet. Answer choices are reshuffled every game."}</p>
+    <p class="lede">${solo?"Study on your own for the Principles of American Democracy final. Answer at your own pace, get a quick explanation after every question and practice every short-answer question.":"Team review for the Principles of American Democracy final. Questions come from the exam topics and the review packet, including every short-answer question. Answer choices are reshuffled every game."}</p>
     <div class="group"><span class="lab">Mode</span><div class="seg" id="mode"><button data-v="solo" aria-pressed="${solo}">Solo study</button><button data-v="team" aria-pressed="${!solo}">Class game (projector)</button></div></div>
     ${solo?"":`<div class="group"><span class="lab">Teams (leave a box blank to drop it)</span>
       <div class="teams">${Array.from({length:8},(_,i)=>`<input id="team${i}" aria-label="Team ${i+1} name" value="${esc(cfg.teams[i]||"")}" placeholder="Team ${i+1}" maxlength="22">`).join("")}</div></div>`}
     <div class="group"><span class="lab">Round</span><div class="seg" id="round">${Object.entries(ROUNDS).map(([k,r])=>`<button data-v="${k}" aria-pressed="${cfg.round===k}">${r.label}</button>`).join("")}</div></div>
-    <div class="group"><span class="lab">Questions <span class="hint">(${pool} in this round)</span></span><div class="seg" id="len">${[15,25,40,0].map(n=>`<button data-v="${n}" aria-pressed="${cfg.len===n}">${n||"All "+pool}</button>`).join("")}</div></div>
+    ${saPool?`<div class="group"><span class="lab">Short answer <span class="hint">(${saPool} in this round · the exam has 5, worth 3 points each)</span></span><div class="seg" id="sa">${[["mix","Mixed in"],["only","Short answer only"],["off","Multiple choice only"]].map(([k,l])=>`<button data-v="${k}" aria-pressed="${cfg.sa===k}">${l}</button>`).join("")}</div></div>`:""}
+    ${saMode==="only"?"":`<div class="group"><span class="lab">Questions <span class="hint">(${pool} in this round)</span></span><div class="seg" id="len">${[15,25,40,0].map(n=>`<button data-v="${n}" aria-pressed="${cfg.len===n}">${n||"All "+pool}</button>`).join("")}</div></div>`}
     <div class="group"><span class="lab">${solo?"Timer":"Seconds per question"}</span><div class="seg" id="time">${times.map(n=>`<button data-v="${n}" aria-pressed="${cfg.time===n}">${n?n+(solo?" sec":""):"Off"}</button>`).join("")}</div></div>
     <div class="row">
       <button class="btn big" id="start">${solo?"Start studying":"Start game"}</button>
       ${saved?`<button class="btn ghost" id="resume">Resume (question ${saved.i+1} of ${saved.order.length})</button>`:""}
     </div>
-    ${solo?`<p class="howto"><b>How to study:</b> tap an answer, or press 1 to 4 on a keyboard. You'll see right away if you got it, with a short explanation. At the end you get a list of every question you missed, and you can retry just those until you've got them all. Every new game shuffles the questions and the answer choices.</p>`
-    :`<p class="howto"><b>How to play:</b> each team picks a captain. When a question appears, captains hold up 1 to 4 fingers (A = 1, B = 2, C = 3, D = 4) the moment their team agrees. Tap that team's answer in the strip at the bottom of the screen. A correct answer is worth 500 to 1,000 points, depending on how fast you logged it, plus a streak bonus. <b>Space</b> moves the game forward; <b>P</b> pauses the timer.</p>`}
+    ${solo?`<p class="howto"><b>How to study:</b> tap an answer, or press 1 to 4 on a keyboard. You'll see right away if you got it, with a short explanation. For short-answer questions, type your answer, then check it against a list of what a full-credit answer includes. At the end you get a list of every question you missed, and you can retry just those until you've got them all. Every new game shuffles the questions and the answer choices.</p>`
+    :`<p class="howto"><b>How to play:</b> each team picks a captain. When a question appears, captains hold up 1 to 4 fingers (A = 1, B = 2, C = 3, D = 4) the moment their team agrees. Tap that team's answer in the strip at the bottom of the screen. A correct answer is worth 500 to 1,000 points, depending on how fast you logged it, plus a streak bonus. On <b>short-answer</b> questions, teams write their answer on paper or a whiteboard. After the reveal, tap how many points each team earned on the checklist (${SA_PT} game points per exam point). <b>Space</b> moves the game forward; <b>P</b> pauses the timer.</p>`}
   </div>
   <div class="preview" aria-hidden="true">
     <div class="cap"><span>Question 7 of 25 · Unit 3</span><span>${solo?"Correct! +1,000":"4 of 6 teams in"}</span></div>
@@ -280,7 +392,9 @@ function renderSetup(){
     <div class="tiles">${["538","270","300","218"].map((t,k)=>`<div class="tile ${COLORS[k]} ${k===1?"ok":""}">${SHAPES[k]}<span class="lt">${LET[k]}</span><span class="tx">${t}</span></div>`).join("")}</div>
   </div></section>`;
   const bindSeg=(id,key,num)=>document.getElementById(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;readTeams();cfg[key]=num?+b.dataset.v:b.dataset.v;renderSetup();};
-  bindSeg("round","round");bindSeg("len","len",1);bindSeg("time","time",1);
+  bindSeg("round","round");bindSeg("time","time",1);
+  if(document.getElementById("len"))bindSeg("len","len",1);
+  if(document.getElementById("sa"))bindSeg("sa","sa");
   document.getElementById("mode").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.v===cfg.mode)return;readTeams();cfg.mode=b.dataset.v;cfg.time=cfg.mode==="solo"?0:30;renderSetup();};
   document.getElementById("start").onclick=()=>startGame();
   if(saved)document.getElementById("resume").onclick=()=>{S=saved;S.paused=S.screen==="q";go();};
@@ -294,13 +408,33 @@ function startGame(retry){
   if(!solo&&names.length<2)names=DEFAULT_TEAMS.slice(0,2);
   let order;
   if(Array.isArray(retry))order=shuffle(retry);
-  else{const idx=shuffle(Q.map((q,i)=>i).filter(i=>ROUNDS[cfg.round].units.includes(Q[i].u)));order=cfg.len?idx.slice(0,cfg.len):idx;}
+  else order=buildOrder();
+  if(!order.length)order=buildOrder("off");
   S={screen:"q",solo,round:cfg.round,total:cfg.time,order,i:0,
      opts:order.map(()=>shuffle([0,1,2,3])),
      teams:names.map(n=>({name:n,score:0,streak:0,gain:0,prevRank:0})),
-     answers:{},left:cfg.time,paused:false,results:[]};
+     answers:{},left:0,paused:false,results:[],draft:"",checks:[],graded:false};
+  S.left=dur();
   go();
 }
+
+/* mixes the short-answer questions evenly through the multiple-choice ones */
+function buildOrder(force){
+  const units=ROUNDS[cfg.round].units;
+  const M=shuffle(Q.map((q,i)=>i).filter(i=>units.includes(Q[i].u)));
+  const F=shuffle(SA.map((s,i)=>"s"+i).filter(k=>units.includes(saOf(k).u)));
+  const mode=force||(F.length?cfg.sa:"off");
+  if(mode==="only")return F;
+  if(mode==="off")return cfg.len?M.slice(0,cfg.len):M;
+  const n=cfg.len||M.length+F.length;
+  const nf=Math.min(F.length,Math.max(1,Math.round(n*.2))),nm=Math.min(M.length,n-nf);
+  const mc=M.slice(0,nm),fr=F.slice(0,nf),out=[],gap=(nm+nf)/nf;
+  let fi=0;
+  for(let k=0;k<nm+nf;k++){if(fi<nf&&k>=Math.round(gap*(fi+.5)))out.push(fr[fi++]);else out.push(mc.length?mc.shift():fr[fi++]);}
+  return out;
+}
+/* seconds for the current question: short answers get triple time in class, and no timer in solo study */
+function dur(){const k=S.order[S.i];return isSA(k)?(S.solo?0:S.total*3):S.total;}
 
 /* ---------- question + reveal ---------- */
 function go(){
@@ -309,12 +443,13 @@ function go(){
   else if(S.screen==="board")renderBoard();
   else if(S.screen==="final")S.solo?renderSoloFinal():renderFinal();
 }
-function cur(){return Q[S.order[S.i]];}
+function cur(){const k=S.order[S.i];return isSA(k)?saOf(k):Q[k];}
 function optText(k){return cur().a[S.opts[S.i][k]];}
 function isOk(k){return S.opts[S.i][k]===0;}
 
 function renderQ(){
-  const q=cur(),rev=S.screen==="reveal",n=S.teams.length,inCount=Object.keys(S.answers).length,timed=S.total>0,me=S.teams[0];
+  if(isSA(S.order[S.i]))return renderSA();
+  const q=cur(),rev=S.screen==="reveal",n=S.teams.length,inCount=Object.keys(S.answers).length,timed=dur()>0,me=S.teams[0];
   const counts=[0,0,0,0];Object.values(S.answers).forEach(a=>counts[a.pick]++);
   const okK=[0,1,2,3].find(isOk),mine=S.solo&&S.answers[0]?S.answers[0].pick:-1,lastQ=S.i+1>=S.order.length;
   const tile=k=>{const cls=`tile ${COLORS[k]} ${rev?(isOk(k)?"ok":"no"):""} ${k===mine?"mine":""}`,inner=`${SHAPES[k]}<span class="lt">${LET[k]}</span><span class="tx">${esc(optText(k))}</span>`;
@@ -350,21 +485,22 @@ function renderQ(){
   if(!rev&&timed){drawTimer();if(!S.paused)startTimer();}
 }
 function pick(ti,k){
-  if(S.screen!=="q")return;
+  if(S.screen!=="q"||isSA(S.order[S.i]))return;
   if(S.solo){S.answers[0]={pick:k,left:S.left};reveal();return;}
   if(S.answers[ti]&&S.answers[ti].pick===k)delete S.answers[ti];
   else S.answers[ti]={pick:k,left:S.left};
   if(Object.keys(S.answers).length===S.teams.length){reveal();return;}
   const live=S.left;renderQ();S.left=live;drawTimer();save();
 }
-function startTimer(){stopTimer();if(!S.total)return;last=performance.now();tick=setInterval(()=>{const now=performance.now();S.left=Math.max(0,S.left-(now-last)/1000);last=now;drawTimer();if(S.left<=0)reveal();},100);}
+function startTimer(){stopTimer();if(!dur())return;last=performance.now();tick=setInterval(()=>{const now=performance.now();S.left=Math.max(0,S.left-(now-last)/1000);last=now;drawTimer();if(S.left<=0)reveal();},100);}
 function stopTimer(){if(tick){clearInterval(tick);tick=null;}}
-function togglePause(){if(!S.total)return;S.paused=!S.paused;if(S.paused)stopTimer();else startTimer();const p=document.getElementById("pause");if(p)p.textContent=S.paused?"Resume timer":"Pause";save();}
-function drawTimer(){const r=document.getElementById("ring"),s=document.getElementById("secs");if(!r)return;r.setAttribute("stroke-dashoffset",(226.2*(1-S.left/S.total)).toFixed(1));r.setAttribute("stroke",S.left<=5?"#E04A4A":"#E3B33C");s.textContent=Math.ceil(S.left);}
+function togglePause(){if(!dur())return;S.paused=!S.paused;if(S.paused)stopTimer();else startTimer();const p=document.getElementById("pause");if(p)p.textContent=S.paused?"Resume timer":"Pause";save();}
+function drawTimer(){const r=document.getElementById("ring"),s=document.getElementById("secs");if(!r)return;r.setAttribute("stroke-dashoffset",(226.2*(1-S.left/dur())).toFixed(1));r.setAttribute("stroke",S.left<=5?"#E04A4A":"#E3B33C");s.textContent=Math.ceil(S.left);}
 function reveal(){
   if(S.screen!=="q")return;
   stopTimer();
   const ranked=rankOrder();S.teams.forEach((t,i)=>t.prevRank=ranked.indexOf(i));
+  if(isSA(S.order[S.i])){S.teams.forEach(t=>t.gain=0);S.answers={};S.screen="reveal";go();return;}
   let right=0;
   S.teams.forEach((t,ti)=>{const a=S.answers[ti];
     if(a&&isOk(a.pick)){t.streak++;right++;const bonus=Math.min(100*(t.streak-1),500),speed=S.total?a.left/S.total:1;t.gain=Math.round(500+500*speed)+bonus;t.score+=t.gain;}
@@ -374,6 +510,83 @@ function reveal(){
 }
 function place(ti){return 1+S.teams.filter(t=>t.score>S.teams[ti].score).length;}
 function rankOrder(){return S.teams.map((t,i)=>i).sort((a,b)=>S.teams[b].score-S.teams[a].score);}
+
+/* ---------- short answer ---------- */
+const saLabel=s=>s.p?`Review packet #${s.p}`:"From the exam";
+const saHead=s=>s.any?"A full-credit answer includes any three of these:":"A full-credit answer includes:";
+function saPlain(s){return (s.any?"Any three of: ":"")+s.pts.join("; ")+".";}
+function saTop(s,right){
+  const timed=dur()>0&&S.screen==="q",me=S.teams[0];
+  return `<div class="top">
+     <div class="meta">Question ${S.i+1} of ${S.order.length}<span class="chipsa">Short answer</span><small>${saLabel(s)} · Unit ${s.u} · ${SA_MAX} points</small></div>
+     <div class="spacer"></div>
+     ${timed?`<div class="timer" title="Time left"><svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="36" fill="none" stroke="#2C3E66" stroke-width="9"/><circle id="ring" cx="42" cy="42" r="36" fill="none" stroke="#E3B33C" stroke-width="9" stroke-linecap="round" stroke-dasharray="226.2" stroke-dashoffset="0"/></svg><b id="secs">${Math.ceil(S.left)}</b></div>`:""}
+     ${S.solo?`<div class="count">${me.score.toLocaleString()}<small>${me.streak>1?me.streak+" in a row":"points"}</small></div>`:(right||"")}
+   </div>
+   <div class="qcard sa">${esc(s.q)}</div>
+   ${s.hint&&!(S.screen==="reveal")?`<div class="saform"><span class="hint">Hint: ${esc(s.hint)}</span></div>`:""}`;
+}
+function renderSA(){
+  const s=cur(),rev=S.screen==="reveal";
+  if(S.solo)return renderSoloSA(s,rev,S.i+1>=S.order.length);
+  const timed=dur()>0,pts=ti=>S.answers[ti]?S.answers[ti].pts:0;
+  app.innerHTML=`<section class="game wrap ${rev?"revealed":""}">
+   ${saTop(s,`<div class="count">${rev?"Score it":"Write it"}<small>${rev?"tap each team's points":"on paper or a whiteboard"}</small></div>`)}
+   ${rev?`<div class="rub big"><h3>${saHead(s)}</h3><ul class="${s.pts.length>5?"cols":""}">${s.pts.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><div class="tot">1 point each · ${SA_MAX} points total</div></div>`:""}
+   <div class="dock">${S.teams.map((t,ti)=>`<div class="team ${rev&&pts(ti)?"in":""}">
+      <div class="nm"><span>${esc(t.name)}</span>${rev?`<span class="gain ${pts(ti)?"y":"n"}">+${(pts(ti)*SA_PT).toLocaleString()}</span>`:`<span class="st">${t.score.toLocaleString()}</span>`}</div>
+      ${rev?`<div class="stepper"><button data-t="${ti}" data-d="-1" aria-label="${esc(t.name)}: one point fewer">−</button><b>${pts(ti)} / ${SA_MAX}</b><button data-t="${ti}" data-d="1" aria-label="${esc(t.name)}: one point more">+</button><button class="full" data-t="${ti}" data-d="full" aria-pressed="${pts(ti)===SA_MAX}">All</button></div>`:""}</div>`).join("")}</div>
+   <div class="bar">
+     <button class="btn ghost" id="quit">End game</button>
+     ${rev||!timed?"":`<button class="btn ghost" id="pause">${S.paused?"Resume timer":"Pause"}</button>`}
+     <span class="hint">${rev?"Tap + or All for each team, then show the leaderboard.":"Teams write their answers. Reveal when everyone is done."}</span>
+     <div class="spacer"></div>
+     <button class="btn big" id="next">${rev?"Leaderboard":"Reveal answer"}</button>
+   </div></section>`;
+  if(rev)app.querySelector(".dock").onclick=e=>{const b=e.target.closest("button[data-d]");if(!b)return;const ti=+b.dataset.t,d=b.dataset.d,v=pts(ti);
+    S.answers[ti]={pts:d==="full"?(v===SA_MAX?0:SA_MAX):Math.max(0,Math.min(SA_MAX,v+ +d))};renderSA();save();};
+  document.getElementById("next").onclick=primary;
+  document.getElementById("quit").onclick=()=>{S.screen="final";stopTimer();go();};
+  const p=document.getElementById("pause");if(p)p.onclick=togglePause;
+  if(!rev&&timed){drawTimer();if(!S.paused)startTimer();}
+}
+/* class game: apply the points the teacher tapped, then go to the leaderboard */
+function scoreSA(){
+  let full=0,sum=0;
+  S.teams.forEach((t,ti)=>{const p=S.answers[ti]?S.answers[ti].pts:0;sum+=p;t.gain=p*SA_PT;t.score+=t.gain;
+    if(p===SA_MAX){t.streak++;full++;}else t.streak=0;});
+  S.results.push({qi:S.order[S.i],right:full,n:S.teams.length,avg:sum/(SA_MAX*S.teams.length)});
+}
+function renderSoloSA(s,rev,lastQ){
+  const blank=!S.draft.trim(),earned=()=>Math.min(SA_MAX,S.checks.filter(Boolean).length);
+  let body,btns;
+  if(!rev){
+    body=`<div class="writer"><textarea id="ans" aria-label="Your answer" placeholder="Type your answer here. Answer every part of the question.">${esc(S.draft)}</textarea></div>`;
+    btns=`<button class="btn ghost" id="stuck">I'm stuck, show me</button><div class="spacer"></div><button class="btn big" id="check">Check my answer</button>`;
+  }else{
+    const h=earned();
+    body=`<div class="yours"><b>Your answer</b>${blank?"<i>(left blank)</i>":esc(S.draft)}</div>
+      <div class="rub"><h3>${S.graded?"Your score":blank?saHead(s):s.any?"Check each one your answer includes (any three earn full credit):":"Check each point your answer includes:"}</h3>${s.pts.map((r,k)=>`<label><input type="checkbox" data-k="${k}" ${S.checks[k]?"checked":""} ${S.graded||blank?"disabled":""}><span>${esc(r)}</span></label>`).join("")}<div class="tot">1 point each · ${SA_MAX} points total</div></div>
+      ${S.graded?`<div class="why"><b class="${h===SA_MAX?"y":"n"}">${h} of ${SA_MAX} points (+${(h*SA_PT).toLocaleString()})</b> ${h===SA_MAX?"Full credit. Nice work.":"Notice what the missing points ask for. This question goes on your study list."}</div>`:""}`;
+    btns=`<div class="spacer"></div>${S.graded?`<button class="btn big" id="next">${lastQ?"See my results":"Next question"}</button>`:`<button class="btn big" id="score">Score it: ${h} of ${SA_MAX} points</button>`}`;
+  }
+  app.innerHTML=`<section class="game wrap solo">${saTop(s)}${body}<div class="bar"><button class="btn ghost" id="quit">Finish</button>${btns}</div></section>`;
+  document.getElementById("quit").onclick=()=>{S.screen="final";go();};
+  if(!rev){
+    const ta=document.getElementById("ans");
+    ta.oninput=()=>{S.draft=ta.value;save();};
+    const toGrade=()=>{S.screen="reveal";S.checks=s.pts.map(()=>false);S.graded=false;go();window.scrollTo({top:0});};
+    document.getElementById("check").onclick=()=>{if(!S.draft.trim()){ta.focus();ta.placeholder="Write something first, even a few words. Or tap “I'm stuck” to see what a full-credit answer includes.";return;}toGrade();};
+    document.getElementById("stuck").onclick=toGrade;
+    return;
+  }
+  app.querySelectorAll(".rub input").forEach(cb=>cb.onchange=()=>{S.checks[+cb.dataset.k]=cb.checked;const b=document.getElementById("score");if(b)b.textContent=`Score it: ${earned()} of ${SA_MAX} points`;save();});
+  const sc=document.getElementById("score");
+  if(sc)sc.onclick=()=>{const h=blank?0:earned(),me=S.teams[0];me.gain=h*SA_PT;me.score+=me.gain;
+    if(h===SA_MAX)me.streak++;else me.streak=0;
+    S.results.push({qi:S.order[S.i],right:h===SA_MAX?1:0,n:1,earned:h,max:SA_MAX});S.graded=true;go();};
+  const nx=document.getElementById("next");if(nx){nx.onclick=primary;nx.focus({preventScroll:true});}
+}
 
 /* ---------- leaderboard ---------- */
 function renderBoard(){
@@ -394,7 +607,10 @@ function renderFinal(){
   stopTimer();clearSaved();
   const order=rankOrder(),T=i=>S.teams[order[i]];
   const pd=(i,cls)=>order[i]===undefined?`<div class="pd"></div>`:`<div class="pd ${cls}"><div class="who">${esc(T(i).name)}</div><div class="pts">${T(i).score.toLocaleString()}</div><div class="blk">${place(order[i])}</div></div>`;
-  const missed=S.results.filter(r=>r.right/r.n<.5).sort((a,b)=>a.right/a.n-b.right/b.n).slice(0,6);
+  const frac=r=>r.avg!==undefined?r.avg:r.right/r.n;
+  const missed=S.results.filter(r=>frac(r)<.5).sort((a,b)=>frac(a)-frac(b)).slice(0,6);
+  const line=r=>{if(isSA(r.qi)){const s=saOf(r.qi),m=SA_MAX;return `<li><b>Short answer: ${esc(s.q)}</b><span>Teams averaged ${(Math.round(r.avg*m*10)/10).toLocaleString()} of ${m} points</span><span class="sap">${esc(saPlain(s))}</span></li>`;}
+    return `<li><b>${esc(Q[r.qi].q)}</b><span>${esc(Q[r.qi].a[0])}</span> · ${r.right} of ${r.n} teams correct</li>`;};
   app.innerHTML=`<section class="final wrap">
    <div><h2>Final results</h2>
      <div class="podium">${pd(1,"p2")}${pd(0,"p1")}${pd(2,"p3")}</div>
@@ -402,7 +618,7 @@ function renderFinal(){
      <div class="row" style="margin-top:20px"><button class="btn big" id="again">New game</button></div>
    </div>
    <div class="missed"><h3>Worth reviewing</h3>
-     ${S.results.length===0?`<p class="hint">No questions were played.</p>`:missed.length?`<p class="hint">Fewer than half the teams got these right.</p><ol>${missed.map(r=>`<li><b>${esc(Q[r.qi].q)}</b><span>${esc(Q[r.qi].a[0])}</span> · ${r.right} of ${r.n} teams correct</li>`).join("")}</ol>`:`<p class="hint">At least half the teams got every question right across ${S.results.length} questions.</p>`}
+     ${S.results.length===0?`<p class="hint">No questions were played.</p>`:missed.length?`<p class="hint">Fewer than half the teams got these right (or, on short answers, fewer than half the points).</p><ol>${missed.map(line).join("")}</ol>`:`<p class="hint">At least half the teams got every question right across ${S.results.length} questions.</p>`}
    </div></section>`;
   document.getElementById("again").onclick=()=>{S=null;renderSetup();};
 }
@@ -410,19 +626,24 @@ function renderFinal(){
 /* ---------- final (solo study) ---------- */
 function renderSoloFinal(){
   stopTimer();clearSaved();
-  const me=S.teams[0],n=S.results.length,right=S.results.filter(r=>r.right).length,pct=n?Math.round(right/n*100):0;
+  const me=S.teams[0],mc=S.results.filter(r=>!isSA(r.qi)),sa=S.results.filter(r=>isSA(r.qi));
+  const n=S.results.length,right=mc.filter(r=>r.right).length,saE=sa.reduce((a,r)=>a+r.earned,0),saM=sa.reduce((a,r)=>a+r.max,0);
+  const pct=n?Math.round((right+sa.reduce((a,r)=>a+r.earned/r.max,0))/n*100):0;
   const missed=S.results.filter(r=>!r.right);
+  const line=r=>{if(isSA(r.qi)){const s=saOf(r.qi);return `<li><b>Short answer: ${esc(s.q)}</b><span>You earned ${r.earned} of ${r.max} points.</span> <span class="sap">A full-credit answer includes: ${esc(saPlain(s))}</span></li>`;}
+    return `<li><b>${esc(Q[r.qi].q)}</b><span>${esc(Q[r.qi].a[0])}</span>. ${esc(Q[r.qi].why)}</li>`;};
   const msg=!n?"You didn't answer any questions this time.":pct>=90?"You're in great shape for the exam. Try another round to keep it fresh.":pct>=70?"Close. Go over the questions you missed, then retry them.":"Go through the missed questions with your review packet, then retry them.";
   app.innerHTML=`<section class="final wrap">
    <div><h2>Your results</h2>
-     <div class="scorecard"><div class="big">${right}<span> / ${n}</span></div>
-       <div class="sub">${pct}% correct · ${me.score.toLocaleString()} points</div>
+     <div class="scorecard"><div class="big">${mc.length||!sa.length?right:saE}<span> / ${mc.length||!sa.length?mc.length:saM+" points"}</span></div>
+       <div class="sub">${pct}% overall · ${me.score.toLocaleString()} points</div>
+       ${mc.length&&sa.length?`<div class="sub" style="font-size:1.1rem;color:var(--soft)">Multiple choice ${right} of ${mc.length} · Short answer ${saE} of ${saM} points</div>`:""}
        <div class="meter"><i style="width:${pct}%"></i></div>
        <p class="hint">${msg}</p></div>
      <div class="row">${missed.length?`<button class="btn big" id="retry">Retry the ${missed.length} I missed</button>`:""}<button class="btn ${missed.length?"ghost":"big"}" id="again">New game</button></div>
    </div>
    <div class="missed"><h3>${missed.length?"Study these":n?"Perfect round":"Nothing to review yet"}</h3>
-     ${missed.length?`<ol>${missed.map(r=>`<li><b>${esc(Q[r.qi].q)}</b><span>${esc(Q[r.qi].a[0])}</span>. ${esc(Q[r.qi].why)}</li>`).join("")}</ol>`:`<p class="hint">${n?"You got every question right. Try a longer round, a different unit or turn on the timer.":"Start a new game to practice."}</p>`}
+     ${missed.length?`<ol>${missed.map(line).join("")}</ol>`:`<p class="hint">${n?"You got every question right. Try a longer round, a different unit or turn on the timer.":"Start a new game to practice."}</p>`}
    </div></section>`;
   const rt=document.getElementById("retry");
   if(rt)rt.onclick=()=>{cfg.mode="solo";cfg.round=S.round;cfg.time=S.total;startGame(missed.map(r=>r.qi));};
@@ -432,17 +653,20 @@ function renderSoloFinal(){
 function primary(){
   if(!S)return;
   if(S.screen==="q"){if(!S.solo)reveal();}
-  else if(S.screen==="reveal"){if(S.solo)advance();else{S.screen="board";go();}}
+  else if(S.screen==="reveal"){
+    if(S.solo){if(isSA(S.order[S.i])&&!S.graded)return;advance();}
+    else{if(isSA(S.order[S.i]))scoreSA();S.screen="board";go();}}
   else if(S.screen==="board")advance();
 }
 function advance(){
   if(S.i+1>=S.order.length)S.screen="final";
-  else{S.i++;S.answers={};S.left=S.total;S.paused=false;S.screen="q";}
+  else{S.i++;S.answers={};S.paused=false;S.screen="q";S.draft="";S.checks=[];S.graded=false;S.left=dur();}
   go();
 }
 document.addEventListener("keydown",e=>{
-  if(!S||e.target.tagName==="INPUT")return;
+  if(!S||e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")return;
   if(S.solo&&S.screen==="q"&&/^[1-4]$/.test(e.key)){pick(0,+e.key-1);return;}
+  if(S.solo&&isSA(S.order[S.i]))return;
   if(e.target.tagName==="BUTTON")return;
   if(e.code==="Space"||e.key==="Enter"){e.preventDefault();primary();}
   else if((e.key==="p"||e.key==="P")&&S.screen==="q")togglePause();
