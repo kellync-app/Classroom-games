@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Bottom Line: Unit 3 Review Game</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@700;900&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* green ledger paper, dark green ink, and the accountant's double rule under a total */
+:root{color-scheme:light;--bg:#E4EFE3;--rule:#CFE0D0;--bg2:#F7FBF5;--line:#9DB9A4;--card:#fff;--ink:#12291D;--soft:#456152;--accent:#0E6B45;--on:#fff;--good:#1E8A50;--bad:#C2352B;--a0:#C8233A;--a1:#1B66C4;--a2:#9A6700;--a3:#217A2B;--display:"Besley",Rockwell,Georgia,serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:18px/1.45 var(--body);overflow-x:clip;background:var(--bg) repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px)}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--accent)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #1B66C4;outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px))}
+.home{font-weight:700;text-decoration:none}.home:hover{text-decoration:underline}
+.btn{border:0;border-radius:10px;padding:.7em 1.3em;font-weight:800;font-size:1.05rem;background:var(--accent);color:var(--on);white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.ghost{background:var(--bg2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{filter:brightness(.97)}
+.btn.big{font-size:1.25rem;padding:.75em 1.6em}
+.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.spacer{flex:1}
+.hint{color:var(--soft);font-size:.98rem}
+/* setup */
+h1{font:900 clamp(2.5rem,7.4vw,4.4rem)/1 var(--display);letter-spacing:-.02em;margin:.35em 0 .35em;padding-bottom:.16em;width:fit-content;border-bottom:.11em double var(--ink)}
+.lede{color:var(--soft);font-size:1.15rem;margin:0 0 1.4em;max-width:38em}
+.group{margin-bottom:1.2em}
+.lab{display:block;font-weight:800;font-size:1.1rem;margin-bottom:.45em}
+.seg{display:flex;flex-wrap:wrap;gap:.45em}
+.seg button{border:2px solid var(--line);background:var(--bg2);border-radius:10px;padding:.5em .85em;font-weight:700;font-size:1rem;text-align:left}
+.seg button:hover{border-color:var(--accent)}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.seg button small{display:block;font-weight:600;font-size:.86rem;line-height:1.25}
+.quick{display:flex;flex-wrap:wrap;gap:.2em 1.1em;margin-bottom:.55em}
+.quick button{border:0;background:none;padding:.25em 0;font-weight:700;font-size:1rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.quick button[aria-pressed=true]{color:var(--ink);text-decoration:none}
+.seg.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em}
+.mods button{position:relative;padding-right:3.4em}
+.mods i{position:absolute;right:.7em;top:.5em;font-style:normal;font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
+.how{margin-top:1.6em;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:1em 1.2em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em 1.6em}
+.how div b{display:block;font:700 1.1rem var(--display);color:var(--accent);margin-bottom:.1em}
+.how div{font-size:1rem;color:var(--soft)}
+/* game */
+.top{display:flex;align-items:center;gap:.8em;flex-wrap:wrap;margin-bottom:.5em}
+.top .meta{font-weight:800}
+.top .meta small{display:block;font-weight:600;color:var(--soft);font-size:.95rem}
+.score{font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score small{display:block;font-weight:600;color:var(--soft);font-size:.95rem}
+.prog{height:8px;background:#C4D8C7;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.chip{display:inline-block;font-weight:800;font-size:.92rem;border-radius:999px;padding:.2em .8em;margin-bottom:.6em;background:var(--bg2);border:2px solid var(--line)}
+.chip.v{border-color:#1B66C4;color:#154F98}.chip.c{border-color:#9A6700;color:#754E00}.chip.m{border-color:#7A3EA8;color:#642F8C}.chip.f{border-color:var(--accent);color:var(--accent)}
+.goal{color:var(--soft);font-size:1rem;margin:-.3em 0 .6em}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);font-weight:700;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.3}
+.qcard .lbl{display:block;font-size:.65em;font-weight:800;color:var(--soft);margin-bottom:.3em}
+.qcard.def{font-weight:600}
+.scen{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.8em 1em;margin-bottom:12px;font-size:1.1rem}
+.chart{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:12px}
+.chart h4{margin:.2em .2em .4em;font-size:1.08rem}
+.chart svg{display:block;width:100%;height:auto;max-height:40vh}
+.stmt table{width:100%;border-collapse:collapse;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.stmt th{text-align:left;font-size:.95rem;color:var(--soft);border-bottom:2px solid var(--ink);padding:.15em .4em}
+.stmt td{padding:.22em .4em;border-bottom:1px solid #E1EBE2}
+.stmt td.num{text-align:right;white-space:nowrap}
+.stmt tr.b td{font-weight:800;border-top:1.5px solid var(--ink)}
+.stmt tr.last td{border-bottom:4px double var(--ink)}
+.stmt th.num{text-align:right}
+.stmt.wide td:nth-child(3),.stmt.wide th:nth-child(3){padding-left:1.4em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{display:flex;align-items:center;gap:.6em;border:0;border-radius:14px;padding:.75em .9em;min-height:76px;text-align:left;font-weight:800;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.2;color:#fff;transition:opacity .25s,transform .25s}
+.tiles.long .tile{font-weight:700;font-size:1.08rem}
+.tile svg{flex:none;width:1.4em;height:1.4em}
+.tile .lt{flex:none;font:900 1.05em var(--display)}
+.tile .tx{flex:1;font-variant-numeric:tabular-nums}
+button.tile:not(:disabled):hover{filter:brightness(1.12)}
+button.tile:disabled{cursor:default}
+.c0{background:var(--a0)}.c1{background:var(--a1)}.c2{background:var(--a2)}.c3{background:var(--a3)}
+.done .tile.no{opacity:.38;transform:scale(.98)}
+.done .tile.ok{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--ink)}
+.done .tile.no.mine{opacity:.8;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--bad)}
+.why{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.7em 1em;margin-top:16px;font-size:1.12rem}
+.why .y{color:#146C3D;font-weight:800}.why .n{color:#A8281F;font-weight:800}
+textarea{width:100%;min-height:170px;margin-top:12px;font:inherit;font-size:1.1rem;line-height:1.45;padding:.8em 1em;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+textarea::placeholder{color:#5F7568}
+.yours{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.8em 1em;margin-top:12px;white-space:pre-wrap;font-size:1.05rem}
+.yours b{display:block;font-size:.95rem;color:var(--soft);margin-bottom:.2em}
+.rubric{margin-top:12px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.8em 1em}
+.rubric h3,.model h3{margin:0 0 .4em;font-size:1.1rem}
+.rubric label{display:flex;gap:.7em;align-items:flex-start;padding:.45em 0;border-top:1px solid var(--rule);font-size:1.05rem;cursor:pointer}
+.rubric label:first-of-type{border-top:0}
+.rubric input{width:24px;height:24px;flex:none;margin-top:.1em;accent-color:var(--good)}
+.model{margin-top:12px;background:var(--bg2);border:2px dashed var(--line);border-radius:14px;padding:.8em 1em;font-size:1.05rem}
+.bar{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;margin-top:16px}
+/* results */
+.res h2{font:900 clamp(2rem,5vw,3rem)/1.05 var(--display);margin:.2em 0 .3em}
+.res .pct{font:900 clamp(3.6rem,10vw,6rem)/1 var(--display);width:fit-content;padding-bottom:.08em;border-bottom:.09em double var(--ink);font-variant-numeric:lining-nums}
+.res .pct span{font-size:.36em;color:var(--soft)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.tally div{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:.6em .8em;font-weight:700}
+.tally b{display:block;font:900 1.6rem var(--display)}
+.mbars{display:grid;gap:8px;margin:10px 0 18px}
+.mb{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr) 3.2em;gap:.6em;align-items:center;font-weight:700;font-size:1rem}
+.mb .tr{height:18px;background:#C4D8C7;border-radius:99px;overflow:hidden}
+.mb .tr i{display:block;height:100%;border-radius:99px}
+.mb .pc{text-align:right;font-variant-numeric:tabular-nums}
+.study{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.4em 1.2em 1.2em}
+.study h3{font:900 1.5rem var(--display);margin:.6em 0 .4em}
+.study ol{margin:0;padding-left:1.3em;display:grid;gap:.9em}
+.study li span{display:block;color:var(--soft);font-size:.95rem;font-weight:700}
+.study li em{font-style:normal;color:#0B5B3A;font-weight:800}
+@media(max-width:640px){body{font-size:17px}.tiles{grid-template-columns:1fr}.tile{min-height:58px}.how{grid-template-columns:1fr}.seg.mods{grid-template-columns:1fr 1fr}.mods button{padding:.45em .7em}.mods i{right:.6em}.mb{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em}.stmt table{font-size:.98rem}.stmt.wide table{font-size:.8rem}.stmt.wide th{font-size:.8rem}.stmt.wide td,.stmt.wide th{padding-inline:.2em}.stmt.wide td:nth-child(3),.stmt.wide th:nth-child(3){padding-left:.7em}.chart{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer style="max-width:920px;margin:0 auto;padding:0 max(4vw,16px) 28px;font-size:.95rem;color:#456152">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</footer>
+<script>
+{
+/* =================== CONTENT =================== */
+const MODS={"3.1":"Saving for Future Purchases","3.2":"Borrowing, Credit, and Debt","3.3":"Accounting and Financial Management","3.4":"Business Expenses","3.5":"Financial Capital","3.6":"The Income Statement","3.7":"The Balance Sheet and Net Worth","3.8":"The Cash Flow Statement","3.9":"Ethics and Financial Reporting"};
+const GOALS={
+"3.1.A":"Explain why people save and what makes saving hard",
+"3.1.B":"Explain how PESTEL factors affect savings",
+"3.1.C":"Build or evaluate a savings plan",
+"3.2.A":"Explain why people borrow and where they can borrow",
+"3.2.B":"Explain how lenders judge a borrower",
+"3.2.C":"Recommend ways to manage debt and credit",
+"3.3.A":"Explain why businesses and people track financial data",
+"3.3.B":"Describe what accounting and finance departments do",
+"3.4.A":"Work out the startup costs of a new business",
+"3.4.B":"Describe the costs of running a business",
+"3.5.A":"Explain why businesses look for outside funding",
+"3.5.B":"Identify possible sources of financial capital",
+"3.5.C":"Describe the benefits and risks for lenders and investors",
+"3.5.D":"Develop and evaluate a pitch for funding",
+"3.6.A":"Identify the parts of an income statement",
+"3.6.B":"Use an income statement to judge performance",
+"3.6.C":"Explain how businesses and people plan for income and expenses",
+"3.6.D":"Build an income statement",
+"3.7.A":"Identify the parts of a balance sheet",
+"3.7.B":"Interpret a balance sheet",
+"3.7.C":"Explain why people work out their net worth",
+"3.8.A":"Identify the parts of a cash flow statement",
+"3.8.B":"Explain how people use cash flow information",
+"3.9.A":"Explain why someone might act unethically with money",
+"3.9.B":"Explain how laws and codes encourage ethical behavior"};
+
+/* [module, term, definition] */
+const TERMS=[
+["3.1","interest on savings","Money a bank pays you for keeping your savings there."],
+["3.1","savings account","An insured deposit account that usually pays some interest and lets you withdraw money easily."],
+["3.1","money market account","An insured account that often pays more than a savings account but may require a bigger balance and charge higher fees."],
+["3.1","certificate of deposit (CD)","An insured account that usually pays a higher rate if you leave your money in for a set period of time."],
+["3.1","checking account","An insured account made for everyday spending, such as deposits, debit card purchases, and bill payments."],
+["3.1","inflation","A general increase in the prices of goods and services."],
+["3.1","purchasing power","How much your money can actually buy."],
+["3.1","instant gratification","Choosing something you want right now over something better later."],
+["3.1","lifestyle inflation","Spending more every time your income goes up."],
+["3.1","impulse buying","Making purchases you didn't plan."],
+["3.1","automated savings plan","A program that moves a set amount of each paycheck into savings."],
+["3.1","health savings account (HSA)","An account that lets people save on taxes when they set aside money for medical costs."],
+["3.1","federal deposit insurance","Government protection that keeps your deposit safe, up to a limit, if your bank fails."],
+["3.2","secured loan","A loan backed by something the lender can take if the borrower doesn't pay."],
+["3.2","unsecured loan","A loan that isn't backed by any property, so it usually has a higher interest rate."],
+["3.2","collateral","Property, like a car or house, that a lender can take if a loan isn't repaid."],
+["3.2","default","Failing to repay a loan."],
+["3.2","creditworthiness","How likely a lender thinks a person is to repay a loan."],
+["3.2","credit report","A detailed record of a person's past use of credit."],
+["3.2","credit score","A number that sums up how well a person has used credit."],
+["3.2","credit bureau","A company that collects information about how people borrow and repay."],
+["3.2","payday loan","A small, short-term, very expensive loan from an alternative lender."],
+["3.2","down payment","Money paid up front that lowers the amount you need to borrow."],
+["3.2","bankruptcy","A legal process that can eliminate some debts and set up a plan to repay others."],
+["3.3","financial transaction","Any exchange of money, such as buying, selling, saving, or borrowing."],
+["3.3","financial statements","Reports that summarize a business's financial performance."],
+["3.3","accounting department","The group that records every transaction and prepares the financial statements."],
+["3.3","finance department","The group that studies financial data and recommends ways to improve results."],
+["3.3","managerial accountant","An accountant who gives information to managers inside the business for planning."],
+["3.3","financial accountant","An accountant who prepares information mainly for shareholders, investors, and lenders."],
+["3.3","GAAP","The shared accounting rules that make public corporations report good and bad results consistently."],
+["3.3","financial advisor","A professional who helps people plan and make decisions about their money."],
+["3.4","startup costs","One-time purchases plus the first expenses of getting a new business or product going."],
+["3.4","one-time expenditures","Costs paid once at launch, such as legal fees, licenses, or equipment."],
+["3.4","direct costs","Costs tied to making or delivering a specific product or service."],
+["3.4","indirect costs (operating expenses)","Costs of running the business as a whole, such as office rent, marketing, and insurance."],
+["3.4","fixed expenses","Costs that stay the same no matter how much the business produces."],
+["3.4","variable expenses","Costs that go up when the business produces or sells more."],
+["3.4","cost of goods sold (COGS)","The direct costs of a business that makes or sells goods, such as raw materials and production wages."],
+["3.4","cost of sales","The direct costs of a business that provides services, such as the labor to do each job."],
+["3.4","occupancy expense","The cost of the space a business uses, such as rent."],
+["3.4","insurance","A purchase that protects against financial loss from accidents, injuries, or damage."],
+["3.5","financial capital","Money used to start, run, or grow a business."],
+["3.5","bootstrapping","Paying for a new business with your own personal savings."],
+["3.5","break even","To sell just enough to cover all costs for a period."],
+["3.5","equity financing","Raising money by selling ownership shares in the business."],
+["3.5","bond","A loan from an investor to a corporation that pays the investor interest."],
+["3.5","stock","A share of ownership in a corporation."],
+["3.5","dividend","A share of a corporation's profits paid to its shareholders."],
+["3.5","capital gain","The profit from selling an asset for more than you paid for it."],
+["3.5","rate of return","The total dollars gained on an investment divided by its price."],
+["3.5","risk tolerance","How willing a person is to take financial risks."],
+["3.5","valuation","An estimate of what a whole business is worth."],
+["3.5","business plan","A document that lays out a business's value proposition, market research, marketing strategy, and financial projections."],
+["3.6","income statement","A statement that compares revenue to costs over a period to show profit or loss."],
+["3.6","revenue","Money a business earns from its main activities, such as selling its products."],
+["3.6","gross profit","Revenue minus the cost of goods sold."],
+["3.6","operating profit","Gross profit minus operating expenses."],
+["3.6","pretax income","Operating profit minus interest expense."],
+["3.6","net profit","What's left after every cost, including taxes. It's also called the bottom line."],
+["3.6","gross profit margin","Gross profit divided by revenue. It shows how well a business sets prices and controls direct costs."],
+["3.6","operating profit margin","Operating profit divided by revenue."],
+["3.6","net profit margin","Net profit divided by revenue. It shows the share of each sales dollar the owners keep."],
+["3.6","projected income statement","An estimate of future revenue, costs, and profit for a business."],
+["3.6","consumer budget","A plan for how a person or household will use its expected income."],
+["3.7","balance sheet","A statement of what a business owns and owes at one point in time."],
+["3.7","owners' equity","The net worth of a business: its assets minus its liabilities."],
+["3.7","liquidity","How easily an asset can be turned into cash."],
+["3.7","current assets","Highly liquid assets, such as cash, accounts receivable, and inventory."],
+["3.7","long-term assets","Less liquid assets, such as buildings, equipment, and long-term investments."],
+["3.7","intangible assets","Valuable things that aren't physical, such as patents, brand names, and trademarks."],
+["3.7","accounts receivable","Money customers owe to the business."],
+["3.7","accounts payable","Money the business owes to its suppliers."],
+["3.7","current liabilities","Debts that must be paid within one year."],
+["3.7","long-term liabilities","Debts due after more than one year, such as a mortgage."],
+["3.7","retained earnings","Profits the business has kept over time instead of paying out as dividends."],
+["3.7","working capital","The amount by which current assets exceed current liabilities, used to fund day-to-day operations."],
+["3.7","personal net worth","Everything a household owns minus everything it owes."],
+["3.8","cash flow statement","A statement that shows how money coming in and going out changed a business's cash balance."],
+["3.8","cash inflow","Money coming into a business, such as customer payments or a new loan."],
+["3.8","cash outflow","Money leaving a business, such as wages, supplier payments, or taxes."],
+["3.8","negative cash flow","When more cash leaves a business than comes in during a period."],
+["3.8","positive cash flow","When more cash comes into a business than leaves during a period."],
+["3.9","embezzlement","Stealing money that you were trusted to manage."],
+["3.9","tax evasion","Illegally avoiding paying taxes that are owed."],
+["3.9","fraud","Tricking people for financial gain, such as by putting false numbers on a financial statement."],
+["3.9","bribery","Offering money or gifts to influence someone's decision."],
+["3.9","independent audit","A check of a company's financial records by an outside accounting firm."],
+["3.9","code of conduct","A written set of rules for how people in a business or profession should behave."],
+["3.9","transparency","Being open and honest about financial information."]
+];
+
+/* charts and statements drawn on white cards */
+const CHARTS={
+rates:{type:"bar",max:4,title:"Bayview Bank: yearly interest rates",x:["Checking","Savings","Money market","12-month CD"],series:[{name:"Rate",vals:[0,0.5,1.5,4]}],unit:"%"},
+infl:{type:"line",max:8,title:"Average savings rate and inflation in one country",x:["2021","2022","2023","2024","2025","2026"],series:[{name:"Savings rate",vals:[0.5,0.5,1,2,2.5,2]},{name:"Inflation",vals:[3,6,5,4,2,1.5]}],unit:"%"},
+card:{type:"line",max:1600,title:"A $1,200 credit card balance at 24% interest",x:["Start","Mo. 2","Mo. 4","Mo. 6","Mo. 8","Mo. 10"],series:[{name:"Paying $50 a month",vals:[1200,1147,1093,1036,977,915]},{name:"Paying $150 a month",vals:[1200,945,681,405,119,0]}],unit:"$",pre:true},
+loaves:{type:"stacked",max:8000,title:"Kettle & Crumb Bakery: monthly costs at three output levels",x:["500 loaves","1,000 loaves","1,500 loaves"],series:[{name:"Fixed",vals:[3000,3000,3000]},{name:"Variable",vals:[1000,2000,3000]}],unit:"$",pre:true},
+skate:{type:"line",max:400,title:"Summit Skate: revenue and net profit ($ thousands)",x:["2023","2024","2025","2026"],series:[{name:"Revenue",vals:[200,240,290,330]},{name:"Net profit",vals:[30,32,27,18]}]},
+rivals:{type:"bar",max:16,title:"Net profit margin of three juice companies",x:["Zest","PureSip","Orchard"],series:[{name:"Margin",vals:[6,11,15]}],unit:"%"},
+loans:{type:"table",title:"Three offers for a $10,000, three-year loan",head:["Lender","Rate","Conditions"],rows:[["Lender A","6%","Car title used as collateral"],["Lender B","11%","Good credit history needed"],["Lender C","24%","No credit check"]]},
+suds:{type:"table",title:"Suds Mobile Dog Wash: startup costs",head:["Item","Cost"],rows:[["Used van","$12,000"],["Washing equipment","$4,500"],["Business license","$500"],["Logo and website","$1,000"],["First month of insurance","$300"],["Soap and supplies","$700"],["First month of ads","$400"],["Total","$19,400"]],bold:[7]},
+lantern:{type:"table",title:"Lantern Books: income statement",head:["","2025","2026"],rows:[["Revenue","$400,000","$460,000"],["Cost of goods sold","($240,000)","($299,000)"],["Gross profit","$160,000","$161,000"],["Operating expenses","($100,000)","($110,000)"],["Operating profit","$60,000","$51,000"],["Interest expense","($5,000)","($5,000)"],["Pretax income","$55,000","$46,000"],["Taxes","($11,000)","($9,200)"],["Net profit","$44,000","$36,800"]],bold:[2,4,6,8]},
+harbor:{type:"table",title:"Harbor Cycles: balance sheet, December 31",head:["Assets","","Liabilities and owners' equity",""],rows:[["Cash","$18,000","Accounts payable","$14,000"],["Accounts receivable","$7,000","Short-term debt","$16,000"],["Inventory","$25,000","",""],["Current assets","$50,000","Current liabilities","$30,000"],["Building and tools","$90,000","Long-term bank loan","$60,000"],["Trademark","$10,000","Stock","$35,000"],["","","Retained earnings","$25,000"],["Total assets","$150,000","Total","$150,000"]],bold:[3,7]},
+pine:{type:"table",title:"Pine Street Catering: cash flow, January to March",head:["","Amount"],rows:[["Beginning cash","$12,000"],["Payments from customers","$48,000"],["New bank loan","$10,000"],["Paid to employees","($26,000)"],["Paid to suppliers","($21,000)"],["Rent","($6,000)"],["Interest on loans","($500)"],["Oven purchase","($9,000)"],["Net cash flow","($4,500)"],["Ending cash","$7,500"]],bold:[8,9]},
+devon:{type:"table",title:"Devon's monthly budget",head:["","Amount"],rows:[["Net pay (take-home)","$3,000"],["Rent","$1,200"],["Food","$450"],["Car","$400"],["Student loan payment","$250"],["Fun and eating out","$300"],["Savings","$200"],["Left over","$200"]],bold:[0,7]}
+};
+
+/* concept questions: a[0] is correct; choices shuffle every game */
+const MC=[
+{g:"3.1.A",q:"Marcus drives for a delivery app. Some weeks he makes $700 and some weeks $250, so he can't stick to a savings goal. Which barrier to saving does he face?",a:["Inconsistent income","Lifestyle inflation","Impulse buying","Instant gratification"],why:"His pay changes from week to week, which makes it hard to set money aside. The other three are psychological barriers."},
+{g:"3.1.A",q:"Every time Dana gets a raise, she moves to a nicer apartment, so her savings never grow. What is this called?",a:["Lifestyle inflation","Purchasing power","Impulse buying","Inconsistent income"],why:"Lifestyle inflation means spending more each time your income goes up."},
+{g:"3.1.A",q:"Leah is saving for a trip but sees a jacket near the register and buys it without planning to. Which barrier to saving is this?",a:["Impulse buying","Lifestyle inflation","Inconsistent income","Recurring expenses"],why:"An unplanned purchase made in the moment is impulse buying."},
+{g:"3.1.A",q:"Why does an automated savings plan help people save?",a:["Money moves to savings before they can spend it.","It guarantees them a higher interest rate than a CD does.","It lets them borrow from the bank for free.","It protects their savings from inflation."],why:"A set amount goes into savings each pay period, so saving doesn't depend on willpower."},
+{g:"3.1.A",q:"Which is an example of saving for an emergency rather than for a planned purchase?",a:["Setting aside three months of rent in case of job loss","Setting aside money for a car next summer","Putting money away each month for college tuition","Saving for a down payment on a first home"],why:"Emergency savings cover surprises like job loss or illness. The other three are planned purchases."},
+{g:"3.1.B",q:"Prices rise 5% this year, but Priya's savings earn only 1% interest. What happens to her savings?",a:["They lose purchasing power.","They gain purchasing power.","Their dollar amount goes down.","They lose their federal insurance."],why:"She has slightly more dollars, but prices rose faster, so her money buys less than before."},
+{g:"3.1.B",q:"The government lets people skip income tax on money they put in a retirement account. Which PESTEL factor is encouraging them to save?",a:["Political","Social","Technological","Environmental"],why:"Government tax policy is a political factor. It rewards people for saving."},
+{g:"3.1.B",q:"A government agency makes banks follow safety rules so customers' deposits are protected. Which PESTEL factor is this?",a:["Legal","Social","Technological","Environmental"],why:"Regulating banks and credit unions to protect consumers is a legal factor."},
+{g:"3.1.B",ch:"infl",q:"In which year did savings first earn more than inflation took away?",a:["2025","2024","2026","2022"],why:"In 2025 the savings rate (2.5%) was higher than inflation (2%). In 2024 inflation was still ahead, 4% to 2%."},
+{g:"3.1.C",ch:"rates",q:"Jordan has $1,000 he won't need for a year. Which account would earn him the most interest?",a:["12-month CD","Money market","Savings","Checking"],why:"The CD pays 4%, the highest rate. The tradeoff is leaving the money alone for 12 months, which works for Jordan."},
+{g:"3.1.C",ch:"rates",q:"Ana puts $2,000 in the money market account. About how much interest will she earn in one year?",a:["$30","$15","$80","$300"],why:"$2,000 × 1.5% = $2,000 × 0.015 = $30."},
+{g:"3.1.C",q:"Sam might need his $800 for a car repair any day now. Which is the best place for it?",a:["A savings account","A five-year CD","A cryptocurrency account","A retirement account"],why:"A savings account is insured, earns some interest and lets him take the money out quickly."},
+{g:"3.1.C",q:"What is the main tradeoff of choosing a CD over a savings account?",a:["You earn more interest but can't withdraw freely.","You earn less interest but pay no taxes.","You can withdraw anytime but lose federal insurance.","You earn no interest but avoid a minimum deposit."],why:"A CD usually pays a higher rate because you agree to leave the money in for a set time."},
+{g:"3.1.C",q:"Which of these is least likely to be protected by federal deposit insurance?",a:["A cryptocurrency account","A certificate of deposit","A checking account","A money market account"],why:"CDs, checking accounts and money market accounts at insured banks are covered. Cryptocurrency accounts usually aren't."},
+
+{g:"3.2.A",q:"Which loan is a secured loan?",a:["A car loan that lets the lender take the car if payments stop","A balance on a store credit card","A payday loan for $300","A personal loan based only on your credit score"],why:"A secured loan is backed by collateral. Here, the car is the collateral."},
+{g:"3.2.A",q:"Why do mortgages usually have lower interest rates than credit cards?",a:["The house is collateral, so the lender takes less risk.","Mortgages are repaid within weeks, so little interest builds up.","Credit cards are backed by collateral, so they cost more.","Mortgage lenders never check a borrower's credit."],why:"If the borrower defaults, the lender can take the house. Credit card debt is unsecured."},
+{g:"3.2.A",q:"Where does a bank get much of the money it lends to people and businesses?",a:["From its customers' deposits","From credit bureaus","From payday lenders","From fees on credit reports"],why:"Banks and credit unions take in deposits from savers and lend that money out."},
+{g:"3.2.A",q:"A lender hides its fees in tiny print and never explains the interest rate. What is it breaking?",a:["Consumer protection laws","Federal deposit insurance","Generally accepted accounting principles","The borrower's credit score"],why:"Consumer protection laws require lenders to state credit terms clearly."},
+{g:"3.2.B",q:"Which person would a bank most likely see as the safest borrower?",a:["High income, little debt, always pays on time","High income, a lot of debt, several late payments","Low income, no savings, one past default","Steady income, five new credit cards this month"],why:"Lenders prefer low debt, strong income and savings, and a record of paying on time."},
+{g:"3.2.B",q:"Who creates credit reports?",a:["Credit bureaus","Commercial banks","Landlords","The federal government"],why:"Credit bureaus, also called credit reporting agencies, collect information on how people borrow and repay."},
+{g:"3.2.B",q:"Why do payday lenders charge very high interest rates?",a:["They lend to higher-risk borrowers.","They require valuable collateral.","They only lend for more than 10 years.","They are required to by credit bureaus."],why:"Lenders who accept riskier borrowers charge more to make up for the ones who default."},
+{g:"3.2.B",q:"Besides lenders, who might look at your credit report?",a:["A landlord deciding whether to rent to you","A store cashier taking your cash","A teacher grading your homework","A friend splitting a dinner bill"],why:"Landlords, employers, insurers and government agencies may all see credit reports."},
+{g:"3.2.C",ch:"loans",q:"Kai has good credit but doesn't own a car or other collateral. Which offer is his best realistic choice?",a:["Lender B","Lender A","Lender C","Any of them, because the loan amount is the same"],why:"Lender A needs a car title, which he doesn't have. Between B and C, 11% costs far less than 24%."},
+{g:"3.2.C",ch:"card",q:"What does the graph show about paying $50 a month instead of $150?",a:["Much of each payment goes to interest, so the debt falls slowly.","The debt is paid off in the same number of months.","The balance goes up every month.","The interest rate drops as the balance falls."],why:"After 10 months of $50 payments, $915 of the $1,200 is still owed. The $150 payments cleared the whole balance."},
+{g:"3.2.C",q:"Rosa has a 23% credit card balance, a 6% car loan and a 4% student loan. She has an extra $200 a month. Which debt should she pay down first to save the most interest?",a:["The credit card","The car loan","The student loan","All three equally"],why:"Paying off the highest interest rate first saves the most money."},
+{g:"3.2.C",q:"Which action would most help someone raise a credit score?",a:["Paying every bill on time","Opening several new credit cards","Using the full limit on each card","Skipping a payment to save cash"],why:"Paying on time, paying off debt and limiting credit card use all help a score."},
+{g:"3.2.C",q:"How does a larger down payment on a car help the buyer?",a:["The buyer borrows less and pays less interest.","The buyer no longer needs insurance.","The car keeps its value longer.","The lender must erase old debts."],why:"Paying more up front makes the loan smaller, which lowers monthly payments and total interest."},
+
+{g:"3.3.A",q:"What is the main reason a business prepares financial statements?",a:["To show its financial health and guide decisions","To advertise its products to customers","To set the interest rate on its loans","To train new salespeople"],why:"Financial statements help managers decide, inform investors and lenders, and meet legal requirements."},
+{g:"3.3.A",q:"Which rules require public corporations to report both good and bad financial information consistently?",a:["GAAP","PESTEL","FDIC insurance","A code of conduct"],why:"Generally accepted accounting principles make reports consistent, so investors can trust and compare them."},
+{g:"3.3.A",q:"A family isn't required to track its spending. Why might it do so anyway?",a:["To make choices that fit its financial goals","To follow generally accepted accounting rules","To issue shares of stock to investors","To avoid paying taxes on its income"],why:"Consumers don't have to report transactions, but a budget helps them see patterns and meet goals."},
+{g:"3.3.A",q:"Which event is a financial transaction for a bakery?",a:["Buying $400 of flour from a supplier","Choosing a new logo color","Planning next month's work schedule","Reading a customer's online review"],why:"A financial transaction is an exchange of money, such as buying supplies."},
+{g:"3.3.B",q:"Nadia records every sale and purchase and prepares the quarterly statements. Which department does she work in?",a:["Accounting","Finance","Marketing","Human resources"],why:"Accounting records transactions and prepares statements. Finance studies those numbers and recommends what to do."},
+{g:"3.3.B",q:"Theo studies the company's statements and recommends refinancing a loan to cut interest costs. Which department does he work in?",a:["Finance","Accounting","Sales","Human resources"],why:"Finance analyzes the data and recommends strategies to improve performance."},
+{g:"3.3.B",q:"A manager wants to know which of three stores to close. Who would prepare that report for her?",a:["A managerial accountant","A financial accountant","A credit bureau","An outside investor"],why:"Managerial accountants serve people inside the business who plan and make decisions."},
+{g:"3.3.B",q:"Who mainly uses the work of a financial accountant?",a:["Shareholders, investors and lenders","Store managers planning shifts","Customers comparing prices","Suppliers designing products"],why:"Financial accountants report mostly to people outside the business."},
+
+{g:"3.4.A",ch:"suds",q:"Which cost in the table is an initial expense that will become ongoing, not a one-time purchase?",a:["First month of insurance","Used van","Business license","Washing equipment"],why:"Insurance is paid again and again once the business is running. The van, license and equipment are launch purchases."},
+{g:"3.4.A",ch:"suds",q:"The owner of Suds has $11,000 in savings. How much more does she need to launch?",a:["$8,400","$30,400","$19,400","$7,400"],why:"$19,400 − $11,000 = $8,400."},
+{g:"3.4.A",q:"Which is a one-time expenditure for a new restaurant?",a:["Fees to register the company","Monthly rent for the space","Servers' wages","Weekly vegetable deliveries"],why:"Legal and incorporation fees are paid once at launch. The others repeat."},
+{g:"3.4.B",q:"For a company that makes surfboards, which is a direct cost?",a:["Foam and fiberglass for the boards","The website designer's fee","Office rent","The receptionist's salary"],why:"Direct costs go into making the product. The others keep the business running, so they're indirect."},
+{g:"3.4.B",q:"For the same surfboard company, which is an indirect cost (operating expense)?",a:["Social media ads","Wages for board shapers","Resin and paint","Fins attached to each board"],why:"Marketing supports the whole business, so it's an operating expense."},
+{g:"3.4.B",q:"A pizza shop sells twice as many pizzas this month. Which cost will go up the most?",a:["Cheese and dough","Rent","Insurance","The owner's website fee"],why:"Ingredients are a variable expense. Rent, insurance and website fees stay fixed."},
+{g:"3.4.B",ch:"loaves",q:"What happens to the total cost per loaf as the bakery bakes more?",a:["It falls, because fixed costs are spread over more loaves.","It rises, because total costs rise.","It stays the same, because fixed costs don't change.","It falls to zero after 1,500 loaves."],why:"$4,000 ÷ 500 = $8, $5,000 ÷ 1,000 = $5, and $6,000 ÷ 1,500 = $4 per loaf."},
+{g:"3.4.B",ch:"loaves",q:"What is the variable cost of one loaf?",a:["$2","$3","$6","$8"],why:"$1,000 ÷ 500 loaves = $2. It's $2 at every output level."},
+{g:"3.4.B",q:"A house-cleaning company pays workers for each job and buys their gas. What are these costs called?",a:["Cost of sales","Occupancy expense","One-time expenditures","Interest expense"],why:"Service businesses call their direct costs cost of sales. These include labor and travel for each job."},
+{g:"3.4.B",q:"Rent on a company's factory is a direct cost. Is it fixed or variable?",a:["Fixed, because it doesn't change with output","Variable, because all direct costs are variable","Variable, because factories make products","Neither, because rent is a one-time cost"],why:"Direct costs can be fixed or variable. Factory rent is part of COGS but stays the same whatever the output."},
+{g:"3.4.B",q:"Why would a food truck owner buy insurance that isn't required?",a:["To avoid a large loss if something goes wrong","To raise the price of each meal","To earn interest on the payments","To turn fixed costs into variable costs"],why:"Insurance trades a small, regular cost for protection against a big loss."},
+{g:"3.4.B",q:"Two shop owners have the same risks, but one buys far more insurance. What best explains the difference?",a:["Their willingness to accept risk","Their gross profit margins","Their credit scores","Their revenue projections"],why:"People and businesses vary in how much risk they'll accept and how much they'll pay to reduce it."},
+
+{g:"3.5.A",q:"Imani uses $8,000 of her own savings to start a tutoring business. What is this called?",a:["Bootstrapping","Equity financing","Issuing bonds","Paying a dividend"],why:"Bootstrapping means using your own money to get started."},
+{g:"3.5.A",q:"A new business has enough money to open but not enough to run until it breaks even. What should the owner do?",a:["Seek external financial capital","Pay dividends to shareholders","Buy back its own stock","Wait for its credit report"],why:"New businesses need funds for startup costs and for operating costs until sales cover them."},
+{g:"3.5.A",q:"A landscaping company earns most of its money in summer but pays rent and salaries all year. Why might it borrow in winter?",a:["To manage uneven cash flow","To lower its total assets","To avoid paying any interest","To increase its dividends"],why:"Revenue is irregular, but the bills keep coming, so businesses borrow to cover the gap."},
+{g:"3.5.B",q:"A six-month-old app company has no profit yet. Which funding source is it least likely to get?",a:["A business bank loan","Money from family and friends","Shares sold to an outside investor","The founder's own savings"],why:"Banks usually want about two years of operation and proven revenue."},
+{g:"3.5.B",q:"What does an owner give up with equity financing that she keeps with a loan?",a:["Some control and a share of future profits","The right to advertise and set her own prices","All of the business's current assets","Her personal credit score"],why:"Investors become part owners. A lender gets interest but no ownership."},
+{g:"3.5.B",q:"Which statement about a business loan is true?",a:["It must be repaid with interest.","It makes the lender a part owner.","It never adds to the business's expenses.","It is the same thing as a share of stock."],why:"Loans are repaid with interest, and that interest is a business expense."},
+{g:"3.5.B",q:"What is the difference between a bond and a stock?",a:["A bond is a loan; a stock is ownership.","A bond is ownership; a stock is a loan.","A bond pays dividends; a stock pays interest.","A bond is private; a stock is always public."],why:"Bondholders lend to the corporation and earn interest. Stockholders own part of it."},
+{g:"3.5.C",q:"Eli buys a share for $50. He gets $2 in dividends and sells it a year later for $58. What is his capital gain?",a:["$8","$10","$2","$58"],why:"Capital gain = selling price − purchase price = $58 − $50 = $8. The $2 dividend is separate income."},
+{g:"3.5.C",q:"Using the same numbers (paid $50, $2 in dividends, sold for $58), what is Eli's annual rate of return?",a:["20%","16%","4%","10%"],why:"Total gain = $8 + $2 = $10, and $10 ÷ $50 = 20%."},
+{g:"3.5.C",q:"A corporation makes a profit but pays no dividends. What is the most likely reason?",a:["It is reinvesting its earnings.","It has no shareholders.","Dividends are illegal for corporations.","It pays dividends only to lenders."],why:"Some corporations keep their profits to grow instead of paying shareholders."},
+{g:"3.5.C",q:"A business shuts down. What could its shareholders lose?",a:["Everything they invested","Only the dividends they expected","Only the interest they were owed","Nothing, because stock is insured"],why:"Investors may lose their entire stake if a business fails."},
+{g:"3.5.C",q:"Why would someone invest in a risky startup instead of a stable company?",a:["They expect a higher return for the extra risk.","Startups guarantee a profit to early investors.","Startups always pay larger dividends.","The government insures the investment."],why:"Investors expect a higher rate of return on riskier assets. High risk tolerance makes some willing to try."},
+{g:"3.5.D",q:"Which statement would most help a pitch to investors?",a:["“We pre-sold 400 units in a two-week test.”","“Everyone will love our product.”","“We have no competitors at all.”","“We'll figure out the costs later.”"],why:"Pre-sales are evidence of product-market fit. The others are claims with no proof."},
+{g:"3.5.D",q:"Why do lenders and investors look at a business's valuation?",a:["It estimates what the business and its shares are worth.","It lists every ad the business has run.","It shows the owner's personal credit score.","It guarantees the loan will be repaid."],why:"A valuation helps investors price a share and helps lenders judge whether a loan can be repaid."},
+
+{g:"3.6.A",ch:"lantern",q:"Why did gross profit barely change in 2026, even though revenue grew by $60,000?",a:["Cost of goods sold rose almost as much as revenue.","Taxes went up faster than operating expenses did.","Interest expense doubled from one year to the next.","Operating expenses fell while sales went up."],why:"COGS rose $59,000 (from $240,000 to $299,000), so only $1,000 of the new revenue became gross profit."},
+{g:"3.6.A",q:"Which line comes first on an income statement?",a:["Revenue","Net profit","Operating expenses","Interest expense"],why:"Start with revenue, subtract COGS, then operating expenses, then interest, then taxes."},
+{g:"3.6.A",q:"Which cost is subtracted to get from gross profit to operating profit?",a:["Operating expenses","Cost of goods sold","Taxes","Interest expense"],why:"Gross profit − operating expenses = operating profit."},
+{g:"3.6.A",q:"Which item counts as revenue for a bike shop?",a:["Bike repairs paid for by customers","A $20,000 bank loan","The owner's own savings","A credit line from a supplier"],why:"Revenue comes from the business's core activities. Loans and savings are funding, not income."},
+{g:"3.6.A",q:"Which of these is an operating expense?",a:["Salespeople's salaries","Raw materials","Income taxes","Interest on a loan"],why:"Selling, administrative and research costs are operating expenses. Raw materials are COGS."},
+{g:"3.6.A",q:"What does an income statement show?",a:["Profit or loss over a period of time","What a business owns on one day","How much cash is in the bank","A company's code of conduct"],why:"An income statement covers a period, like a quarter or year. A balance sheet is a snapshot of one day."},
+{g:"3.6.B",ch:"lantern",q:"What was Lantern Books' gross profit margin in 2026?",a:["35%","40%","65%","8%"],why:"$161,000 ÷ $460,000 = 35%. It was 40% in 2025."},
+{g:"3.6.B",ch:"lantern",q:"Which statement about Lantern Books is supported by the data?",a:["Sales grew, but the store became less profitable.","Sales fell, and the store became less profitable.","Sales grew, and net profit grew even faster.","Costs fell faster than sales did."],why:"Revenue rose from $400,000 to $460,000, but net profit fell from $44,000 to $36,800."},
+{g:"3.6.B",ch:"skate",q:"What should worry the owners of Summit Skate most?",a:["Revenue is rising while net profit is falling.","Revenue is falling while net profit is rising.","Net profit is higher than revenue in some years.","Net profit has stayed the same since 2023."],why:"From 2024 to 2026 revenue rose from $240,000 to $330,000 while net profit dropped from $32,000 to $18,000. Costs are growing too fast."},
+{g:"3.6.B",ch:"rivals",q:"What does the chart tell you about Orchard?",a:["It keeps 15 cents of each sales dollar as profit.","It has the most revenue of the three.","It has the lowest total costs of the three.","It charges the highest price per bottle."],why:"Margin is profit as a percent of revenue. It doesn't tell you total revenue, total costs or price."},
+{g:"3.6.B",q:"A company's gross margin held steady, but its operating margin fell. Where should managers look first?",a:["Marketing and office costs","Raw material costs","Taxes","The price of ingredients"],why:"A steady gross margin means prices and direct costs are fine, so the problem is operating expenses."},
+{g:"3.6.B",q:"Is a 6% net profit margin good?",a:["You need to compare it with past years and competitors.","Yes, any margin above zero means the business is healthy.","No, a healthy margin has to be above 50%.","It depends only on the company's total revenue."],why:"Margins are judged against projections, past performance and competitors."},
+{g:"3.6.C",ch:"devon",q:"Devon wants to pay an extra $300 a month on his student loan and keep saving. Which change makes this possible?",a:["Use the $200 left over and cut $100 from fun","Use only the $200 left over","Cut $50 from food and nothing else","Pay less rent without moving"],why:"He needs $300: $200 left over + $100 from fun and eating out = $300."},
+{g:"3.6.C",q:"A consumer budget should start with which number?",a:["Net pay, after taxes and deductions","Gross pay, before taxes","Total debt","Last month's savings balance"],why:"You can only plan with the money you actually take home."},
+{g:"3.6.C",q:"Why does a business make a projected income statement?",a:["To plan for costs and future funding needs","To report last year's actual profit or loss","To replace its balance sheet for the year","To avoid paying taxes"],why:"Projections estimate future revenue and costs so the business can plan ahead."},
+{g:"3.6.D",q:"A new café is estimating next year's revenue. Which information helps most?",a:["Planned prices and research on customer demand","The cost of its espresso machine and furniture","The owner's credit score and savings","The tax rate on its profits"],why:"Revenue = price × quantity, so pricing plans and demand research drive the estimate."},
+
+{g:"3.7.A",q:"Which equation is always true for a balance sheet?",a:["Assets = liabilities + owners' equity","Assets = revenue − expenses","Liabilities = assets + owners' equity","Owners' equity = assets + liabilities"],why:"This is the balance sheet equation. Rearranged, owners' equity = assets − liabilities."},
+{g:"3.7.A",q:"Which asset is the most liquid?",a:["Cash","Inventory","A delivery truck","A factory building"],why:"Liquidity is how easily something turns into cash. Cash already is cash."},
+{g:"3.7.A",q:"A phone company's brand name and patents are worth millions. What kind of asset are they?",a:["Intangible assets","Current assets","Fixed assets","Accounts receivable"],why:"They aren't physical, but they have value because they can bring in future revenue."},
+{g:"3.7.A",q:"A customer took delivery of $5,000 of furniture but hasn't paid yet. Where does the store list the $5,000?",a:["Accounts receivable","Accounts payable","Retained earnings","Long-term liabilities"],why:"Money customers owe the business is accounts receivable, a current asset."},
+{g:"3.7.A",q:"A café owes its coffee supplier $900, due next month. What is this on the café's balance sheet?",a:["A current liability","A current asset","A long-term liability","Owners' equity"],why:"Money owed to suppliers is accounts payable. It's due within a year, so it's a current liability."},
+{g:"3.7.A",q:"Which is a long-term liability?",a:["A 15-year mortgage","This month's unpaid wages","A supplier bill due in 30 days","Inventory in the stockroom"],why:"Long-term liabilities are due after more than one year. Inventory is an asset."},
+{g:"3.7.A",q:"A corporation earns $2 million in net profit over several years and pays out $500,000 in dividends. Where does the other $1.5 million appear?",a:["Retained earnings","Accounts payable","Long-term debt","Accounts receivable"],why:"Retained earnings are profits kept in the business, part of owners' equity."},
+{g:"3.7.B",ch:"harbor",q:"What is the total owners' equity of Harbor Cycles?",a:["$60,000","$90,000","$25,000","$150,000"],why:"Stock $35,000 + retained earnings $25,000 = $60,000. Check: $150,000 in assets − $90,000 in liabilities = $60,000."},
+{g:"3.7.B",ch:"harbor",q:"Can Harbor Cycles pay its short-term bills?",a:["Yes, current assets are $20,000 more than current liabilities.","No, its total liabilities of $90,000 are more than its cash.","No, because its building and tools can't be sold quickly.","Yes, because its trademark can pay for them."],why:"Current assets $50,000 − current liabilities $30,000 = $20,000 of working capital."},
+{g:"3.7.B",ch:"harbor",q:"Which change would most improve Harbor Cycles' ability to pay a bill due tomorrow?",a:["Collecting the $7,000 customers owe","Buying $7,000 more inventory","Repairing the building","Registering another trademark"],why:"Collecting receivables turns them into cash now. The other choices use cash or can't quickly become cash."},
+{g:"3.7.B",q:"A business has $40,000 in current assets and $65,000 due within a year. What is the main risk?",a:["It may not be able to fund day-to-day operations.","Its brand and patents will lose all of their value.","It has too much working capital to use.","It will have to pay dividends."],why:"Current liabilities are $25,000 more than current assets, so it may run short and even face bankruptcy."},
+{g:"3.7.B",q:"What happens in a business bankruptcy?",a:["A court oversees how it repays or clears its debts.","The government buys the business and runs it for the owners.","All of its debts turn into shares of stock.","Customers must pay the business's debts."],why:"Bankruptcy is a legal process. The business may sell assets, repay or eliminate debts, and then either shut down or reorganize."},
+{g:"3.7.C",q:"The Nguyen family owns a $400,000 home, $30,000 in savings and a $20,000 car. They owe $250,000 on the mortgage and $10,000 on the car. What is their net worth?",a:["$190,000","$450,000","$260,000","$200,000"],why:"Assets $450,000 − liabilities $260,000 = $190,000."},
+{g:"3.7.C",q:"Why would a financial planner ask about a couple's net worth?",a:["To judge whether they have enough saved to retire","To decide which income tax rate they should pay","To set the selling price of their house","To find out how long they have worked"],why:"Net worth helps people see whether they're ready to retire. Lenders may ask for it too."},
+
+{g:"3.8.A",q:"Which is a cash inflow for a business?",a:["Money from a new bank loan","Payments to suppliers","Taxes paid","Dividends paid to shareholders"],why:"A loan brings cash in, even though it isn't revenue. The others send cash out."},
+{g:"3.8.A",q:"Which is a cash outflow for a business?",a:["Buying a new delivery van","Selling old equipment","Collecting customers' payments","Receiving interest on savings"],why:"Buying an asset uses cash. The other three bring cash in."},
+{g:"3.8.A",ch:"pine",q:"What would Pine Street Catering's net cash flow have been without the bank loan?",a:["−$14,500","$5,500","−$4,500","−$10,000"],why:"−$4,500 − $10,000 = −$14,500. The loan hid how much more cash was leaving than coming in."},
+{g:"3.8.A",ch:"pine",q:"How was the ending cash of $7,500 found?",a:["$12,000 − $4,500","$48,000 − $26,000 − $21,000","$12,000 + $4,500","$58,000 − $62,500"],why:"Ending cash = beginning cash + net cash flow = $12,000 + (−$4,500) = $7,500."},
+{g:"3.8.B",ch:"pine",q:"If the next three months look the same but with no new loan and no oven purchase, what will happen?",a:["Cash will fall from $7,500 to $2,000.","Cash will rise from $7,500 to $13,000.","Cash will stay at $7,500.","Cash will fall below zero."],why:"$48,000 − $26,000 − $21,000 − $6,000 − $500 = −$5,500, and $7,500 − $5,500 = $2,000."},
+{g:"3.8.B",q:"A furniture maker reports a profit but can't make payroll. What is the most likely reason?",a:["Customers haven't paid their bills yet.","Its revenue is too high.","It has no expenses.","Its retained earnings are cash in the bank."],why:"A sale can count as profit before the cash arrives. Slow-paying customers can leave a profitable business short of cash."},
+{g:"3.8.B",q:"Which action would bring cash in faster?",a:["Offering a discount to customers who pay within 10 days","Giving customers 90 days to pay instead of 30 days","Paying suppliers before the bills are due","Buying extra inventory"],why:"Collecting accounts receivable faster improves cash flow. The other choices slow it down or use cash."},
+{g:"3.8.B",q:"Which deal with a supplier would help a business that's short of cash?",a:["Paying in 60 days instead of 15","Paying in advance for a full year","Doubling the size of each order","Paying in cash on delivery"],why:"Better terms from suppliers keep cash in the business longer."},
+{g:"3.8.B",q:"Why would a lender study a cash flow statement before making a loan?",a:["To see whether the business can make its payments","To see how many patents the business owns","To learn the owner's risk tolerance","To choose the company's prices"],why:"The cash flow statement shows whether a business can meet its obligations."},
+
+{g:"3.9.A",q:"A club treasurer moves $600 of the club's money into her own account. What is this?",a:["Embezzlement","Bribery","Tax evasion","An audit"],why:"Embezzlement is stealing money you were trusted to manage."},
+{g:"3.9.A",q:"A contractor gives a city official free vacations to win a building project. What is this?",a:["Bribery","Embezzlement","Tax evasion","Bootstrapping"],why:"Bribery is offering something of value to influence a decision."},
+{g:"3.9.A",q:"A restaurant owner hides cash sales so the government won't know about them. What is this?",a:["Tax evasion","Embezzlement","Bribery","Lifestyle inflation"],why:"Hiding income to avoid taxes that are owed is tax evasion, and it's illegal."},
+{g:"3.9.A",q:"Why might executives make profits look better than they really are?",a:["To push up the stock price or get better loan terms","To pay more in taxes","To help an outside auditor","To lower the value of their own shares"],why:"A rosy picture can attract investors and lenders. It's fraud."},
+{g:"3.9.A",q:"Why might a business make its profits look worse than they really are?",a:["To pay less in taxes","To attract more investors","To raise its stock price","To win a larger loan"],why:"Lower reported income means a smaller tax bill. It's still illegal."},
+{g:"3.9.A",q:"Which situation creates the greatest temptation to embezzle?",a:["One person handles all the cash and nobody checks","Two people count the cash together every night","An outside firm audits the books every year","Every payment needs two signatures"],why:"Easy access to money with no oversight creates the opportunity. The others are safeguards."},
+{g:"3.9.B",q:"What does U.S. law require of publicly held corporations every year?",a:["An audit by an independent accounting firm","A dividend for every shareholder","A new code of conduct","A profit of at least 5%"],why:"Independent audits help investors get accurate information."},
+{g:"3.9.B",q:"Why must the auditor be independent of the company?",a:["An outsider has less reason to hide problems.","Outside firms check the records without charging a fee.","Employees aren't allowed to see the records.","An outsider can change the company's prices."],why:"An independent auditor can check the records honestly, without pressure from the boss."},
+{g:"3.9.B",q:"Which value is most likely to appear in an accountant's professional ethics code?",a:["Integrity","Popularity","Secrecy about losses","Loyalty to the boss above all"],why:"These codes stress honesty, integrity, transparency, objectivity and confidentiality."},
+{g:"3.9.B",q:"A movie theater requires two employees to count the cash drawer each night. What kind of safeguard is this?",a:["An internal control","A federal securities law","A professional license","An independent audit"],why:"Businesses set their own rules, like codes of conduct and cash-handling steps, to prevent theft."}
+];
+
+/* fresh numbers every time: r(a,b,step) picks a random value; the first answer is correct */
+const r=(a,b,s)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const $$=v=>(v<0?"−$":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const pc=v=>(v<0?"−":"")+(+Math.abs(v).toFixed(1))+"%";
+const MATH=[
+{g:"3.1.C",n:"Simple interest",f(){const p=r(500,4000,100),i=r(2,6,1),y=r(2,5,1),x=p*i*y/100;return{q:`You put ${$$(p)} in an account that pays ${i}% simple interest a year. How much interest do you earn in ${y} years?`,a:[$$(x),$$(p*i/100),$$(p+x),$$(x*10)],w:`${$$(p)} × ${i/100} × ${y} years = ${$$(x)}.`};}},
+{g:"3.1.C",n:"Savings goal",f(){const m=r(6,18,2),e=r(40,200,10),h=r(100,500,50),t=e*m+h;return{q:`A laptop costs ${$$(t)}. You already have ${$$(h)} and want to buy it in ${m} months. How much must you save each month?`,a:[$$(e),$$(Math.round(t/m*100)/100),$$(Math.round((t+h)/m*100)/100),$$(e*2)],w:`(${$$(t)} − ${$$(h)}) ÷ ${m} months = ${$$(e)} a month.`};}},
+{g:"3.2.C",n:"Cost of a loan",f(){const n=pick([24,36,48]),p=r(5000,15000,1000),int=r(8,20,2)/100,pay=Math.ceil(p*(1+int)/n/5)*5,x=pay*n-p;return{q:`You borrow ${$$(p)} for a car and pay ${$$(pay)} a month for ${n} months. How much do you pay in interest altogether?`,a:[$$(x),$$(pay*n),$$(pay*12),$$(x+pay)],w:`${$$(pay)} × ${n} = ${$$(pay*n)} paid in total. ${$$(pay*n)} − ${$$(p)} = ${$$(x)} in interest.`};}},
+{g:"3.2.C",n:"Down payment",f(){const p=r(10000,30000,1000),d=pick([10,15,20,25]),x=p*(100-d)/100;return{q:`A car costs ${$$(p)}. You make a ${d}% down payment. How much do you need to borrow?`,a:[$$(x),$$(p*d/100),$$(p),$$(p*(100+d)/100)],w:`Down payment = ${$$(p)} × ${d}% = ${$$(p*d/100)}. ${$$(p)} − ${$$(p*d/100)} = ${$$(x)}.`};}},
+{g:"3.4.A",n:"Funding gap",f(){const e=r(4000,12000,500),l=r(400,1200,100),r1=r(1000,3000,250),m=r(300,900,100),t=e+l+r1+m,s=Math.round(t*pick([.4,.5,.6])/500)*500;return{q:`Startup costs are equipment ${$$(e)}, license and legal fees ${$$(l)}, first month's rent ${$$(r1)} and launch ads ${$$(m)}. The owner has ${$$(s)}. How much more does she need?`,a:[$$(t-s),$$(t),$$(t-s-m),$$(t+s)],w:`Total = ${$$(t)}. ${$$(t)} − ${$$(s)} = ${$$(t-s)}.`};}},
+{g:"3.4.B",n:"Total cost",f(){const F=r(1000,5000,500),v=r(3,12,1),q=r(200,900,100);return{q:`A candle shop has ${$$(F)} in monthly fixed costs. Each candle costs ${$$(v)} to make. What is its total cost for ${q} candles?`,a:[$$(F+v*q),$$(v*q),$$(F+v),$$(F*2+v*q)],w:`${$$(F)} fixed + (${$$(v)} × ${q}) = ${$$(F)} + ${$$(v*q)} = ${$$(F+v*q)}.`};}},
+{g:"3.5.A",n:"Break-even",f(){const v=r(3,12,1),c=r(4,15,1),p=v+c,u=r(100,600,50),F=c*u;return{q:`A business has ${$$(F)} in monthly fixed costs. It sells each item for ${$$(p)}, and each costs ${$$(v)} to make. How many must it sell to break even?`,a:[u.toLocaleString(),Math.ceil(F/p).toLocaleString(),Math.ceil(F/v).toLocaleString(),(u*2).toLocaleString()],w:`Each sale adds ${$$(p)} − ${$$(v)} = ${$$(c)}. ${$$(F)} ÷ ${$$(c)} = ${u} items.`};}},
+{g:"3.5.C",n:"Rate of return",f(){const p=pick([20,40,50,80,100]),d=pick([1,2,3,4]),g=pick([5,6,8,10,12]),x=(d+g)/p*100;return{q:`You buy a share for ${$$(p)}, collect ${$$(d)} in dividends and sell it a year later for ${$$(p+g)}. What is your annual rate of return?`,a:[pc(x),pc(g/p*100),pc(d/p*100),pc((d+g)/(p+g)*100)],w:`Gain = ${$$(g)} + ${$$(d)} dividends = ${$$(d+g)}. ${$$(d+g)} ÷ ${$$(p)} = ${pc(x)}.`};}},
+{g:"3.6.A",n:"Gross profit",f(){const R=r(80,400,10)*1000,k=pick([.4,.5,.55,.6,.65]),C=Math.round(R*k),O=Math.round(R*.2);return{q:`Revenue is ${$$(R)}, cost of goods sold is ${$$(C)} and operating expenses are ${$$(O)}. What is gross profit?`,a:[$$(R-C),$$(R-C-O),$$(R-O),$$(R+C)],w:`Gross profit = revenue − COGS = ${$$(R)} − ${$$(C)} = ${$$(R-C)}. Operating expenses come off later.`};}},
+{g:"3.6.D",n:"Net profit",f(){const G=r(90,200,10)*1000,O=r(30,70,5)*1000,I=r(2,8,1)*1000,P=G-O-I,T=Math.round(P*.2);return{q:`Gross profit is ${$$(G)}, operating expenses are ${$$(O)}, interest is ${$$(I)} and taxes are 20% of pretax income. What is net profit?`,a:[$$(P-T),$$(P),$$(G-O),$$(T)],w:`Pretax income = ${$$(G)} − ${$$(O)} − ${$$(I)} = ${$$(P)}. Taxes = ${$$(T)}. Net profit = ${$$(P-T)}.`};}},
+{g:"3.6.B",n:"Net profit margin",f(){const R=r(100,800,50)*1000,m=r(4,18,1),N=R*m/100,g=m+r(20,35,5);return{q:`A company has ${$$(R)} in revenue, ${$$(R*g/100)} in gross profit and ${$$(N)} in net profit. What is its net profit margin?`,a:[pc(m),pc(g),pc(g-m),pc(100-m)],w:`Net profit ÷ revenue = ${$$(N)} ÷ ${$$(R)} = ${pc(m)}.`};}},
+{g:"3.6.B",n:"Percent change",f(){const a=r(20,80,10)*1000,k=pick([-30,-20,-10,10,20,25,30,40]),b=a*(1+k/100);return{q:`Net profit went from ${$$(a)} last year to ${$$(b)} this year. What is the percent change?`,a:[pc(k),pc(-k),pc((b-a)/b*100),pc(b/a*100)],w:`(${$$(b)} − ${$$(a)}) ÷ ${$$(a)} × 100 = ${pc(k)}.`};}},
+{g:"3.7.B",n:"Owners' equity",f(){const A=r(100,400,10)*1000,C=r(10,40,5)*1000,L=r(20,55,5)*1000;return{q:`A business has ${$$(A)} in total assets, ${$$(C)} in current liabilities and ${$$(L)} in long-term liabilities. What is its owners' equity?`,a:[$$(A-C-L),$$(A-L),$$(A+C+L),$$(C+L)],w:`Assets − all liabilities = ${$$(A)} − ${$$(C+L)} = ${$$(A-C-L)}.`};}},
+{g:"3.7.B",n:"Working capital",f(){const c=r(10,30,2)*1000,ar=r(4,14,2)*1000,inv=r(6,20,2)*1000,cl=r(8,19,1)*1000,b=r(60,120,10)*1000;return{q:`A shop has ${$$(c)} in cash, ${$$(ar)} in accounts receivable, ${$$(inv)} in inventory and a ${$$(b)} building. It owes ${$$(cl)} this year. How much working capital does it have?`,a:[$$(c+ar+inv-cl),$$(c+ar+inv+b-cl),$$(c-cl),$$(c+ar+inv)],w:`Current assets = ${$$(c+ar+inv)}. The building isn't a current asset. ${$$(c+ar+inv)} − ${$$(cl)} = ${$$(c+ar+inv-cl)}.`};}},
+{g:"3.7.C",n:"Personal net worth",f(){const s=r(2,20,1)*1000,car=r(6,18,1)*1000,l=r(2,12,1)*1000,cc=r(500,3000,500);return{q:`Jo has ${$$(s)} in savings and a car worth ${$$(car)}. She owes ${$$(l)} on student loans and ${$$(cc)} on a credit card. What is her net worth?`,a:[$$(s+car-l-cc),$$(s+car),$$(s-l-cc),$$(l+cc)],w:`Owns ${$$(s+car)} − owes ${$$(l+cc)} = ${$$(s+car-l-cc)}.`};}},
+{g:"3.8.A",n:"Ending cash",f(){const b=r(8,30,1)*1000,i=r(30,80,1)*1000,d=pick([-7,-5,-4,-3,3,4,6,9])*1000,o=i-d;return{q:`A business starts the quarter with ${$$(b)} in cash. It takes in ${$$(i)} and pays out ${$$(o)}. How much cash does it have at the end?`,a:[$$(b+d),$$(d),$$(b-d),$$(b+i)],w:`Net cash flow = ${$$(i)} − ${$$(o)} = ${$$(d)}. ${$$(b)} ${d<0?"−":"+"} ${$$(Math.abs(d))} = ${$$(b+d)}.`};}}
+];
+
+const FR=[
+{g:"3.1.C",s:"<b>Nia</b>, 17, has $1,500 from a summer job. She'll need it for college textbooks in 14 months and doesn't expect to touch it before then. Her bank offers a savings account at 0.5%, a money market account with a $5,000 minimum at 1.5%, and a 12-month CD with a $500 minimum at 4%.",q:"Recommend one of the three accounts for Nia. Justify your choice using two features of the account.",pts:["Recommends the 12-month CD","Uses one feature with evidence (for example: the 4% rate is the highest)","Uses a second feature with evidence (for example: she won't need the money for 14 months, or she meets the $500 minimum)"],model:"Nia should choose the 12-month CD. It pays 4%, so she would earn about $60 in a year, compared with about $7.50 in the savings account. The CD locks up her money for 12 months, but that isn't a problem because she doesn't need it for 14 months. She also has enough for the $500 minimum, while the money market account requires $5,000."},
+{g:"3.1.B",s:"<b>Omar</b> keeps $10,000 in a savings account that pays 1% interest a year. This year, prices rose 4%.",q:"Explain how inflation affected Omar's savings this year. Use the numbers in your answer.",pts:["Says his balance grew by about $100 (1% of $10,000)","Says prices rose faster (4%) than his interest (1%)","Explains that his savings lost purchasing power, so they buy less than before"],model:"Omar earned about $100 in interest, so he now has about $10,100. But prices rose 4%, which means what cost $10,000 last year now costs about $10,400. His savings grew more slowly than prices, so they lost purchasing power. He has more dollars, but they buy less."},
+{g:"3.2.B",s:"Two people apply for the same $8,000 loan. <b>Bea</b> earns $52,000, has $6,000 in savings and has never missed a payment. <b>Cal</b> earns $60,000, has no savings, owes $19,000 on credit cards and has paid late four times this year.",q:"Identify which applicant is more creditworthy and explain why. Then describe how the lender might treat the other applicant differently.",pts:["Identifies Bea as more creditworthy","Explains why using at least two details (savings, payment history, or low debt)","Describes a likely difference for Cal: a higher interest rate, collateral, or a denied loan"],model:"Bea is more creditworthy. Even though she earns less than Cal, she has $6,000 in savings and a perfect payment history, so she's less likely to default. Cal owes $19,000 on credit cards and has paid late four times this year. The lender might turn Cal down or charge him a higher interest rate to make up for the added risk."},
+{g:"3.2.C",s:"<b>Tess</b> owes $2,400 on a credit card at 24% and $9,000 on a car loan at 6%. After her bills, she has an extra $250 each month. She plans to split it evenly between the two debts.",q:"Recommend a better strategy for Tess's extra $250 and explain how it would help her. Then describe one other step that could improve her credit score.",pts:["Recommends putting the full $250 toward the credit card first","Explains that 24% interest costs far more than 6%, so she saves money and gets out of debt sooner","Describes another step, such as paying every bill on time or using her card less"],model:"Tess should put the full $250 toward the credit card while making the regular payments on her car loan. The card charges 24%, four times the rate on the car loan, so paying it off first saves her the most interest. Once it's gone, she can put that money toward the car. To improve her credit score, she should also pay every bill on time."},
+{g:"3.3.B",s:"<b>Coastal Kayaks</b> just hired its first accountant, Mina, and its first finance manager, Drew. Last quarter's sales went up, but the company still ran short of money.",q:"Describe one task Mina would do and one task Drew would do to help Coastal Kayaks understand the problem.",pts:["Describes an accounting task, such as recording transactions or preparing financial statements","Describes a finance task, such as analyzing the statements or recommending a strategy","Connects at least one task to the problem of running short of money"],model:"Mina, the accountant, would record every transaction from the quarter and prepare the financial statements, including one that shows cash coming in and going out. Drew, the finance manager, would study those statements to find out why cash ran short even though sales grew. For example, he might find that customers are paying late and recommend asking for payment sooner."},
+{g:"3.4.A",ch:"suds",q:"Identify one one-time expenditure and one initial expense that will become ongoing. Then explain why the owner should separate the two when she plans her budget.",pts:["Identifies a one-time expenditure (van, equipment, license, or logo and website)","Identifies an ongoing initial expense (insurance, supplies, or ads)","Explains that ongoing costs must be paid again each month, so she needs money beyond launch day"],model:"The $12,000 van is a one-time expenditure, because she buys it once to launch. The $300 for insurance is an initial expense that becomes ongoing, because she has to pay it every month. Separating them matters because the van won't show up in next month's budget, but insurance will. If she only plans for launch day, she could run out of money before she has enough customers."},
+{g:"3.4.B",s:"<b>Stitch Lab</b> sells custom hoodies. Its costs include blank hoodies ($14 each), rent on its shop ($1,800 a month), ink, and an Instagram ad budget of $400 a month.",q:"Classify the blank hoodies and the shop rent as direct or indirect, and as fixed or variable. Explain what happens to each cost if Stitch Lab doubles its sales.",pts:["Classifies blank hoodies as a direct, variable cost","Classifies shop rent as an indirect, fixed cost","Explains that hoodie costs double while rent stays at $1,800"],model:"The blank hoodies are a direct cost because they go into each product, and they're variable because Stitch Lab buys more when it sells more. The shop rent is an indirect cost because it supports the whole business, and it's fixed because it doesn't depend on sales. If sales double, the cost of blank hoodies doubles too, but rent stays at $1,800 a month."},
+{g:"3.5.B",s:"<b>GreenCrate</b>, a one-year-old company that delivers snacks to offices, needs $50,000 to expand. It has some revenue but no profit yet. The founder, Lena, says keeping full control of decisions matters most to her.",q:"Explain one advantage and one disadvantage of equity financing for GreenCrate. Then explain why getting a business bank loan might be difficult.",pts:["Explains an advantage of equity: no loan payments or interest while the company isn't profitable","Explains a disadvantage: Lena gives up some control and a share of future profits","Explains that banks usually want about two years in business, proven revenue, and the ability to repay"],model:"One advantage of equity financing is that GreenCrate wouldn't have to make loan payments, which helps because it isn't profitable yet. A disadvantage is that investors would become part owners, so Lena would give up some control and part of the future profits, and control is what she cares about most. A bank loan might be hard to get because the company is only a year old. Banks usually want about two years of operation and proof that the business can repay."},
+{g:"3.5.C",s:"<b>Mr. Alvarez</b> is retired and lives on his savings. A friend offers him two choices: a bond from a large, stable corporation that pays 5% a year, or shares in a brand-new robotics startup that “could triple in value.”",q:"Identify which choice better fits Mr. Alvarez and explain why, using the ideas of risk and return.",pts:["Identifies the bond as the better fit","Explains that he likely has low risk tolerance because he depends on his savings","Explains the tradeoff: the startup may return more, but he could lose his whole investment"],model:"The bond fits Mr. Alvarez better. He lives on his savings, so he probably has a low risk tolerance and needs steady income, and the bond pays 5% interest a year. The startup could earn much more, but higher returns come with higher risk. If the startup shut down, he could lose everything he invested."},
+{g:"3.5.D",s:"Pitch from <b>SnapRack</b>, a bike rack for apartments: “People in small apartments will love SnapRack. We need $20,000. We'll make lots of money because everyone rides bikes. Our team is really passionate.”",q:"Describe two weaknesses in SnapRack's pitch and recommend how to fix each one.",pts:["Describes one weakness (no evidence of demand, no financial projections, no use for the funds, or no team qualifications)","Describes a second, different weakness","Recommends a specific fix for each one"],model:"First, SnapRack gives no evidence that people want the product. It should share market research, such as survey results or pre-orders from apartment renters. Second, it asks for $20,000 without explaining what the money is for or how much it expects to earn. It should show how the money will be spent and include a projected income statement so investors can judge the risk and return."},
+{g:"3.6.B",ch:"lantern",q:"Calculate the gross profit margin for 2025 and 2026. Then explain what the change suggests about Lantern Books.",pts:["Calculates 2025: $160,000 ÷ $400,000 = 40%","Calculates 2026: $161,000 ÷ $460,000 = 35%","Explains that direct costs grew faster than sales, so each sales dollar leaves less gross profit"],model:"In 2025 the gross profit margin was $160,000 ÷ $400,000 = 40%. In 2026 it was $161,000 ÷ $460,000 = 35%. The margin fell because the cost of goods sold grew faster than sales. Lantern Books now keeps only 35 cents of each sales dollar after paying for its books. It may be paying suppliers more or pricing its books too low."},
+{g:"3.6.B",ch:"lantern",s:"The owner of Lantern Books says, “We had our best year ever. Sales went up 15%!”",q:"Evaluate the owner's claim using net profit. Then recommend one action to improve profitability.",pts:["Says sales did grow 15%, but net profit fell from $44,000 to $36,800 (about 16%)","Concludes that the claim is misleading because the store earned less","Recommends a fitting action, such as finding a cheaper supplier, raising prices, or cutting operating expenses, and says how it would help"],model:"The owner is right that sales rose 15%, from $400,000 to $460,000. But net profit fell from $44,000 to $36,800, a drop of about 16%, so it wasn't the store's best year. The biggest problem was the cost of goods sold, which rose $59,000. The owner should negotiate lower prices with suppliers or look for a new one. Lower direct costs would raise gross profit and leave more net profit."},
+{g:"3.6.C",ch:"devon",q:"Devon wants to save $4,800 in the next 12 months for a move. Use his budget to explain whether he can reach his goal without changing his spending. If not, recommend a specific change.",pts:["Calculates that he needs $400 a month ($4,800 ÷ 12)","Says that $200 savings + $200 left over = $400, so he can just reach the goal","Explains a risk or tradeoff: nothing is left for surprises, so a small cut in another category would help"],model:"Devon needs $4,800 ÷ 12 = $400 a month. He already saves $200, and he has $200 left over, so he can reach the goal if he saves both. But that leaves nothing for surprises like a car repair. To be safer, he could cut fun and eating out from $300 to $200, which gives him a $100 cushion each month."},
+{g:"3.7.B",ch:"harbor",q:"Harbor Cycles wants to borrow $40,000. Using the balance sheet, describe one reason a lender might say yes and one reason it might hesitate.",pts:["Gives a reason to say yes with evidence (for example: current assets of $50,000 cover current liabilities of $30,000, or equity is a positive $60,000)","Gives a reason to hesitate with evidence (for example: it already owes $90,000, more than its owners' equity)","Connects the evidence to the business's ability to repay"],model:"A lender might say yes because Harbor Cycles has $50,000 in current assets and only $30,000 in current liabilities, so it can pay its short-term bills. It might hesitate because the company already owes $90,000, which is more than its $60,000 in owners' equity. Another $40,000 would raise its debt to $130,000 and make it harder to repay every loan."},
+{g:"3.7.A",s:"<b>Riverside Print Shop</b> owns $12,000 in cash, $8,000 in paper and ink, a $45,000 printing press and a trademark worth $5,000. It owes $6,000 to suppliers and $24,000 on a five-year loan.",q:"Calculate total assets, total liabilities, and owners' equity. Then identify one current asset and explain why it's current.",pts:["Calculates total assets of $70,000 and total liabilities of $30,000","Calculates owners' equity of $40,000","Identifies cash or inventory (paper and ink) as current because it's liquid and used in day-to-day operations"],model:"Total assets are $12,000 + $8,000 + $45,000 + $5,000 = $70,000. Total liabilities are $6,000 + $24,000 = $30,000. Owners' equity is $70,000 − $30,000 = $40,000. The paper and ink are current assets because they're inventory that can be turned into cash fairly quickly and are used in day-to-day operations."},
+{g:"3.8.B",ch:"pine",q:"Explain why Pine Street Catering's cash position is a concern even though it still has $7,500. Then recommend one way to improve its cash flow.",pts:["Uses evidence of the problem (cash fell by $4,500 even with a $10,000 loan)","Explains the risk: it may not be able to pay employees, suppliers, or rent","Recommends a fitting action, such as collecting from customers faster, getting longer supplier terms, or raising funds"],model:"Pine Street Catering's cash fell from $12,000 to $7,500, even though it borrowed $10,000. Without the loan, it would have run out of cash. Customer payments of $48,000 don't cover the $53,500 it pays for employees, suppliers, rent and interest, so it could soon be unable to pay its bills. It should ask customers to pay a deposit when they book, which would bring cash in before it has to buy food."},
+{g:"3.8.B",s:"<b>Bright Signs</b> made a $25,000 profit last quarter. Most of its customers have 90 days to pay. Its suppliers want payment in 15 days. This week, Bright Signs can't make payroll.",q:"Explain how a profitable business can run out of cash. Use evidence from the scenario.",pts:["Explains that profit isn't the same as cash in the bank","Uses the timing evidence: customers pay in 90 days, but suppliers want payment in 15","Explains the result: cash goes out before it comes in, so it can't pay its workers"],model:"Profit and cash aren't the same thing. Bright Signs counted its sales as profit before customers paid. Those customers have 90 days to pay, but Bright Signs has to pay its suppliers in 15 days. Cash goes out long before it comes in, so the company can't make payroll this week even though it earned a $25,000 profit."},
+{g:"3.9.A",s:"<b>Paul</b> runs the only register at a small hardware store and also does the bookkeeping. The owner never checks the records. Paul is behind on his rent.",q:"Identify one unethical act Paul might be tempted to commit and explain why the situation makes it more likely. Then recommend one safeguard.",pts:["Identifies an act, such as embezzlement or falsifying records","Explains why it's more likely: money pressure, easy access to cash, or no oversight","Recommends a safeguard, such as splitting the two jobs, a second person counting cash, or regular audits"],model:"Paul might be tempted to embezzle by taking cash and changing the records to hide it. It's more likely because he's behind on rent, he handles all the cash, and nobody checks his work. The owner should split the two jobs, so that one person runs the register and another does the bookkeeping. Then no one person could take money and cover it up."},
+{g:"3.9.B",s:"A public company's executives report $12 million in sales that never happened, just before they ask a bank for a loan.",q:"Identify the unethical practice and explain why the executives might do it. Then explain how an independent audit could help.",pts:["Identifies fraud (falsifying financial statements)","Explains the incentive: better loan terms or a higher stock price","Explains that outside accountants check the records and can find sales that aren't real"],model:"This is fraud, because the executives put false numbers in their financial statements. They might do it to look more profitable so the bank approves the loan or offers a lower interest rate. It could also push up the stock price. An independent audit helps because accountants from outside the company check the records. With no reason to protect the executives, they could discover that the $12 million in sales has no evidence behind it."}
+];
+
+/* =================== GAME =================== */
+const COLORS=["c0","c1","c2","c3"],LET=["A","B","C","D"];
+const SHAPES=['<svg viewBox="0 0 40 40"><path d="M20 4 37 34H3Z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="2" fill="#fff"/></svg>'];
+const KEY="ap-business-unit3-review-v1";
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a0=>{const a=a0.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const bank=t=>t==="c"?MC:t==="m"?MATH:FR;
+const modOf=it=>it.t==="v"?TERMS[it.i][0]:bank(it.t)[it.i].g.slice(0,3);
+/* progress shared with the main AP Business page: the last 20 answers in each module */
+const PROG="ap-business-progress-v1";
+function progress(){try{return JSON.parse(localStorage.getItem(PROG)||"{}")||{};}catch(e){return {};}}
+function logProgress(m,x){try{const p=progress(),o=p[m]||{n:0,last:[]};o.n++;o.last=[...o.last,+x.toFixed(2)].slice(-20);p[m]=o;localStorage.setItem(PROG,JSON.stringify(p));}catch(e){}}
+const modPct=(p,m)=>p[m]&&p[m].last.length?Math.round(p[m].last.reduce((a,b)=>a+b,0)/p[m].last.length*100):null;
+const cfg={mods:Object.keys(MODS),mix:"all",len:30};
+/* a link ending in #3.6 (or #3.6,3.7) opens with only those modules chosen */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).split(",").filter(k=>MODS[k]);if(h.length){cfg.mods=h.sort();return true;}return false;}
+fromHash();
+addEventListener("hashchange",()=>{if(fromHash()&&(!S||S.screen!=="q"))renderSetup();});
+let S=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");return s&&s.screen==="q"?s:null;}catch(e){return null;}}
+function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+/* ---------- charts ---------- */
+const PAL=["#1B6FD1","#E0612F","#2A8A2A","#C98500"];
+function niceMax(v){const p=10**Math.floor(Math.log10(v)),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;}
+function chartHTML(key){
+  if(CHARTS[key].type==="org"){const o=CHARTS[key];return `<div class="chart org" role="img" aria-label="${esc(o.title+". "+o.top.join(" oversees ")+". "+o.cols.map(c=>c[0]+" oversees "+c.slice(1).join(", ")).join(". "))}"><h4>${esc(o.title)}</h4>${o.top.map(t=>`<div class="tp"><span>${esc(t)}</span></div>`).join("")}<div class="cols">${o.cols.map(c=>`<div class="col"><span class="hd">${esc(c[0])}</span><ul>${c.slice(1).map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div></div>`;}
+  if(CHARTS[key].type==="table"){const t=CHARTS[key],wide=t.head.length>3;
+    return `<div class="chart stmt ${wide?"wide":""}"><h4>${esc(t.title)}</h4><table><thead><tr>${t.head.map((h,k)=>`<th class="${/\d/.test(t.rows[0][k])?"num":""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((w,k)=>`<tr class="${(t.bold||[]).includes(k)?"b":""} ${(t.bold||[]).includes(k)&&k===t.rows.length-1?"last":""}">${w.map(x=>`<td class="${/^[(−-]?\$|^\d+%$/.test(x)?"num":""}">${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
+  const c=CHARTS[key],small=innerWidth<640,W=small?420:640,H=300,L=56,R=12,T=30,B=small?58:44,pw=W-L-R,ph=H-T-B;
+  const fmt=v=>(c.pre?c.unit:"")+v.toLocaleString()+(!c.pre&&c.unit?c.unit:"");
+  let s="";
+  const legend=c.series.length>1?`<div style="display:flex;gap:16px;flex-wrap:wrap;margin:0 4px 4px;font-weight:700;font-size:.95rem">${c.series.map((se,k)=>`<span><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${PAL[k]};vertical-align:-2px;margin-right:6px"></i>${esc(se.name)}</span>`).join("")}</div>`:"";
+  if(c.type==="pie"){
+    const tot=c.series[0].vals.reduce((a,b)=>a+b,0);let a0=-Math.PI/2;const cx=150,cy=150,r=125;
+    c.series[0].vals.forEach((v,k)=>{const a1=a0+v/tot*2*Math.PI,lg=a1-a0>Math.PI?1:0;
+      s+=`<path d="M${cx},${cy} L${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r} 0 ${lg} 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)} Z" fill="${PAL[k]}" stroke="#fff" stroke-width="3"/>`;a0=a1;});
+    s+=c.x.map((lab,k)=>`<rect x="320" y="${60+k*48}" width="26" height="26" rx="4" fill="${PAL[k]}"/><text x="358" y="${80+k*48}" font-size="22" font-weight="700" fill="#14212A">${esc(lab)}: ${c.series[0].vals[k]}%</text>`).join("");
+    return `<div class="chart"><h4>${esc(c.title)}</h4><svg viewBox="0 0 640 300" role="img" aria-label="${esc(c.title)}">${s}</svg></div>`;
+  }
+  const tot=c.type==="stacked"?c.x.map((_,i)=>c.series.reduce((a,se)=>a+se.vals[i],0)):[];
+  const max=c.max||niceMax(Math.max(...(c.type==="stacked"?tot:c.series.flatMap(se=>se.vals))));
+  const y=v=>T+ph-v/max*ph;
+  for(let k=0;k<=4;k++){const v=max*k/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8EA"/><text x="${L-8}" y="${y(v)+6}" text-anchor="end" font-size="17" fill="#5A6B73">${fmt(+v.toFixed(1))}</text>`;}
+  const n=c.x.length,step=pw/n;
+  c.x.forEach((lab,i)=>{const ls=small&&lab.length>7?lab.split(" "):[lab];ls.forEach((w,q)=>{s+=`<text x="${L+step*(i+.5)}" y="${H-B+30+q*19}" text-anchor="middle" font-size="${small?16:18}" font-weight="700" fill="#14212A">${esc(w)}</text>`;});});
+  if(c.type==="bar"||c.type==="stacked"){
+    const bw=Math.min(90,step*.6);
+    c.x.forEach((_,i)=>{let base=0;const x=L+step*(i+.5)-bw/2;
+      c.series.forEach((se,k)=>{const v=se.vals[i];s+=`<rect x="${x}" y="${y(base+v)}" width="${bw}" height="${y(base)-y(base+v)}" fill="${PAL[k]}"/>`;
+        if(c.type==="stacked")s+=`<text x="${x+bw/2}" y="${(y(base)+y(base+v))/2+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${fmt(v)}</text>`;base+=v;});
+      s+=`<text x="${x+bw/2}" y="${y(base)-8}" text-anchor="middle" font-size="18" font-weight="800" fill="#14212A">${c.type==="stacked"?"Total "+fmt(base):fmt(base)}</text>`;});
+  }else{
+    c.series.forEach((se,k)=>{const pts=se.vals.map((v,i)=>[L+step*(i+.5),y(v)]);
+      s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${PAL[k]}" stroke-width="4" stroke-linejoin="round"/>`;
+      pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${PAL[k]}"/><text x="${p[0]}" y="${p[1]+(c.series.length>1&&se.vals[i]<c.series[1-k].vals[i]&&p[1]<T+ph-24?26:-12)}" text-anchor="middle" font-size="${n>8?14:16}" font-weight="700" fill="${PAL[k]}" stroke="#fff" stroke-width="4" paint-order="stroke">${fmt(se.vals[i])}</text>`;});});
+  }
+  return `<div class="chart"><h4>${esc(c.title)}</h4>${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${s}</svg></div>`;
+}
+
+/* ---------- setup ---------- */
+const GROUPS=[["All nine",Object.keys(MODS)],["Personal finance (3.1–3.2)",["3.1","3.2"]],["Business finance (3.3–3.9)",Object.keys(MODS).slice(2)],["Three statements (3.6–3.8)",["3.6","3.7","3.8"]],["Clear",[]]];
+function renderSetup(){
+  const saved=loadSaved(),pr=progress();
+  const cnt=(k,arr,f)=>arr.filter(x=>k.includes(f(x))).length,gm=q=>q.g.slice(0,3);
+  const n={v:cnt(cfg.mods,TERMS,t=>t[0]),c:cnt(cfg.mods,MC,gm),m:cnt(cfg.mods,MATH,gm),f:cnt(cfg.mods,FR,gm)};
+  const have={all:n.v,vocab:n.v,goals:n.c,math:n.m,frq:n.f}[cfg.mix];
+  const same=l=>l.length===cfg.mods.length&&l.every(x=>cfg.mods.includes(x));
+  app.innerHTML=`<main class="wrap">
+   <a class="home" href="index.html">← All business games</a>
+   <h1>The Bottom Line</h1>
+   <p class="lede">Unit 3 review: Personal Saving and Borrowing, and Business Finance and Accounting. Pick your modules, then practice. Questions and answers are shuffled every game.</p>
+   <div class="group"><span class="lab">Modules</span>
+     <div class="quick" id="quick">${GROUPS.map(([a,l],k)=>`<button data-k="${k}" aria-pressed="${same(l)}">${a}</button>`).join("")}</div>
+     <div class="seg mods" id="mods">${Object.entries(MODS).map(([k,v])=>{const p=modPct(pr,k);return `<button data-v="${k}" aria-pressed="${cfg.mods.includes(k)}"><b>${k}</b><small>${v}</small>${p===null?"":`<i>${p}%</i>`}</button>`;}).join("")}</div></div>
+   <div class="group"><span class="lab">What to practice</span><div class="seg" id="mix">
+     ${[["all","Everything","mixed together"],["vocab","Vocabulary",n.v+" terms"],["goals","Learning goals",n.c+" questions"],["math","Math practice",n.m?"new numbers each time":"none in these modules"],["frq","Free response",n.f+" prompts"]].map(([k,a,b])=>`<button data-v="${k}" aria-pressed="${cfg.mix===k}">${a}<small>${b}</small></button>`).join("")}</div></div>
+   <div class="group"><span class="lab">How many questions</span><div class="seg" id="len">${(cfg.mix==="frq"?[3,5,10,0]:cfg.mix==="math"?[10,20,30]:[15,30,50,0]).map(x=>`<button data-v="${x}" aria-pressed="${cfg.len===x}">${x||"All"}</button>`).join("")}</div></div>
+   <div class="row" style="margin-top:1.2em"><button class="btn big" id="start" ${have?"":"disabled"}>Start</button>
+     ${saved?`<button class="btn ghost" id="resume">Resume (question ${saved.i+1} of ${saved.deck.length})</button>`:""}${cfg.mods.length?"":`<span class="hint">Choose at least one module.</span>`}</div>
+   <div class="how">
+     <div><b>Vocabulary</b>Match each term to its meaning.</div>
+     <div><b>Learning goals</b>Apply ideas to scenarios, graphs and financial statements, the way the AP exam asks.</div>
+     <div><b>Math practice</b>Interest, break-even, margins, net worth and cash flow. Keep scratch paper handy.</div>
+     <div><b>Free response</b>Write your answer, then check it against a checklist and a sample answer.</div>
+   </div>
+   <p class="hint" style="margin-top:1em">Your progress is saved on this device only. No account needed.</p></main>`;
+  document.getElementById("quick").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.mods=GROUPS[+b.dataset.k][1].slice();renderSetup();};
+  document.getElementById("mods").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;cfg.mods=cfg.mods.includes(v)?cfg.mods.filter(x=>x!==v):[...cfg.mods,v].sort();renderSetup();};
+  document.getElementById("mix").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.mix=b.dataset.v;cfg.len={frq:3,math:10}[cfg.mix]||30;renderSetup();};
+  document.getElementById("len").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.len=+b.dataset.v;renderSetup();};
+  document.getElementById("start").onclick=()=>start();
+  if(saved)document.getElementById("resume").onclick=()=>{S=saved;render();};
+}
+
+/* ---------- deck ---------- */
+function vocabItem(i){
+  const m=TERMS[i][0];let pool=TERMS.map((t,k)=>k).filter(k=>k!==i&&TERMS[k][0]===m);
+  if(pool.length<3)pool=pool.concat(shuffle(TERMS.map((t,k)=>k).filter(k=>k!==i&&TERMS[k][0]!==m)).slice(0,3-pool.length));
+  return {t:"v",i,mode:Math.random()<.65?"d2t":"t2d",opts:shuffle([i,...shuffle(pool).slice(0,3)])};
+}
+function mathItem(i){let x;do{x=MATH[i].f();}while(new Set(x.a).size<4);return {t:"m",i,q:x.q,a:x.a,w:x.w,opts:shuffle([0,1,2,3])};}
+function buildDeck(items){
+  return items.map(it=>it.t==="v"?vocabItem(it.i):it.t==="m"?mathItem(it.i):it.t==="c"?{t:"c",i:it.i,opts:shuffle([0,1,2,3])}:{t:"f",i:it.i});
+}
+function start(retry){
+  let items;
+  if(retry)items=shuffle(retry);
+  else{
+    const m=cfg.mods;
+    const V=shuffle(TERMS.map((t,i)=>i).filter(i=>m.includes(TERMS[i][0]))).map(i=>({t:"v",i}));
+    const C=shuffle(MC.map((q,i)=>i).filter(i=>m.includes(MC[i].g.slice(0,3)))).map(i=>({t:"c",i}));
+    const F=shuffle(FR.map((q,i)=>i).filter(i=>m.includes(FR[i].g.slice(0,3)))).map(i=>({t:"f",i}));
+    const mi=MATH.map((q,i)=>i).filter(i=>m.includes(MATH[i].g.slice(0,3))),M=[];
+    const want=cfg.mix==="math"?cfg.len:mi.length;while(mi.length&&M.length<want)M.push(...shuffle(mi).map(i=>({t:"m",i})));
+    if(cfg.mix==="math")items=M.slice(0,cfg.len);
+    else if(cfg.mix==="vocab")items=cfg.len?V.slice(0,cfg.len):V;
+    else if(cfg.mix==="goals")items=cfg.len?C.slice(0,cfg.len):C;
+    else if(cfg.mix==="frq")items=cfg.len?F.slice(0,cfg.len):F;
+    else{
+      const n=cfg.len||V.length+C.length+F.length+M.length;
+      const nf=cfg.len?Math.min(F.length,Math.max(1,Math.round(n*.1))):F.length,nm=cfg.len?Math.min(M.length,Math.round(n*.17)):M.length;
+      let nv=Math.min(V.length,Math.round((n-nf-nm)*.4)),nc=Math.min(C.length,n-nf-nm-nv);
+      nv=Math.min(V.length,n-nf-nm-nc);
+      const mcq=shuffle([...V.slice(0,nv),...C.slice(0,nc),...M.slice(0,nm)]),fr=F.slice(0,nf);
+      items=[];const gap=(mcq.length+fr.length)/Math.max(1,fr.length);let fi=0;
+      const total=mcq.length+fr.length;
+      for(let k=0;k<total;k++){if(fi<fr.length&&k>=Math.round(gap*(fi+.6)))items.push(fr[fi++]);else items.push(mcq.shift()||fr[fi++]);}
+    }
+  }
+  if(!items.length){renderSetup();return;}
+  S={screen:"q",deck:buildDeck(items),i:0,score:0,streak:0,best:0,res:[],state:"ask",pick:-1,draft:"",checks:[]};
+  render();
+}
+
+/* ---------- question views ---------- */
+function render(){save();if(S.screen==="q")renderQ();else renderResults();}
+function header(it){
+  const d=S.deck,pct=Math.round(S.i/d.length*100);
+  let chip;
+  if(it.t==="v")chip=`<span class="chip v">Vocabulary · Module ${TERMS[it.i][0]}</span>`;
+  else if(it.t==="m")chip=`<span class="chip m">Math practice · Module ${modOf(it)}</span><div class="goal">${esc(MATH[it.i].n)}</div>`;
+  else if(it.t==="c")chip=`<span class="chip c">Learning goal ${MC[it.i].g}</span><div class="goal">${esc(GOALS[MC[it.i].g])}</div>`;
+  else chip=`<span class="chip f">Free response · Learning goal ${FR[it.i].g}</span><div class="goal">${esc(GOALS[FR[it.i].g])}</div>`;
+  return `<div class="top"><div class="meta">Question ${S.i+1} of ${d.length}<small>${esc(MODS[modOf(it)])}</small></div><div class="spacer"></div><div class="score">${S.score.toLocaleString()} pts<small>${S.streak>1?S.streak+" in a row":" "}</small></div></div>
+   <div class="prog"><i style="width:${pct}%"></i></div>${chip}`;
+}
+function mcParts(it){
+  if(it.t==="v"){const T=TERMS[it.i];
+    return it.mode==="d2t"
+      ?{q:`<div class="qcard def"><span class="lbl">Which term matches this definition?</span>${esc(T[2])}</div>`,opt:k=>TERMS[it.opts[k]][1],ok:k=>it.opts[k]===it.i,long:false,why:`<b>${esc(T[1])}</b>: ${esc(T[2])}`}
+      :{q:`<div class="qcard"><span class="lbl">What does this term mean?</span>${esc(T[1])}</div>`,opt:k=>TERMS[it.opts[k]][2],ok:k=>it.opts[k]===it.i,long:true,why:`<b>${esc(T[1])}</b>: ${esc(T[2])}`};}
+  if(it.t==="m")return {q:`<div class="qcard">${esc(it.q)}</div>`,opt:k=>it.a[it.opts[k]],ok:k=>it.opts[k]===0,long:false,why:esc(it.w)};
+  const Q=MC[it.i];
+  return {q:(Q.ch?chartHTML(Q.ch):"")+`<div class="qcard">${esc(Q.q)}</div>`,opt:k=>Q.a[it.opts[k]],ok:k=>it.opts[k]===0,long:Q.a.some(x=>x.length>48),why:esc(Q.why)};
+}
+function renderQ(){
+  const it=S.deck[S.i];
+  if(it.t==="f")return renderFR(it);
+  const P=mcParts(it),done=S.state==="done",okK=[0,1,2,3].find(P.ok),got=S.pick===okK,last=S.i+1>=S.deck.length;
+  app.innerHTML=`<main class="wrap ${done?"done":""}">${header(it)}${P.q}
+   <div class="tiles ${P.long?"long":""}">${[0,1,2,3].map(k=>`<button class="tile ${COLORS[k]} ${done?(P.ok(k)?"ok":"no"):""} ${k===S.pick?"mine":""}" data-k="${k}" ${done?"disabled":""}>${SHAPES[k]}<span class="lt">${LET[k]}</span><span class="tx">${esc(P.opt(k))}</span></button>`).join("")}</div>
+   ${done?`<div class="why"><span class="${got?"y":"n"}">${got?"Correct! +100":"Not quite."}</span> ${got?"":`The answer is <b>${LET[okK]}</b>. `}${P.why}</div>`:""}
+   <div class="bar"><button class="btn ghost" id="quit">Finish early</button><span class="hint">${done?"":"Tap an answer, or press 1 to 4."}</span><div class="spacer"></div>${done?`<button class="btn big" id="next">${last?"See my results":"Next"}</button>`:""}</div></main>`;
+  app.querySelector(".tiles").onclick=e=>{const b=e.target.closest("button[data-k]");if(b&&!b.disabled)answer(+b.dataset.k);};
+  bindBar();
+}
+function answer(k){
+  if(S.state!=="ask")return;
+  const it=S.deck[S.i],P=mcParts(it),ok=P.ok(k);
+  S.pick=k;S.state="done";
+  if(ok){S.score+=100;S.streak++;S.best=Math.max(S.best,S.streak);}else S.streak=0;
+  S.res.push({t:it.t,i:it.i,m:modOf(it),earned:ok?1:0,max:1,...(it.t==="m"?{q:it.q,x:it.a[0],w:it.w}:{})});logProgress(modOf(it),ok?1:0);
+  render();
+}
+function renderFR(it){
+  const Q=FR[it.i],last=S.i+1>=S.deck.length;
+  const top=header(it)+(Q.s?`<div class="scen">${Q.s}</div>`:"")+(Q.ch?chartHTML(Q.ch):"")+`<div class="qcard">${esc(Q.q)}</div>`;
+  if(S.state==="ask"){
+    app.innerHTML=`<main class="wrap">${top}
+     <textarea id="ans" placeholder="Write your answer in complete sentences. Name the concept, then explain why it fits the scenario.">${esc(S.draft)}</textarea>
+     <div class="bar"><button class="btn ghost" id="quit">Finish early</button><button class="btn ghost" id="stuck">I'm stuck, show me</button><div class="spacer"></div><button class="btn big" id="check">Check my answer</button></div></main>`;
+    const ta=document.getElementById("ans");
+    ta.oninput=()=>{S.draft=ta.value;save();};
+    document.getElementById("check").onclick=()=>{if(!S.draft.trim()){ta.focus();ta.placeholder="Write something first, even a sentence or two. Or tap “I'm stuck” to see what a full answer looks like.";return;}S.state="grade";S.checks=Q.pts.map(()=>false);render();};
+    document.getElementById("stuck").onclick=()=>{S.state="grade";S.checks=Q.pts.map(()=>false);render();};
+    bindBar();return;
+  }
+  const graded=S.state==="done",have=S.checks.filter(Boolean).length;
+  app.innerHTML=`<main class="wrap">${top}
+   ${S.draft.trim()?`<div class="yours"><b>Your answer</b>${esc(S.draft)}</div>`:`<div class="yours"><b>Your answer</b><i>(left blank)</i></div>`}
+   <div class="rubric"><h3>${graded?"Your score":"Check what your answer does. A full-credit answer would:"}</h3>
+     ${Q.pts.map((p,k)=>`<label><input type="checkbox" data-k="${k}" ${S.checks[k]?"checked":""} ${graded||!S.draft.trim()?"disabled":""}><span>${esc(p)}</span></label>`).join("")}</div>
+   <div class="model"><h3>Sample full-credit answer</h3>${esc(Q.model)}</div>
+   ${graded?`<div class="why"><span class="${have===Q.pts.length?"y":"n"}">${have} of ${Q.pts.length} points (+${have*100})</span> ${have===Q.pts.length?"Full credit. Nice work.":"Compare your answer with the sample, and notice what the missing points ask for. This prompt goes on your study list."}</div>`:""}
+   <div class="bar"><button class="btn ghost" id="quit">Finish early</button><div class="spacer"></div>
+     ${graded?`<button class="btn big" id="next">${last?"See my results":"Next"}</button>`:`<button class="btn big" id="score">Score it: ${have} of ${Q.pts.length} points</button>`}</div></main>`;
+  app.querySelectorAll(".rubric input").forEach(cb=>cb.onchange=()=>{S.checks[+cb.dataset.k]=cb.checked;const b=document.getElementById("score");if(b)b.textContent=`Score it: ${S.checks.filter(Boolean).length} of ${Q.pts.length} points`;save();});
+  const sc=document.getElementById("score");
+  if(sc)sc.onclick=()=>{const h=S.checks.filter(Boolean).length;S.score+=h*100;if(h===Q.pts.length){S.streak++;S.best=Math.max(S.best,S.streak);}else S.streak=0;S.res.push({t:"f",i:it.i,m:modOf(it),earned:h,max:Q.pts.length});logProgress(modOf(it),h/Q.pts.length);S.state="done";render();};
+  bindBar();
+}
+function bindBar(){
+  const q=document.getElementById("quit");if(q)q.onclick=()=>{S.screen="results";render();};
+  const n=document.getElementById("next");if(n){n.onclick=next;n.focus({preventScroll:true});}
+}
+function next(){
+  if(S.i+1>=S.deck.length){S.screen="results";render();return;}
+  S.i++;S.state="ask";S.pick=-1;S.draft="";S.checks=[];render();window.scrollTo({top:0});
+}
+
+/* ---------- results ---------- */
+function renderResults(){
+  clearSaved();
+  const R=S.res,sum=(f,arr=R)=>arr.reduce((a,r)=>a+f(r),0);
+  const by=t=>R.filter(r=>r.t===t),pct=(a,b)=>b?Math.round(a/b*100):0;
+  const tot=sum(r=>r.earned/r.max),overall=pct(tot,R.length);
+  const v=by("v"),c=by("c"),mt=by("m"),f=by("f");
+  const mods=Object.keys(MODS).filter(k=>R.some(r=>r.m===k)).map(k=>{const rs=R.filter(r=>r.m===k);return [k,pct(sum(r=>r.earned/r.max,rs),rs.length),rs.length];});
+  const missed=R.filter(r=>r.earned<r.max);
+  const weak=mods.filter(m=>m[1]<70).map(m=>m[0]);
+  const item=r=>{if(r.t==="v"){const T=TERMS[r.i];return `<li><span>Vocabulary · ${T[0]}</span><em>${esc(T[1])}</em>: ${esc(T[2])}</li>`;}
+    if(r.t==="c"){const Q=MC[r.i];return `<li><span>Learning goal ${Q.g}</span>${esc(Q.q)} <em>${esc(Q.a[0])}</em></li>`;}
+    if(r.t==="m")return `<li><span>Math practice · ${r.m} ${esc(MATH[r.i].n)}</span>${esc(r.q)} <em>${esc(r.x)}</em><br>${esc(r.w)}</li>`;
+    const Q=FR[r.i];return `<li><span>Free response · ${Q.g} · ${r.earned} of ${r.max} points</span>${esc(Q.q)}<br><em>Sample answer:</em> ${esc(Q.model)}</li>`;};
+  app.innerHTML=`<main class="wrap res">
+   <h2>Your results</h2>
+   ${R.length?`<div class="pct">${overall}%<span> overall</span></div>
+   <div class="tally">
+     ${v.length?`<div><b>${sum(r=>r.earned,v)} / ${v.length}</b>Vocabulary</div>`:""}
+     ${c.length?`<div><b>${sum(r=>r.earned,c)} / ${c.length}</b>Learning goals</div>`:""}
+     ${mt.length?`<div><b>${sum(r=>r.earned,mt)} / ${mt.length}</b>Math practice</div>`:""}
+     ${f.length?`<div><b>${sum(r=>r.earned,f)} / ${sum(r=>r.max,f)}</b>Free-response points</div>`:""}
+     <div><b>${S.score.toLocaleString()}</b>Points · best streak ${S.best}</div>
+   </div>
+   <h3 style="margin:.4em 0 .2em">By module</h3>
+   <div class="mbars">${mods.map(([k,p,n])=>`<div class="mb"><span>${k} ${esc(MODS[k])}</span><span class="tr"><i style="width:${Math.max(3,p)}%;background:${p>=80?"var(--good)":p>=60?"#D9A21B":"var(--bad)"}"></i></span><span class="pc">${p}%</span></div>`).join("")}</div>
+   <p class="hint" style="font-size:1.05rem">${weak.length?`Spend extra time on Module${weak.length>1?"s":""} ${weak.join(", ")}: reread your class packet for ${weak.length>1?"those lessons":"that lesson"}, then retry the questions you missed.`:"Every module is at 70% or higher. Try a longer round or the free-response practice to lock it in."}</p>`:`<p class="hint">You didn't answer any questions this time.</p>`}
+   <div class="row" style="margin:1em 0">${missed.length?`<button class="btn big" id="retry">Retry the ${missed.length} I missed</button>`:""}<button class="btn ${missed.length?"ghost":"big"}" id="again">New game</button><a class="btn ghost" href="index.html">All games</a></div>
+   ${missed.length?`<div class="study"><h3>Study these</h3><ol>${missed.map(item).join("")}</ol></div>`:""}
+  </main>`;
+  const rt=document.getElementById("retry");if(rt)rt.onclick=()=>start(missed.map(r=>({t:r.t,i:r.i})));
+  document.getElementById("again").onclick=()=>{S=null;renderSetup();window.scrollTo({top:0});};
+  window.scrollTo({top:0});
+}
+
+document.addEventListener("keydown",e=>{
+  if(!S||S.screen!=="q"||e.target.tagName==="TEXTAREA")return;
+  const it=S.deck[S.i];
+  if(it.t!=="f"&&S.state==="ask"&&/^[1-4]$/.test(e.key)){answer(+e.key-1);return;}
+  if(e.key==="Enter"&&S.state==="done"&&e.target.tagName!=="BUTTON"){e.preventDefault();next();}
+});
+
+window.claude?.hot?.snapshot?.(()=>S?{S}:{});
+const boot=data=>{if(data&&data.S){S=data.S;render();}else renderSetup();};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

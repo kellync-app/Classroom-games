@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open for Business: Unit 1 Review Game</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* green ledger paper, dark green ink, and the accountant's double rule under a total */
+:root{color-scheme:light;--bg:#E4EFE3;--rule:#CFE0D0;--bg2:#F7FBF5;--line:#9DB9A4;--card:#fff;--ink:#12291D;--soft:#456152;--accent:#0E6B45;--on:#fff;--good:#1E8A50;--bad:#C2352B;--a0:#C8233A;--a1:#1B66C4;--a2:#9A6700;--a3:#217A2B;--display:"Besley",Rockwell,Georgia,serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:18px/1.45 var(--body);overflow-x:clip;background:var(--bg) repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px)}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--accent)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #1B66C4;outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px))}
+.home{font-weight:700;text-decoration:none}.home:hover{text-decoration:underline}
+.btn{border:0;border-radius:10px;padding:.7em 1.3em;font-weight:800;font-size:1.05rem;background:var(--accent);color:var(--on);white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.ghost{background:var(--bg2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{filter:brightness(.97)}
+.btn.big{font-size:1.25rem;padding:.75em 1.6em}
+.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.spacer{flex:1}
+.hint{color:var(--soft);font-size:.98rem}
+/* setup */
+h1{font:900 clamp(2.5rem,7.4vw,4.4rem)/1 var(--display);letter-spacing:-.02em;margin:.35em 0 .35em;padding-bottom:.16em;width:fit-content;border-bottom:.11em double var(--ink)}
+.lede{color:var(--soft);font-size:1.15rem;margin:0 0 1.4em;max-width:38em}
+.group{margin-bottom:1.2em}
+.lab{display:block;font-weight:800;font-size:1.1rem;margin-bottom:.45em}
+.seg{display:flex;flex-wrap:wrap;gap:.45em}
+.seg button{border:2px solid var(--line);background:var(--bg2);border-radius:10px;padding:.5em .85em;font-weight:700;font-size:1rem;text-align:left}
+.seg button:hover{border-color:var(--accent)}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.seg button small{display:block;font-weight:600;font-size:.86rem;line-height:1.25}
+.quick{display:flex;flex-wrap:wrap;gap:.2em 1.1em;margin-bottom:.55em}
+.quick button{border:0;background:none;padding:.25em 0;font-weight:700;font-size:1rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.quick button[aria-pressed=true]{color:var(--ink);text-decoration:none}
+.seg.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em}
+.mods button{position:relative;padding-right:3.4em}
+.mods i{position:absolute;right:.7em;top:.5em;font-style:normal;font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
+.how{margin-top:1.6em;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:1em 1.2em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em 1.6em}
+.how div b{display:block;font:700 1.1rem var(--display);color:var(--accent);margin-bottom:.1em}
+.how div{font-size:1rem;color:var(--soft)}
+/* game */
+.top{display:flex;align-items:center;gap:.8em;flex-wrap:wrap;margin-bottom:.5em}
+.top .meta{font-weight:800}
+.top .meta small{display:block;font-weight:600;color:var(--soft);font-size:.95rem}
+.score{font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score small{display:block;font-weight:600;color:var(--soft);font-size:.95rem}
+.prog{height:8px;background:#C4D8C7;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.chip{display:inline-block;font-weight:800;font-size:.92rem;border-radius:999px;padding:.2em .8em;margin-bottom:.6em;background:var(--bg2);border:2px solid var(--line)}
+.chip.v{border-color:#1B66C4;color:#154F98}.chip.c{border-color:#9A6700;color:#754E00}.chip.m{border-color:#7A3EA8;color:#642F8C}.chip.f{border-color:var(--accent);color:var(--accent)}
+.goal{color:var(--soft);font-size:1rem;margin:-.3em 0 .6em}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);font-weight:700;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.3}
+.qcard .lbl{display:block;font-size:.65em;font-weight:800;color:var(--soft);margin-bottom:.3em}
+.qcard.def{font-weight:600}
+.scen{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.8em 1em;margin-bottom:12px;font-size:1.1rem}
+.chart{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:12px}
+.chart h4{margin:.2em .2em .4em;font-size:1.08rem}
+.chart svg{display:block;width:100%;height:auto;max-height:40vh}
+.stmt table{width:100%;border-collapse:collapse;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.stmt th{text-align:left;font-size:.95rem;color:var(--soft);border-bottom:2px solid var(--ink);padding:.15em .4em}
+.stmt td{padding:.22em .4em;border-bottom:1px solid #E1EBE2}
+.stmt td.num{text-align:right;white-space:nowrap}
+.stmt tr.b td{font-weight:800;border-top:1.5px solid var(--ink)}
+.stmt tr.last td{border-bottom:4px double var(--ink)}
+.stmt th.num{text-align:right}
+.stmt.wide td:nth-child(3),.stmt.wide th:nth-child(3){padding-left:1.4em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{display:flex;align-items:center;gap:.6em;border:0;border-radius:14px;padding:.75em .9em;min-height:76px;text-align:left;font-weight:800;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.2;color:#fff;transition:opacity .25s,transform .25s}
+.tiles.long .tile{font-weight:700;font-size:1.08rem}
+.tile svg{flex:none;width:1.4em;height:1.4em}
+.tile .lt{flex:none;font:900 1.05em var(--display)}
+.tile .tx{flex:1;font-variant-numeric:tabular-nums}
+button.tile:not(:disabled):hover{filter:brightness(1.12)}
+button.tile:disabled{cursor:default}
+.c0{background:var(--a0)}.c1{background:var(--a1)}.c2{background:var(--a2)}.c3{background:var(--a3)}
+.done .tile.no{opacity:.38;transform:scale(.98)}
+.done .tile.ok{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--ink)}
+.done .tile.no.mine{opacity:.8;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--bad)}
+.why{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.7em 1em;margin-top:16px;font-size:1.12rem}
+.why .y{color:#146C3D;font-weight:800}.why .n{color:#A8281F;font-weight:800}
+textarea{width:100%;min-height:170px;margin-top:12px;font:inherit;font-size:1.1rem;line-height:1.45;padding:.8em 1em;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+textarea::placeholder{color:#5F7568}
+.yours{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.8em 1em;margin-top:12px;white-space:pre-wrap;font-size:1.05rem}
+.yours b{display:block;font-size:.95rem;color:var(--soft);margin-bottom:.2em}
+.rubric{margin-top:12px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.8em 1em}
+.rubric h3,.model h3{margin:0 0 .4em;font-size:1.1rem}
+.rubric label{display:flex;gap:.7em;align-items:flex-start;padding:.45em 0;border-top:1px solid var(--rule);font-size:1.05rem;cursor:pointer}
+.rubric label:first-of-type{border-top:0}
+.rubric input{width:24px;height:24px;flex:none;margin-top:.1em;accent-color:var(--good)}
+.model{margin-top:12px;background:var(--bg2);border:2px dashed var(--line);border-radius:14px;padding:.8em 1em;font-size:1.05rem}
+.bar{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;margin-top:16px}
+/* results */
+.res h2{font:900 clamp(2rem,5vw,3rem)/1.05 var(--display);margin:.2em 0 .3em}
+.res .pct{font:900 clamp(3.6rem,10vw,6rem)/1 var(--display);width:fit-content;padding-bottom:.08em;border-bottom:.09em double var(--ink);font-variant-numeric:lining-nums}
+.res .pct span{font-size:.36em;color:var(--soft)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.tally div{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:.6em .8em;font-weight:700}
+.tally b{display:block;font:900 1.6rem var(--display)}
+.mbars{display:grid;gap:8px;margin:10px 0 18px}
+.mb{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr) 3.2em;gap:.6em;align-items:center;font-weight:700;font-size:1rem}
+.mb .tr{height:18px;background:#C4D8C7;border-radius:99px;overflow:hidden}
+.mb .tr i{display:block;height:100%;border-radius:99px}
+.mb .pc{text-align:right;font-variant-numeric:tabular-nums}
+.study{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.4em 1.2em 1.2em}
+.study h3{font:900 1.5rem var(--display);margin:.6em 0 .4em}
+.study ol{margin:0;padding-left:1.3em;display:grid;gap:.9em}
+.study li span{display:block;color:var(--soft);font-size:.95rem;font-weight:700}
+.study li em{font-style:normal;color:#0B5B3A;font-weight:800}
+@media(max-width:640px){body{font-size:17px}.tiles{grid-template-columns:1fr}.tile{min-height:58px}.how{grid-template-columns:1fr}.seg.mods{grid-template-columns:1fr 1fr}.mods button{padding:.45em .7em}.mods i{right:.6em}.mb{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em}.stmt table{font-size:.98rem}.stmt.wide table{font-size:.8rem}.stmt.wide th{font-size:.8rem}.stmt.wide td,.stmt.wide th{padding-inline:.2em}.stmt.wide td:nth-child(3),.stmt.wide th:nth-child(3){padding-left:.7em}.chart{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* organizational chart: boxes joined by lines, reports stacked under each chief */
+.org span{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:8px;padding:.25em .6em;font-weight:700;font-size:1rem;line-height:1.2}
+.org .tp{text-align:center}
+.org .tp::after{content:"";display:block;width:2px;height:14px;background:var(--ink);margin:0 auto}
+.org .cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.org .col{position:relative;padding:14px 6px 0;text-align:center}
+.org .col::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--ink)}
+.org .col:first-child::before{left:50%}.org .col:last-child::before{right:50%}
+.org .col::after{content:"";position:absolute;top:0;left:50%;width:2px;height:14px;margin-left:-1px;background:var(--ink)}
+.org .hd{background:var(--ink);color:#fff}
+.org ul{list-style:none;margin:0 auto;padding:10px 0 0;width:fit-content;text-align:left;position:relative}
+.org ul::before{content:"";position:absolute;top:0;left:50%;width:2px;height:10px;margin-left:-1px;background:var(--ink)}
+.org ul::after{content:"";position:absolute;top:8px;left:4px;right:50%;height:2px;background:var(--ink)}
+.org li{position:relative;padding:8px 0 0 18px}
+.org li::before{content:"";position:absolute;left:4px;top:0;bottom:0;width:2px;background:var(--ink)}
+.org li:last-child::before{bottom:auto;height:calc(50% + 4px)}
+.org li::after{content:"";position:absolute;left:4px;top:calc(50% + 4px);width:14px;height:2px;background:var(--ink)}
+@media(max-width:640px){.org span{font-size:.86rem;padding:.25em .4em}.org .col{padding-inline:2px}.org li{padding-left:12px}.org li::after{width:8px}}
+
+.top{flex-wrap:nowrap}.top .meta{flex:1 1 auto}.top .spacer{display:none}.score{flex:none}
+/* Unit 1: a corner shop. Awning across the top, painted-sign lettering */
+:root{--bg:#FFEFB8;--rule:#F0DC98;--bg2:#FFFAE8;--line:#CDB463;--ink:#1D2140;--soft:#575338;--accent:#B01E52;--display:"Lilita One","Arial Rounded MT Bold",Arial,sans-serif}
+body{background:var(--bg)}
+body::before{content:"";display:block;height:34px;background:repeating-linear-gradient(90deg,var(--accent) 0 34px,#fff 34px 68px);-webkit-mask:radial-gradient(circle 17px at 17px 17px,#000 97%,#0000) 0 0/34px 34px repeat-x,linear-gradient(#000 0 0) 0 0/100% 17px no-repeat;mask:radial-gradient(circle 17px at 17px 17px,#000 97%,#0000) 0 0/34px 34px repeat-x,linear-gradient(#000 0 0) 0 0/100% 17px no-repeat}
+h1{font-weight:400;letter-spacing:0;border-bottom:0;padding-bottom:0;font-size:clamp(2.9rem,8.6vw,5.2rem);margin:.3em 0 .2em}
+.how div b,.res h2,.res .pct,.tally b,.study h3,.tile .lt{font-weight:400}
+.res .pct{border-bottom:0;color:var(--accent)}
+.prog,.mb .tr{background:#E9D48C}
+.stmt td{border-bottom-color:#EFE6C6}
+.stmt tr.last td{border-bottom:1px solid #EFE6C6}
+.study li em{color:#96163F}
+.stmt:not(.wide) td:not(:first-child):not(.num),.stmt:not(.wide) th:not(.num){text-align:left}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<footer style="max-width:920px;margin:0 auto;padding:0 max(4vw,16px) 28px;font-size:.95rem;color:#575338">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</footer>
+<script>
+{
+/* =================== CONTENT =================== */
+const MODS={"1.1":"What Is a Business?","1.2":"Markets and Competitive Advantage","1.3":"PESTEL Factors and the Business Environment","1.4":"How Do Business Ideas Originate?","1.5":"Vision","1.6":"Business Ethics","1.7":"Organization, Roles, and Responsibilities","1.8":"Supply Chains"};
+const GOALS={
+"1.1.A":"Identify how businesses meet customers' problems, needs, and wants",
+"1.1.B":"Tell value creation from value capture",
+"1.2.A":"Explain how buyers and sellers set a market price",
+"1.2.B":"Evaluate a plan for competitive advantage",
+"1.3.A":"Describe the six PESTEL factors",
+"1.3.B":"Explain how PESTEL factors affect business viability and careers",
+"1.3.C":"Use PESTEL to judge a market's opportunities and risks",
+"1.4.A":"Describe how entrepreneurs come up with ideas",
+"1.4.B":"Describe the risks and rewards of a new product",
+"1.4.C":"Use design thinking to develop and test an idea",
+"1.5.A":"Explain how core values and core competencies guide decisions",
+"1.5.B":"Evaluate vision and mission statements",
+"1.5.C":"Compare the goals of businesses, social enterprises, and nonprofits",
+"1.6.A":"Explain how and why businesses encourage ethical behavior",
+"1.6.B":"Explain how leaders respond to ethical dilemmas",
+"1.7.A":"Compare the main types of business organization",
+"1.7.B":"Describe the roles of sole proprietors and partners",
+"1.7.C":"Explain how large businesses organize leadership and departments",
+"1.7.D":"Describe what each department does",
+"1.8.A":"Explain how businesses choose a production process",
+"1.8.B":"Describe a supply chain and how suppliers are chosen",
+"1.8.C":"Explain how supply chains support competitive advantage"};
+
+/* [module, term, definition] */
+const TERMS=[
+["1.1","business","An organization that produces and distributes goods or services, usually to earn a profit."],
+["1.1","customer","The person or business that buys a product."],
+["1.1","consumer","The person who uses a product, whether or not they bought it."],
+["1.1","problem-solution fit","A close match between a product and a problem its customers really have."],
+["1.1","value","How much a product is worth to a customer."],
+["1.1","value creation","Offering a product that solves a customer's problem or meets a need or want."],
+["1.1","value capture","Charging more for a product than it costs to provide."],
+["1.1","revenue","The money a business receives from selling its products."],
+["1.1","profit","What's left of revenue after all costs are paid."],
+["1.1","consumer surplus","The most a customer would have paid minus the price they actually paid."],
+["1.1","target demographic","The measurable traits, such as age, income and location, of the people a business most wants to serve."],
+["1.2","market","Any place, physical or online, where buyers and sellers exchange goods and services."],
+["1.2","market price","The going price that buyers and sellers settle on in a competitive market."],
+["1.2","competitive advantage","The ability to outperform rivals in the same market."],
+["1.2","rival businesses","Businesses that compete for customers in the same market."],
+["1.2","differentiated product","A product with features that set it apart from similar products."],
+["1.2","monopoly","A market in which only one business sells a unique good or service."],
+["1.2","oligopoly","A market controlled by a small number of large firms."],
+["1.2","barriers to entry","Obstacles that make it hard for new firms to compete."],
+["1.2","patent","A legal right that lets only the inventor sell an invention for a set number of years."],
+["1.2","copyright","The exclusive right to sell an original work, such as a song or a book."],
+["1.2","trademark","A protected word, symbol or design that identifies one firm's products."],
+["1.2","economies of scale","When the average cost of each unit falls as a business makes more."],
+["1.2","cost leadership","Selling to a broad market at lower prices than anyone else."],
+["1.2","differentiation focus","Offering something unique to a small niche of customers."],
+["1.2","strategic partnership","An agreement in which two separate companies work toward a shared goal and stay independent."],
+["1.3","political factors","Government policies such as trade rules, taxes, subsidies and mandates."],
+["1.3","economic factors","Conditions such as household income, inflation, unemployment and interest rates."],
+["1.3","social factors","Trends in culture, lifestyle and population that affect what people buy."],
+["1.3","technological factors","The availability of tools such as internet access, automation and new inventions."],
+["1.3","environmental factors","Conditions such as climate, geography, natural disasters and access to resources."],
+["1.3","legal factors","Laws and regulations on employment, safety, consumer protection and competition."],
+["1.3","business viability","A business's ability to succeed in a specific market."],
+["1.3","subsidy","Government money or tax breaks that encourage a business activity."],
+["1.3","mandate","A government order that requires a business to do something."],
+["1.4","entrepreneur","A person who starts a new business and takes on its risks and rewards."],
+["1.4","market research","Learning about customers and competitors through surveys, interviews and observation."],
+["1.4","technical research","Using science and engineering to invent or improve products."],
+["1.4","design thinking","A process for solving problems: empathize, define, ideate, prototype, test."],
+["1.4","validation","Gathering evidence that a problem is real or that a solution works for customers."],
+["1.4","brainstorming","Coming up with many ideas freely, without criticism."],
+["1.4","prototype","An early model of a product, used to explore and improve a design."],
+["1.4","minimum viable product (MVP)","The simplest version of a product that customers can react to."],
+["1.4","hypothesis","An educated guess about customers that a business can test."],
+["1.5","core values","The beliefs and principles that guide a business's or person's actions."],
+["1.5","core competencies","The skills and strengths that help a business outperform its rivals."],
+["1.5","vision statement","A short description of a business's values and what it hopes to become."],
+["1.5","mission statement","A description of what a business does and how it will reach its long-term goals."],
+["1.5","social enterprise","A business that earns a profit while working toward a social goal."],
+["1.5","nonprofit organization","An organization that serves the public good and must reinvest any extra money."],
+["1.5","organizational culture","The shared norms, values and beliefs that shape how people in a business behave."],
+["1.6","business ethics","Applying standards of right and wrong to every part of a business."],
+["1.6","incentive","Anything that motivates a person to act a certain way."],
+["1.6","code of conduct","A document that sets the specific rules for employees' behavior."],
+["1.6","code of ethics","A statement of the broad principles a business wants its people to follow."],
+["1.6","ethical dilemma","A situation in which core values conflict with each other or with business goals."],
+["1.6","internal stakeholders","People inside a business who are directly involved, such as owners, managers and employees."],
+["1.6","external stakeholders","People outside a business who are affected by it, such as customers and the community."],
+["1.6","net benefit","The total benefits of a choice minus its total costs."],
+["1.6","role modeling","When leaders show ethical behavior through their own actions."],
+["1.7","sole proprietorship","A business owned by one person, who is personally responsible for its debts."],
+["1.7","partnership","A business owned by two or more people, who are personally responsible for its debts."],
+["1.7","limited liability company (LLC)","A structure that protects its owners' personal assets while they keep control."],
+["1.7","corporation","A business owned by shareholders that can raise money by selling stock."],
+["1.7","shareholder","A person who owns stock in a corporation."],
+["1.7","liability","Legal responsibility for a business's debts."],
+["1.7","board of directors","A group elected by shareholders to oversee a corporation's leaders and strategy."],
+["1.7","chief executive officer (CEO)","The top executive, responsible for a company's overall vision and performance."],
+["1.7","chief operating officer (COO)","The executive who oversees production and daily operations."],
+["1.7","chief financial officer (CFO)","The executive in charge of budgets, forecasts and cash flow."],
+["1.7","chief marketing officer (CMO)","The executive who leads the plan for promoting a company's products."],
+["1.7","human resources","The department that recruits, trains and evaluates employees."],
+["1.7","research and development (R&D)","The department that invents and improves products."],
+["1.7","operations","The department that makes the product and gets it to customers."],
+["1.7","accounting","The department that tracks money coming in and going out and prepares financial statements."],
+["1.7","outsourcing","Hiring another business to do a job instead of doing it in-house."],
+["1.7","organizational chart","A diagram that shows who reports to whom."],
+["1.8","supply chain","Everyone and everything involved in getting a product from raw materials to the customer."],
+["1.8","artisan process","Skilled workers making limited quantities with close attention to detail."],
+["1.8","mass production","Making large quantities of a standard product with machines and assembly lines."],
+["1.8","raw materials","The basic inputs, such as cotton or lumber, that become finished goods."],
+["1.8","component parts","Finished pieces, such as computer chips, that go into a larger product."],
+["1.8","supplier","A business that provides the materials or goods another business needs."],
+["1.8","distributor","A business that buys products from manufacturers and sells them to retail stores."],
+["1.8","distribution center","A place that receives products and quickly sends them on to stores or customers."],
+["1.8","insourcing","Bringing work back inside the company after paying others to do it."],
+["1.8","scaling","Growing operations so that revenue rises faster than costs."],
+["1.8","exclusive agreement","A contract that stops a supplier or store from working with a business's rivals."]
+];
+
+/* charts, tables and an organizational chart */
+const CHARTS={
+value:{type:"table",title:"Three products at Trailside Outfitters",head:["Product","Most a customer would pay","Price","Cost to provide"],rows:[["Backpack","$60","$50","$30"],["Water bottle","$35","$20","$12"],["Umbrella","$25","$22","$24"]]},
+share:{type:"pie",title:"Market share of phone carriers in one region",x:["BlueWave","Talko","All others"],series:[{name:"Share",vals:[46,41,13]}],unit:"%"},
+scale:{type:"line",max:20,title:"Inkwell Print Shop: average cost of one shirt",x:["100 shirts","200 shirts","400 shirts","800 shirts"],series:[{name:"Average cost",vals:[17,11,8,6.5]}],unit:"$",pre:true},
+pestel:{type:"table",title:"Notes on two cities for a solar panel installer",head:["","Sunridge","Fairhaven"],rows:[["Government support","Tax credit for solar","None"],["Local economy","Incomes rising","Largest employer closing"],["Interest in solar","Growing quickly","Little so far"],["Trained technicians","Many","None nearby"],["Sunny days a year","290","160"],["Building permit","Takes 1 week","Takes 3 months"]]},
+org:{type:"org",title:"Harvest Table Foods: organizational chart",top:["Board of directors","CEO"],cols:[["COO","Plant manager","Shipping manager","Quality manager"],["CFO","Accounting manager","Budget manager"],["CMO","Brand manager","Sales manager"]]},
+net:{type:"table",title:"ParcelPal: packaging options, counting every stakeholder",head:["Option","Total cost","Total benefit"],rows:[["Keep foam boxes","$10,000","$12,000"],["Recycled boxes","$25,000","$41,000"],["Reusable crates","$60,000","$70,000"]]},
+supp:{type:"table",title:"Three suppliers of the same bamboo bowl",head:["Supplier","Price each","Delivery","Damaged"],rows:[["Local Co.","$6.00","2 days","1%"],["Regional Goods","$4.75","7 days","1%"],["Overseas Direct","$3.50","40 days","6%"]]}
+};
+
+/* concept questions: a[0] is correct; choices shuffle every game */
+const MC=[
+{g:"1.1.A",q:"A mother buys cereal that only her son eats. Who is the consumer?",a:["The son","The mother","The grocery store","The cereal company"],why:"A consumer uses the product. The mother is the customer, because she bought it."},
+{g:"1.1.A",q:"A city buys new uniforms for its firefighters. In this purchase, what is the city?",a:["The customer","The consumer","The supplier","The entrepreneur"],why:"The city pays, so it's the customer. The firefighters wear the uniforms, so they're the consumers."},
+{g:"1.1.A",q:"A company sells a phone case that charges the phone, because many commuters run out of battery. What does this show?",a:["Problem-solution fit","A barrier to entry","A market price","An ethical dilemma"],why:"The product matches a real problem that its customers have."},
+{g:"1.1.A",q:"Why can't a business try to satisfy every possible customer?",a:["It has limited resources, so it must choose whom to serve.","The law limits how many customers it can have.","Most customers have no problems to solve.","Serving more customers always lowers profit."],why:"Every business has to choose which problems, needs and wants to focus on, and for whom."},
+{g:"1.1.A",q:"A meal kit company serves “working parents aged 30 to 45 who live in cities.” What is this a description of?",a:["Its target demographic","Its core competency","Its mission statement","Its distribution center"],why:"Age, work and location are measurable traits of the people it wants to serve."},
+{g:"1.1.A",q:"Which question would best help a business decide whether a problem is worth solving?",a:["Will customers pay more than the solution costs us?","Has any other business ever noticed the problem?","Can we design the logo before we start?","Will every person in the country want it?"],why:"A solution is only worth offering if customers will pay more than it costs. How many people share the problem matters too."},
+{g:"1.1.B",q:"A bakery bakes fresh bread that its neighbors love. Which part is value capture?",a:["Charging $6 for a loaf that costs $2 to make","Using a recipe that customers enjoy","Opening early for people going to work","Giving out free samples on weekends"],why:"Value capture means charging more than it costs. The other choices create value for customers."},
+{g:"1.1.B",q:"A free app helps millions of students but has no way to bring in money. What is it doing?",a:["Creating value but not capturing it","Capturing value but not creating it","Both creating and capturing value","Neither creating nor capturing value"],why:"Students benefit, so value is created. With no revenue, the business captures none of it."},
+{g:"1.1.B",ch:"value",q:"Which product gives the customer the most consumer surplus?",a:["The water bottle","The backpack","The umbrella","They are all equal"],why:"Consumer surplus = most they'd pay − price. Bottle: $35 − $20 = $15. Backpack: $10. Umbrella: $3."},
+{g:"1.1.B",ch:"value",q:"On which product does Trailside fail to capture value?",a:["The umbrella","The backpack","The water bottle","None of them"],why:"The umbrella sells for $22 but costs $24, so Trailside loses $2 on each one."},
+
+{g:"1.2.A",q:"At a farmers market, ten stands sell the same tomatoes. One stand charges double the others. What will most likely happen?",a:["Shoppers will buy from the other stands.","The other stands will have to close.","Shoppers will pay double at every stand.","The market will become a monopoly."],why:"In a competitive market, buyers look for lower prices, so a seller can't charge much above the market price."},
+{g:"1.2.A",q:"What do buyers and sellers each want in a market?",a:["Buyers want lower prices; sellers want higher prices.","Buyers want higher prices; sellers want lower prices.","Both want the highest price possible.","Both want the government to set the price."],why:"The push and pull between them tends to settle on a market price."},
+{g:"1.2.A",q:"Which of these is a market?",a:["All of these are markets","An online resale app","A weekend flea market","A shopping mall"],why:"A market can be physical or virtual. It's anywhere buyers and sellers interact."},
+{g:"1.2.B",q:"A wheat farmer sells the same product as thousands of other farmers. What's her best route to competitive advantage?",a:["Producing efficiently so she can charge less","Charging more than every other farmer","Getting a patent on wheat","Running ads about her unique wheat"],why:"With identical products, customers pick on price, so low costs matter most."},
+{g:"1.2.B",q:"A coffee shop competes with six others nearby by offering live music and a loyalty app. Which strategy is this?",a:["Differentiation","Cost leadership","A legal barrier","A monopoly"],why:"It offers something rivals don't, instead of competing only on price."},
+{g:"1.2.B",q:"A discount chain sells basics to everyone at the lowest prices in the country. Which of Porter's strategies is it using?",a:["Cost leadership","Differentiation","Cost focus","Differentiation focus"],why:"Broad market + low cost = cost leadership."},
+{g:"1.2.B",q:"A company makes hand-built racing wheelchairs for elite athletes. Which of Porter's strategies is it using?",a:["Differentiation focus","Differentiation","Cost focus","Cost leadership"],why:"Narrow market + unique product = differentiation focus."},
+{g:"1.2.B",q:"A budget hotel offers the cheapest rooms anywhere, but only for traveling youth sports teams. Which strategy is this?",a:["Cost focus","Cost leadership","Differentiation","Differentiation focus"],why:"Narrow market + low cost = cost focus."},
+{g:"1.2.B",q:"A clothing store isn't the cheapest, and shoppers can't say what makes it special. What would Porter call this?",a:["Stuck in the middle","A cost leader","A niche business","An economy of scale"],why:"It isn't winning on cost or on being different, so customers have no strong reason to choose it."},
+{g:"1.2.B",q:"A drug company is the only one allowed to sell its new medicine for years. What kind of barrier to entry is this?",a:["A legal barrier","High startup costs","Control of a scarce resource","Economies of scale"],why:"A patent is a legal barrier: the law keeps rivals from selling the invention."},
+{g:"1.2.B",q:"Why are there so few companies that build passenger jets?",a:["Startup costs are extremely high.","Jets are all identical products.","Few people want to fly.","Building jets needs no special skill."],why:"Factories, engineers and testing cost billions of dollars, which keeps most new firms out."},
+{g:"1.2.B",ch:"scale",q:"What does the graph show?",a:["Economies of scale","Consumer surplus","A price increase","A legal barrier"],why:"As the shop prints more shirts, the average cost falls from $17 to $6.50. Fixed costs are spread over more units."},
+{g:"1.2.B",ch:"scale",q:"The shop sells shirts for $10 each. Which orders would make a profit on each shirt?",a:["Orders of 400 or 800","Only orders of 100","Orders of 100 or 200","Every size of order"],why:"Average cost is below $10 only at 400 shirts ($8) and 800 shirts ($6.50)."},
+{g:"1.2.B",ch:"share",q:"What kind of market does the chart show?",a:["One that two large firms dominate","One with a single seller","One with many equal-sized firms","One with no rival businesses"],why:"BlueWave and Talko hold 87% together. A market led by two firms is called a duopoly."},
+{g:"1.2.B",q:"A gym and a smoothie company agree to promote each other. Each keeps its own owners. What is this?",a:["A strategic partnership","A merger","A monopoly","A sole proprietorship"],why:"In a strategic partnership, separate companies work toward a shared goal and stay independent."},
+
+{g:"1.3.A",q:"Interest rates rise, so fewer families can afford to buy homes. Which PESTEL factor is this?",a:["Economic","Political","Legal","Social"],why:"Interest rates, income, inflation and unemployment are economic factors."},
+{g:"1.3.A",q:"The government gives tax breaks to companies that build batteries. Which PESTEL factor is this?",a:["Political","Legal","Economic","Technological"],why:"A subsidy is a government policy, so it's a political factor."},
+{g:"1.3.A",q:"More people are choosing plant-based food because of lifestyle trends. Which PESTEL factor is this?",a:["Social","Environmental","Economic","Political"],why:"Lifestyle and cultural trends are social factors."},
+{g:"1.3.A",q:"A drought limits the water a farm can use. Which PESTEL factor is this?",a:["Environmental","Legal","Social","Technological"],why:"Climate and access to natural resources are environmental factors."},
+{g:"1.3.A",q:"A new employment law limits how late teenagers can work. Which PESTEL factor is this?",a:["Legal","Social","Technological","Environmental"],why:"Employment, safety and consumer protection laws are legal factors."},
+{g:"1.3.A",q:"Robots now pack boxes faster than people can. Which PESTEL factor is this?",a:["Technological","Economic","Legal","Social"],why:"Automation is a technological factor."},
+{g:"1.3.A",q:"What does a PESTEL analysis look at?",a:["Forces outside the business","Strengths inside the business","The personal goals of its owner","Last year's profits"],why:"PESTEL covers external forces. A business's own strengths are its core competencies."},
+{g:"1.3.B",q:"During a recession, which business is most likely to do better?",a:["A used clothing store","A luxury jewelry shop","A five-star resort","A yacht dealer"],why:"Some businesses do well in a weak economy by helping people save money."},
+{g:"1.3.B",q:"A surf shop would struggle in a town far from any ocean. Which idea does this show?",a:["Business viability depends on the market.","Every business needs a patent to survive.","Social factors never change.","A subsidy guarantees success."],why:"Viability means being able to succeed in a specific place. Here an environmental factor works against it."},
+{g:"1.3.B",q:"A city gains many software companies because it has fast internet and trained engineers. What happens to careers there?",a:["Technology jobs grow.","Technology jobs disappear.","All other jobs become illegal.","Jobs are not affected."],why:"The factors that make a business viable also create jobs in that industry."},
+{g:"1.3.B",q:"How is a subsidy different from a mandate?",a:["A subsidy encourages an activity; a mandate requires one.","A subsidy requires an activity; a mandate encourages one.","A subsidy is a law; a mandate is a loan.","A subsidy bans an activity; a mandate allows one."],why:"Subsidies are support, such as tax breaks. Mandates are orders."},
+{g:"1.3.C",ch:"pestel",q:"Which row of the table is a legal factor?",a:["Building permit","Sunny days a year","Interest in solar","Local economy"],why:"Permits come from laws and regulations. Sunny days are environmental, interest is social and the economy is economic."},
+{g:"1.3.C",ch:"pestel",q:"Based on the table, what is the installer's biggest environmental risk in Fairhaven?",a:["Too little sunshine","Too few technicians","A slow permit","Falling incomes"],why:"160 sunny days is an environmental factor. The other three are technological, legal and economic."},
+{g:"1.3.C",ch:"pestel",q:"Which conclusion does the table best support?",a:["Sunridge fits the business better on every factor.","Fairhaven has the stronger local economy.","The two cities are equally attractive.","Fairhaven's government gives more support."],why:"Every row favors Sunridge. Businesses prefer markets where PESTEL factors match their business model."},
+
+{g:"1.4.A",q:"A skateboarder can't find gloves that protect his wrists, so he designs his own and starts selling them. Where did his idea come from?",a:["Noticing an unmet need","Copying a patent","Reading a mission statement","Hiring a finance team"],why:"Many products start when someone runs into a problem and solves it."},
+{g:"1.4.A",q:"A company watches people clean their kitchens to find out what frustrates them. What is it doing?",a:["Market research","Technical research","Mass production","Outsourcing"],why:"Observing customers is market research. Technical research uses science and engineering."},
+{g:"1.4.A",q:"Engineers spend a year finding a way to make batteries charge faster. What is this?",a:["Technical research","Market research","Brainstorming","Role modeling"],why:"Technical research applies science and engineering to create or improve products."},
+{g:"1.4.B",q:"What is the main risk of launching a new product?",a:["It may not earn enough to cover its costs.","It will always be copied within a week.","It can't be sold online.","It will make the company a nonprofit."],why:"New products use money, people and materials, and nobody can guarantee the revenue."},
+{g:"1.4.B",q:"Why would an entrepreneur accept the risk of starting a business?",a:["The chance to earn profit and solve a problem she cares about","A guarantee that the business will succeed in its first year","A law that requires her to open one","The promise of having no costs"],why:"Possible profit, the satisfaction of solving a problem and passion are common rewards."},
+{g:"1.4.C",q:"What is the correct order of the design-thinking stages?",a:["Empathize, define, ideate, prototype, test","Define, empathize, test, ideate, prototype","Ideate, prototype, empathize, define, test","Empathize, ideate, define, test, prototype"],why:"Understand people first, state the problem, come up with ideas, build a model, then test it."},
+{g:"1.4.C",q:"A team interviews 20 bus riders about their daily commute. Which design-thinking stage is this?",a:["Empathize","Define","Ideate","Prototype"],why:"Empathizing means learning about people's needs by talking to them and observing them."},
+{g:"1.4.C",q:"A team writes, “How might we help riders know when the bus will arrive?” Which stage is this?",a:["Define","Test","Prototype","Empathize"],why:"A “How might we” question states the problem clearly. That's the define stage."},
+{g:"1.4.C",q:"A team draws its app's screens on paper to see how they would work. Which stage is this?",a:["Prototype","Empathize","Define","Test"],why:"Sketches and simple models are prototypes."},
+{g:"1.4.C",q:"After testing, users say the app is confusing, so the team goes back to its sketches. What does this show?",a:["Design thinking isn't a straight line.","The team should give up on the idea.","Testing should come first.","The app has no problem-solution fit."],why:"Teams often return to an earlier stage when they learn something new."},
+{g:"1.4.C",q:"Which is the best example of a minimum viable product for a homework-help app?",a:["A simple version that answers only math questions","A finished app with every feature the team imagined","A plan to hire 50 tutors","An ad campaign for the app"],why:"An MVP has only the core feature, so customers can try it and give feedback early."},
+{g:"1.4.C",q:"What does it mean to validate a problem?",a:["To gather evidence that many people really have it","To solve it before talking to any potential customers","To write it in a mission statement","To get a patent on it"],why:"Validation means finding evidence that the problem is real, clear and shared by several potential customers."},
+
+{g:"1.5.A",q:"A sneaker company's biggest strength is its creative design team. What is this strength?",a:["A core competency","A core value","A vision statement","A mission statement"],why:"A core competency is something a business does well that helps it beat rivals."},
+{g:"1.5.A",q:"A chocolate maker refuses to use child labor, even though it raises costs. What is guiding this decision?",a:["A core value","A core competency","An economy of scale","A market price"],why:"A core value is a belief that guides choices, even when they cost more."},
+{g:"1.5.A",q:"Luis is patient and good at explaining things, so he decides to become a teacher. What is he using to choose a career?",a:["His core competencies","His target demographic","His consumer surplus","His code of conduct"],why:"People, like businesses, use their strengths and values to make decisions."},
+{g:"1.5.A",q:"Why would a business share its core values with employees?",a:["So their decisions match what the business believes","So they can set their own hours, salaries and benefits","So rivals can copy them","So they don't need any training"],why:"Shared values give employees a common purpose and guide everyday decisions."},
+{g:"1.5.B",q:"“A world where every child loves to read.” What is this?",a:["A vision statement","A mission statement","A code of conduct","A hypothesis"],why:"A vision statement describes what an organization hopes for. It doesn't say what the organization does."},
+{g:"1.5.B",q:"“We bring free books and trained tutors to 200 schools each year.” What is this?",a:["A mission statement","A vision statement","A core competency","An ethical dilemma"],why:"A mission statement says what the organization does and how."},
+{g:"1.5.B",q:"Which is the strongest mission statement for a bike repair shop?",a:["We keep our city riding with fast, honest and affordable repairs.","We want to make as much money as we can from every customer.","We are the best shop there has ever been, and everyone knows it.","Bikes have two wheels and many parts."],why:"It says what the shop does, whom it serves and what it stands for."},
+{g:"1.5.C",q:"A company sells water filters at a profit and gives clean water to a school for each one sold. What is it?",a:["A social enterprise","A nonprofit organization","A monopoly","A sole proprietorship"],why:"A social enterprise earns a profit while working toward a social goal."},
+{g:"1.5.C",q:"An animal shelter ends the year with $30,000 left over. What must it do with the money?",a:["Put it back into the shelter's work","Pay it to the shelter's owners","Give it to shareholders as profit","Send it all to its competitors"],why:"Nonprofits must reinvest any surplus. They don't have owners who collect profit."},
+{g:"1.5.C",q:"In what two basic ways can a business increase its profit?",a:["Raise revenue or lower costs","Raise costs or lower revenue","Hire more people or move offices","Write a vision or change its logo"],why:"Profit = revenue − costs, so profit grows when revenue rises or costs fall."},
+
+{g:"1.6.A",q:"A phone company pays a big bonus for every new contract. Some workers start signing people up without asking. What caused the problem?",a:["An incentive that rewards bad behavior","A code of conduct that is too strict","Too many external stakeholders","A weak supply chain"],why:"Incentives can push people toward unethical choices when only the result is rewarded."},
+{g:"1.6.A",q:"Which action is a positive incentive for ethical behavior?",a:["Giving an award for honest service","Suspending a worker for lying","Firing a manager for theft","Issuing a written warning"],why:"Positive incentives are rewards. The others are punishments, or negative incentives."},
+{g:"1.6.A",q:"A restaurant owner admits a mistake on a customer's bill in front of her staff and fixes it. How is she encouraging ethics?",a:["By being a role model","By writing a code of ethics","By using a negative incentive","By outsourcing the problem"],why:"Leaders who show honesty set the standard for everyone else."},
+{g:"1.6.A",q:"How is a code of conduct different from a code of ethics?",a:["A code of conduct lists specific rules; a code of ethics gives broad principles.","A code of conduct gives broad principles; a code of ethics lists specific rules.","A code of conduct is for customers; a code of ethics is for suppliers.","A code of conduct is a law; a code of ethics is a tax policy."],why:"The code of ethics says what the business stands for. The code of conduct turns that into day-to-day rules."},
+{g:"1.6.A",q:"How can ethical behavior help a business make money?",a:["It builds loyalty among customers and workers.","It removes the need to pay taxes.","It guarantees a monopoly.","It lets the business hide its mistakes."],why:"People prefer to buy from and work for businesses they trust."},
+{g:"1.6.B",q:"Which person is an external stakeholder of a paper factory?",a:["A neighbor who lives by the river","The owner of the paper factory","A machine operator on the night shift","A shift manager"],why:"External stakeholders are outside the business but affected by it. The others work inside it."},
+{g:"1.6.B",q:"A toy company values both safety and low prices, but the safest paint costs more. What is it facing?",a:["An ethical dilemma","A code of conduct","A barrier to entry","A strategic partnership"],why:"In an ethical dilemma, core values conflict with each other or with business goals."},
+{g:"1.6.B",ch:"net",q:"If ParcelPal wants the largest net benefit, which option should it choose?",a:["Recycled boxes","Reusable crates","Keep foam boxes","All three are equal"],why:"Recycled: $41,000 − $25,000 = $16,000. Crates: $10,000. Foam: $2,000."},
+{g:"1.6.B",ch:"net",q:"Reusable crates have the largest total benefit. Why aren't they the best choice by net benefit?",a:["Their total cost is also the largest.","Their benefit is smaller than their cost.","They help only internal stakeholders.","Foam boxes have a larger net benefit."],why:"Net benefit = benefit − cost. Crates cost $60,000, which leaves only $10,000."},
+{g:"1.6.B",q:"Besides net benefit, what else can leaders use to settle an ethical dilemma?",a:["The company's mission and vision","The opinion of its biggest rival","The market price of its product","The length of its supply chain"],why:"Leaders may choose the option that best fits what the company stands for."},
+
+{g:"1.7.A",q:"Dana owns a dog-walking business alone. The business can't pay a $9,000 debt. What could happen?",a:["Dana may have to pay from her own savings.","Her shareholders must pay the debt.","The debt disappears automatically.","Only the business's van can be taken."],why:"A sole proprietor has unlimited personal liability for the business's debts."},
+{g:"1.7.A",q:"Two friends want to protect their personal savings and still make all the decisions. Which structure fits best?",a:["A limited liability company","A corporation","A partnership","A nonprofit organization"],why:"An LLC limits personal liability and lets the owners keep control. A corporation gives control to a board and shareholders."},
+{g:"1.7.A",q:"Which structure gives a business the most ways to raise money?",a:["A corporation","A sole proprietorship","A partnership","A limited liability company"],why:"Corporations can sell stock and issue bonds, so they have the greatest access to funding."},
+{g:"1.7.A",q:"What do owners give up when their business becomes a corporation?",a:["Some control over decisions","Protection from personal liability","The ability to sell stock","The right to hire employees"],why:"Shareholders and an elected board share control. Owners gain liability protection and access to funding."},
+{g:"1.7.A",q:"What is one advantage of a partnership over a sole proprietorship?",a:["Partners can share the work and pool money.","Partners have no personal liability.","Partners can sell stock to the public.","Partners don't share any profits."],why:"Partners bring different skills and more money, but they're still personally liable."},
+{g:"1.7.B",q:"Which statement best describes a sole proprietor's job?",a:["Handles many roles, from marketing to finances","Works on product design and leaves the rest alone","Reports to a board of directors","Is elected by shareholders"],why:"A sole proprietor is responsible for everything, so they wear many hats."},
+{g:"1.7.B",q:"Ana is great with customers and Raj loves numbers. They're partners in a bakery. How should they divide the work?",a:["Ana handles sales and Raj handles finances","Both do every task together","Raj handles sales and Ana handles finances","They let their suppliers decide"],why:"Partners usually split roles by strengths and interests."},
+{g:"1.7.C",ch:"org",q:"How many direct reports does the COO have?",a:["Three","Two","Seven","One"],why:"The plant, shipping and quality managers connect directly to the COO."},
+{g:"1.7.C",ch:"org",q:"Whom does the budget manager report to?",a:["The CFO","The CEO","The COO","The accounting manager"],why:"Follow the line up from the budget manager to the CFO."},
+{g:"1.7.C",ch:"org",q:"Who oversees the CEO?",a:["The board of directors","The chief operating officer","The chief marketing officer","No one"],why:"In a corporation, the CEO reports to the board, which shareholders elect."},
+{g:"1.7.C",ch:"org",q:"Customers complain that jars arrive cracked. Which two managers should look into it first?",a:["Quality and shipping","Brand and sales","Accounting and budget","Sales and accounting"],why:"The problem comes from making or delivering the product. Both managers report to the COO."},
+{g:"1.7.C",q:"A small law firm pays another company to run its computer systems. What is this called?",a:["Outsourcing","Insourcing","Mass production","Bootstrapping"],why:"Businesses outsource when someone else can do the job better or for less."},
+{g:"1.7.D",q:"Which department would write a job ad and interview candidates?",a:["Human resources","Research and development","Operations","Accounting"],why:"Human resources recruits, trains and evaluates employees."},
+{g:"1.7.D",q:"Which department would develop a sugar-free version of a popular soda?",a:["Research and development","Human resources","Finance","Accounting"],why:"R&D creates new products and improves existing ones."},
+{g:"1.7.D",q:"Which department tracks every sale and expense and prepares the financial statements?",a:["Accounting","Operations","Marketing","Human resources"],why:"Accounting records earnings and spending. Finance uses that data to plan and manage funds."},
+{g:"1.7.D",q:"A factory needs to cut the time it takes to build each chair. Which department leads this work?",a:["Operations","Marketing","Human resources","Finance"],why:"Operations manages how products are made and delivered."},
+
+{g:"1.8.A",q:"Which product is most likely made with an artisan process?",a:["A hand-carved wooden chess set","A pack of 500 paper napkins","A plastic water bottle","A box of aluminum foil"],why:"Artisan processes use skilled labor to make small quantities with close attention to detail."},
+{g:"1.8.A",q:"A company wants to sell millions of identical pens for 25 cents each. Which production process fits?",a:["Mass production","An artisan process","A service supply chain","Custom orders only"],why:"Mass production makes large quantities at a low cost per unit."},
+{g:"1.8.A",q:"What is one drawback of an artisan process?",a:["Slow production and high labor costs","Low quality and little detail","Products that all look the same","Expensive factory robots"],why:"Skilled handwork takes time and costs more, so prices are usually higher."},
+{g:"1.8.B",q:"In the supply chain for a T-shirt, what comes first?",a:["Growing and buying cotton","Shipping shirts to stores","Sewing the shirts","Selling shirts to shoppers"],why:"Raw materials come first, then manufacturing, distribution and retail."},
+{g:"1.8.B",q:"How is the supply chain for a haircut different from the one for a pair of shoes?",a:["It depends more on people and scheduling than on moving goods.","It has no suppliers, because nothing physical is ever needed.","It needs more warehouses and trucks to reach its customers.","It always crosses several countries."],why:"Service supply chains bring together employees, resources and delivery systems, often with the customer present."},
+{g:"1.8.B",ch:"supp",q:"A pop-up restaurant never knows how many bowls it will need next week. Which supplier fits best?",a:["Local Co.","Regional Goods","Overseas Direct","Any of the three"],why:"With unpredictable demand, two-day delivery matters more than the lowest price."},
+{g:"1.8.B",ch:"supp",q:"How much would a store save on 1,000 bowls by choosing Overseas Direct over Local Co.?",a:["$2,500","$3,500","$1,250","$250"],why:"$6.00 − $3.50 = $2.50 saved per bowl, and $2.50 × 1,000 = $2,500."},
+{g:"1.8.B",ch:"supp",q:"What is the main risk of choosing Overseas Direct?",a:["Long waits and more damaged bowls","The highest price for each bowl","Delivery that arrives too early","Bowls made by skilled artisans"],why:"It takes 40 days and 6% arrive damaged. The low price comes with more risk."},
+{g:"1.8.B",q:"A flood closes the only factory that makes a company's zippers. What could have reduced this risk?",a:["Using more than one supplier","Lowering the price of its jackets","Writing a vision statement","Hiring a new marketing team"],why:"Depending on one supplier is risky. A second supplier keeps production going."},
+{g:"1.8.C",q:"A soda company pays a stadium to sell only its drinks. How does this give it a competitive advantage?",a:["It creates a barrier that keeps rivals out.","It lowers the cost of making soda.","It improves the taste of the soda.","It turns the stadium into a nonprofit."],why:"Exclusive agreements with sellers or suppliers block competitors from those customers."},
+{g:"1.8.C",q:"A furniture company wants to win on quality. Which supply chain decision fits?",a:["Buying top-grade wood from trusted mills","Choosing the cheapest wood available","Speeding up the line and skipping inspections","Using the supplier with the most defects"],why:"A quality strategy needs high-quality materials and methods."},
+{g:"1.8.C",q:"How does buying in bulk help a business that competes on price?",a:["It lowers the cost of each unit.","It makes each product unique.","It removes the need for storage.","It gives the business a patent."],why:"Lower costs per unit let the business charge lower prices and still earn a profit."},
+{g:"1.8.C",q:"A phone maker stops paying another company to run its repairs and hires its own team. What is this?",a:["Insourcing","Outsourcing","Mass production","A strategic partnership"],why:"Insourcing brings work back inside the company."}
+];
+
+/* fresh numbers every time; the first answer is correct */
+const r=(a,b,s)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const $$=v=>(v<0?"−$":"$")+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:v%1?2:0,maximumFractionDigits:2});
+const pc=v=>(v<0?"−":"")+(+Math.abs(v).toFixed(1))+"%";
+const MATH=[
+{g:"1.1.B",n:"Consumer surplus",f(){const c=r(10,60,5),m=r(5,30,5),s=r(5,40,5),p=c+m,v=p+s;return{q:`A customer would pay up to ${$$(v)} for a jacket. It sells for ${$$(p)} and costs ${$$(c)} to make. What is the consumer surplus?`,a:[$$(s),$$(m),$$(v-c),$$(v)],w:`Consumer surplus = most they'd pay − price = ${$$(v)} − ${$$(p)} = ${$$(s)}.`};}},
+{g:"1.1.B",n:"Value captured",f(){const c=r(10,60,5),m=r(5,30,5),s=r(5,40,5),p=c+m,v=p+s;return{q:`A lamp costs ${$$(c)} to provide and sells for ${$$(p)}. The customer would have paid up to ${$$(v)}. How much value does the business capture on each lamp?`,a:[$$(m),$$(s),$$(v-c),$$(p)],w:`Value captured = price − cost = ${$$(p)} − ${$$(c)} = ${$$(m)}.`};}},
+{g:"1.1.B",n:"Revenue and profit",f(){const p=r(8,30,2),c=r(2,p-3,1),q=r(50,400,50),F=Math.round((p-c)*q*pick([.25,.4,.5])/10)*10;return{q:`A shop sells ${q} candles at ${$$(p)} each. Each candle costs ${$$(c)} to make, and rent is ${$$(F)}. What is its profit?`,a:[$$(p*q-c*q-F),$$(p*q),$$((p-c)*q),$$(p*q-F)],w:`Revenue ${$$(p*q)} − candles ${$$(c*q)} − rent ${$$(F)} = ${$$(p*q-c*q-F)}.`};}},
+{g:"1.2.B",n:"Average cost",f(){const q=pick([50,100,200,400]),k=r(3,12,1),v=r(2,9,1),F=k*q;return{q:`A summer camp has ${$$(F)} in fixed costs and spends ${$$(v)} on each camper's supplies. What is the average cost per camper with ${q} campers?`,a:[$$(k+v),$$(k),$$(v),$$(F+v)],w:`Total cost = ${$$(F)} + (${$$(v)} × ${q}) = ${$$(F+v*q)}. ${$$(F+v*q)} ÷ ${q} = ${$$(k+v)}.`};}},
+{g:"1.2.B",n:"Economies of scale",f(){const q=pick([100,200,300]),k=2*r(2,8,1),v=r(3,12,1),F=k*q;return{q:`A bat maker has ${$$(F)} in fixed costs, and each bat takes ${$$(v)} of wood. It doubles output from ${q} to ${q*2} bats. By how much does the average cost of a bat fall?`,a:[$$(k/2),$$(k),$$(v),$$(k/2+v)],w:`At ${q} bats: ${$$(k)} + ${$$(v)} = ${$$(k+v)} each. At ${q*2}: ${$$(k/2)} + ${$$(v)} = ${$$(k/2+v)} each. It falls by ${$$(k/2)}.`};}},
+{g:"1.6.B",n:"Net benefit",f(){const c=r(10,60,5)*1000,n=r(5,40,5)*1000;return{q:`A safety upgrade costs ${$$(c)}. It brings ${$$(c+n)} in benefits to all stakeholders. What is the net benefit?`,a:[$$(n),$$(c+n),$$(2*c+n),$$(-n)],w:`Net benefit = benefits − costs = ${$$(c+n)} − ${$$(c)} = ${$$(n)}.`};}},
+{g:"1.6.B",n:"Who counts?",f(){const g=r(20,60,5)*1000,h=r(5,15,5)*1000+g;return{q:`Selling flawed heaters would earn a company ${$$(g)}. It would cost customers ${$$(h)} in repairs. What is the net benefit when you count every stakeholder?`,a:[$$(g-h),$$(g),$$(h-g),$$(g+h)],w:`${$$(g)} − ${$$(h)} = ${$$(g-h)}. It looks profitable only if customers are left out.`};}},
+{g:"1.8.C",n:"Supplier savings",f(){const a=r(6,15,1),d=r(1,4,1),q=r(500,3000,500),s=Math.round(d*q*pick([.2,.3,.4])/50)*50;return{q:`A local supplier charges ${$$(a)} per part. A distant one charges ${$$(a-d)}, plus ${$$(s)} for shipping the whole order. How much does the distant supplier save on ${q.toLocaleString()} parts?`,a:[$$(d*q-s),$$(d*q),$$(d*q+s),$$((a-d)*q+s)],w:`Savings on parts: ${$$(d)} × ${q.toLocaleString()} = ${$$(d*q)}. Minus shipping: ${$$(d*q)} − ${$$(s)} = ${$$(d*q-s)}.`};}}
+];
+
+const FR=[
+{g:"1.1.A",s:"<b>Stretch Stop</b> is a yoga studio two blocks from a group of downtown office towers. It offers 25-minute lunchtime classes for people aged 25 to 40 who sit at desks all day.",q:"Identify Stretch Stop's target demographic. Then explain how its product shows problem-solution fit.",pts:["Identifies the target demographic with measurable traits: office workers aged 25 to 40 who work downtown","States the problem: stiffness or stress from sitting all day, with little free time","Explains how the short, nearby classes solve that problem better than other choices"],model:"Stretch Stop's target demographic is office workers aged 25 to 40 who work downtown. Their problem is that they sit all day, feel stiff and have little time to exercise. The studio's 25-minute classes fit into a lunch break and are only two blocks away, so they solve the problem more conveniently than a regular gym."},
+{g:"1.1.B",s:"<b>Second Slice</b> buys day-old bread from bakeries for $1 a loaf, turns it into croutons and sells each bag for $4. The other costs come to $1.50 a bag.",q:"Explain how Second Slice creates value and how it captures value. Use numbers for value capture.",pts:["Explains value creation: customers get a product they want, or bakeries avoid waste","Explains value capture as charging more than the product costs","Uses the numbers: $4.00 − $2.50 = $1.50 a bag"],model:"Second Slice creates value by turning bread that would be thrown away into croutons that customers want for salads and soups. It captures value because it charges more than the product costs. Each bag costs $1 for bread plus $1.50 for other costs, or $2.50. It sells for $4, so the business keeps $1.50 on each bag."},
+{g:"1.2.B",s:"<b>Paws & Go</b> is a new dog-washing van. Four pet salons in town charge about the same price. Paws & Go comes to the customer's home and texts photos during the wash.",q:"Identify the strategy Paws & Go is using to gain competitive advantage and explain why it could work. Then describe one barrier to entry it could build.",pts:["Identifies differentiation","Explains why it could work: home service or photos offer something the salons don't","Describes a realistic barrier, such as a trademark, an exclusive agreement, or low costs from operating at a large scale"],model:"Paws & Go is using differentiation. The four salons are similar, but none of them comes to the customer's home or sends photos, so busy owners have a reason to choose the van. To build a barrier to entry, it could sign exclusive agreements with apartment buildings so that it's the only dog-washing service allowed on site."},
+{g:"1.2.B",ch:"scale",q:"Explain what happens to Inkwell's average cost as it prints more shirts and why. Then explain how this could give Inkwell a competitive advantage.",pts:["Uses data: average cost falls, such as from $17 at 100 shirts to $6.50 at 800","Explains why: fixed costs are spread over more shirts (economies of scale)","Explains the advantage: Inkwell can charge lower prices or earn more profit than smaller shops"],model:"Inkwell's average cost falls from $17 a shirt for 100 shirts to $6.50 a shirt for 800. This is economies of scale. Fixed costs, such as the printing machine, are spread over more shirts. With lower costs, Inkwell can charge less than a small shop and still make a profit, which helps it win big orders."},
+{g:"1.3.C",ch:"pestel",q:"Recommend one of the two cities for the solar installer. Support your choice with two PESTEL factors and name each one.",pts:["Recommends a city (Sunridge is the stronger choice)","Names one PESTEL factor and explains it with evidence from the table","Names a second, different factor and explains it with evidence from the table"],model:"The installer should choose Sunridge. The political factor helps because the government gives a tax credit for solar, which makes panels cheaper for customers. The environmental factor also helps because Sunridge has 290 sunny days a year, compared with 160 in Fairhaven, so panels produce more power and are easier to sell."},
+{g:"1.3.B",s:"<b>Iron Den</b> is a gym in a town where the largest factory just closed and 1,200 people lost their jobs.",q:"Identify the PESTEL factor in this scenario. Explain one challenge and one opportunity it creates for Iron Den.",pts:["Identifies an economic factor (unemployment or falling income)","Explains a challenge: fewer people can afford a membership, so revenue falls","Explains an opportunity: more workers are available to hire, or a low-cost membership could attract people cutting back"],model:"This is an economic factor, because unemployment is rising. The challenge is that families have less income, so many people will cancel their memberships and Iron Den's revenue will fall. An opportunity is that many skilled people are now looking for work, so Iron Den can hire good staff more easily. It could also offer a low-cost plan for people leaving more expensive gyms."},
+{g:"1.4.C",s:"<b>Zoe</b> notices that students at her school often lose their water bottles. She wants to design something to help.",q:"Describe what Zoe should do in the empathize, prototype, and test stages of design thinking.",pts:["Empathize: learns about the problem by interviewing, surveying or observing students","Prototype: builds a simple model or sketch of a solution","Test: lets students try it and uses their feedback to improve it"],model:"In the empathize stage, Zoe should interview and survey students to learn when and why they lose their bottles. In the prototype stage, she should build something simple, such as a cardboard and string model of a clip that attaches to a backpack. In the test stage, she should let several students use it for a week, ask what worked and what didn't, and then improve the design."},
+{g:"1.4.B",s:"<b>Marcus</b> has a steady job but wants to quit and open a food truck. It would cost $40,000 to start.",q:"Describe one risk and one reward of Marcus's plan. Then explain how a minimum viable product could lower his risk.",pts:["Describes a risk, such as losing his $40,000 or his steady income if sales are low","Describes a reward, such as future profit, passion or solving a problem","Explains an MVP, such as selling a few menu items at a weekend market, and how it tests demand before he spends the full amount"],model:"One risk is that customers might not buy enough food, so Marcus could lose his $40,000 and his steady paycheck. One reward is the chance to earn a profit doing something he loves. He could lower his risk with a minimum viable product: selling two menu items from a rented booth at a weekend market. If people line up and give good feedback, he'll have evidence of demand before he buys a truck."},
+{g:"1.5.B",s:"<b>Bright Path</b> makes backpacks from recycled plastic. For every backpack sold, it gives one to a student in need. Its statement says: “We sell backpacks.”",q:"Explain why this is a weak mission statement. Then write a stronger one.",pts:["Explains a weakness: it leaves out the purpose, values, customers or how the company is different","Writes a new statement that says what the company does","Includes the company's values, such as recycling or helping students"],model:"The statement is weak because it says only what Bright Path sells. It leaves out why the company exists and what makes it different. A stronger one is: “We turn recycled plastic into tough, stylish backpacks and give one to a student in need for every one we sell.” It says what the company does and shows that it values the environment and education."},
+{g:"1.5.C",s:"<b>Loaves for Good</b> sells bread to restaurants and trains people who are out of work to become bakers. Its owners keep part of the profit and use the rest to train more bakers.",q:"Identify whether Loaves for Good is a social enterprise or a nonprofit organization. Explain two pieces of evidence for your answer.",pts:["Identifies it as a social enterprise","Evidence: its owners keep some of the profit, which a nonprofit can't allow","Evidence: it works toward a social goal by training people who are out of work"],model:"Loaves for Good is a social enterprise. First, its owners keep part of the profit. A nonprofit has to reinvest any surplus and can't pay it to owners. Second, it uses its business to reach a social goal, because it trains people who are out of work to become bakers."},
+{g:"1.6.A",s:"<b>QuickCall</b> sells internet plans by phone. Workers earn $50 for every sale and nothing for good service. Customers have started to complain that they were promised prices that aren't real.",q:"Explain how the pay system encourages unethical behavior. Then recommend one change and explain how it would help.",pts:["Explains that paying only for sales gives workers a reason to lie to customers","Recommends a specific change, such as a code of conduct, training, a new incentive or a penalty","Explains how the change would affect workers' behavior"],model:"QuickCall pays workers only for sales, so they have an incentive to promise anything to close a deal, even prices that aren't real. QuickCall should change the incentive by paying part of the bonus only after a customer confirms the price and stays for 60 days. Workers would then earn more by being honest, because a customer who was misled would cancel."},
+{g:"1.6.B",s:"<b>Cozy Kids</b> finds out that 1 in 500 of its night-lights can overheat. A recall would cost $300,000. No one has been hurt yet, and the law doesn't require a recall.",q:"Identify one internal and one external stakeholder. Then make a decision about the recall and justify it.",pts:["Identifies an internal stakeholder (owners, managers or employees)","Identifies an external stakeholder (parents, children, stores or the community)","Makes a decision and justifies it using net benefit or the company's values"],model:"An internal stakeholder is the company's owners, who would pay for the recall. An external stakeholder is the parents who bought the night-lights. Cozy Kids should recall them. The recall costs $300,000, but a fire could hurt a child, lead to lawsuits and destroy the brand, so the total harm of doing nothing is much larger. It also fits what a children's company should value most, which is safety."},
+{g:"1.7.A",s:"<b>Nora</b> runs a growing catering business as a sole proprietorship. She wants to open three more kitchens and is thinking about becoming a corporation.",q:"Explain one advantage and one disadvantage of changing to a corporation. Connect each one to Nora's situation.",pts:["Explains an advantage: selling stock to raise money, or protecting her personal assets","Explains a disadvantage: less control, sharing profits, or more legal paperwork","Connects both to Nora's plan to open three kitchens"],model:"One advantage is that a corporation can sell stock, so Nora could raise the money she needs to open three more kitchens. A disadvantage is that she would lose some control. Shareholders and a board of directors would have a say in big decisions, such as where to open the kitchens, that she makes alone today."},
+{g:"1.7.C",ch:"org",q:"Harvest Table Foods wants to launch a new line of soups. Choose two different managers from the chart and explain what each one would do to help.",pts:["Chooses one manager and describes a fitting task","Chooses a second manager from the chart and describes a fitting task","Connects both tasks to launching the soups"],model:"The plant manager would work out how to make the soups, including the equipment and workers needed, so production is ready for the launch. The brand manager would decide how to present the soups to customers, such as the name, label and ads. Together, they make sure the soup gets made well and that customers know about it."},
+{g:"1.7.D",s:"<b>PedalPro</b> makes bicycles. Sales are strong, but orders ship two weeks late, and many new workers quit in their first month.",q:"Identify two departments that could help solve these problems and explain what each one should do.",pts:["Identifies operations and explains how it could fix the late orders","Identifies human resources and explains how it could keep new workers","Connects each department to the right problem"],model:"The operations department should fix the late orders by finding the slowest step in production and improving how bikes are built and shipped. The human resources department should find out why new workers quit, then improve training and hiring. If more workers stay, operations will also have the experienced people it needs to ship on time."},
+{g:"1.8.B",ch:"supp",q:"A hotel chain needs 20,000 bowls for a grand opening in six months. Recommend a supplier and explain your choice using two details from the table. Then describe one risk.",pts:["Recommends a supplier that fits a large order planned far ahead (Overseas Direct or Regional Goods)","Explains the choice with two details, such as price and delivery time","Describes a risk of that choice, such as damaged bowls or a shipping delay"],model:"The hotel chain should choose Overseas Direct. At $3.50 a bowl, it saves $2.50 on each one compared with Local Co., or $50,000 on 20,000 bowls. The 40-day delivery isn't a problem because the opening is six months away. One risk is that 6% arrive damaged, about 1,200 bowls, so the chain should order extra early."},
+{g:"1.8.C",s:"<b>Highland Roasters</b> is a small coffee roaster that wants to compete on low prices against bigger brands.",q:"Explain two ways Highland Roasters could use its supply chain to lower its costs. Be specific about how each one works.",pts:["Explains one method, such as buying beans in bulk or signing a long-term contract","Explains a second method, such as spreading equipment costs over more coffee or outsourcing delivery","Connects lower costs to lower prices for customers"],model:"First, Highland Roasters could buy unroasted beans in bulk, because suppliers often charge less per pound for large orders. Second, it could run its roasting machine for more hours each day, which spreads the cost of the machine over more bags. Both lower the cost of each bag, so Highland can cut its prices and still make a profit."}
+];
+
+/* =================== GAME =================== */
+const COLORS=["c0","c1","c2","c3"],LET=["A","B","C","D"];
+const SHAPES=['<svg viewBox="0 0 40 40"><path d="M20 4 37 34H3Z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="2" fill="#fff"/></svg>'];
+const KEY="ap-business-unit1-review-v1";
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a0=>{const a=a0.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const bank=t=>t==="c"?MC:t==="m"?MATH:FR;
+const modOf=it=>it.t==="v"?TERMS[it.i][0]:bank(it.t)[it.i].g.slice(0,3);
+/* progress shared with the main AP Business page: the last 20 answers in each module */
+const PROG="ap-business-progress-v1";
+function progress(){try{return JSON.parse(localStorage.getItem(PROG)||"{}")||{};}catch(e){return {};}}
+function logProgress(m,x){try{const p=progress(),o=p[m]||{n:0,last:[]};o.n++;o.last=[...o.last,+x.toFixed(2)].slice(-20);p[m]=o;localStorage.setItem(PROG,JSON.stringify(p));}catch(e){}}
+const modPct=(p,m)=>p[m]&&p[m].last.length?Math.round(p[m].last.reduce((a,b)=>a+b,0)/p[m].last.length*100):null;
+const cfg={mods:Object.keys(MODS),mix:"all",len:30};
+/* a link ending in #3.6 (or #3.6,3.7) opens with only those modules chosen */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).split(",").filter(k=>MODS[k]);if(h.length){cfg.mods=h.sort();return true;}return false;}
+fromHash();
+addEventListener("hashchange",()=>{if(fromHash()&&(!S||S.screen!=="q"))renderSetup();});
+let S=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");return s&&s.screen==="q"?s:null;}catch(e){return null;}}
+function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+/* ---------- charts ---------- */
+const PAL=["#1B6FD1","#E0612F","#2A8A2A","#C98500"];
+function niceMax(v){const p=10**Math.floor(Math.log10(v)),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p;}
+function chartHTML(key){
+  if(CHARTS[key].type==="org"){const o=CHARTS[key];return `<div class="chart org" role="img" aria-label="${esc(o.title+". "+o.top.join(" oversees ")+". "+o.cols.map(c=>c[0]+" oversees "+c.slice(1).join(", ")).join(". "))}"><h4>${esc(o.title)}</h4>${o.top.map(t=>`<div class="tp"><span>${esc(t)}</span></div>`).join("")}<div class="cols">${o.cols.map(c=>`<div class="col"><span class="hd">${esc(c[0])}</span><ul>${c.slice(1).map(x=>`<li><span>${esc(x)}</span></li>`).join("")}</ul></div>`).join("")}</div></div>`;}
+  if(CHARTS[key].type==="table"){const t=CHARTS[key],wide=t.head.length>3;
+    return `<div class="chart stmt ${wide?"wide":""}"><h4>${esc(t.title)}</h4><table><thead><tr>${t.head.map((h,k)=>`<th class="${/^[(−-]?\$|^\d+%$/.test(t.rows[0][k])?"num":""}">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map((w,k)=>`<tr class="${(t.bold||[]).includes(k)?"b":""} ${(t.bold||[]).includes(k)&&k===t.rows.length-1?"last":""}">${w.map(x=>`<td class="${/^[(−-]?\$|^\d+%$/.test(x)?"num":""}">${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
+  const c=CHARTS[key],small=innerWidth<640,W=small?420:640,H=300,L=56,R=12,T=30,B=small?58:44,pw=W-L-R,ph=H-T-B;
+  const fmt=v=>(c.pre?c.unit:"")+(c.unit==="$"&&v%1?v.toFixed(2):v.toLocaleString())+(!c.pre&&c.unit?c.unit:"");
+  let s="";
+  const legend=c.series.length>1?`<div style="display:flex;gap:16px;flex-wrap:wrap;margin:0 4px 4px;font-weight:700;font-size:.95rem">${c.series.map((se,k)=>`<span><i style="display:inline-block;width:14px;height:14px;border-radius:3px;background:${PAL[k]};vertical-align:-2px;margin-right:6px"></i>${esc(se.name)}</span>`).join("")}</div>`:"";
+  if(c.type==="pie"){
+    const tot=c.series[0].vals.reduce((a,b)=>a+b,0);let a0=-Math.PI/2;const cx=150,cy=150,r=125;
+    c.series[0].vals.forEach((v,k)=>{const a1=a0+v/tot*2*Math.PI,lg=a1-a0>Math.PI?1:0;
+      s+=`<path d="M${cx},${cy} L${cx+r*Math.cos(a0)},${cy+r*Math.sin(a0)} A${r},${r} 0 ${lg} 1 ${cx+r*Math.cos(a1)},${cy+r*Math.sin(a1)} Z" fill="${PAL[k]}" stroke="#fff" stroke-width="3"/>`;a0=a1;});
+    s+=c.x.map((lab,k)=>`<rect x="320" y="${60+k*48}" width="26" height="26" rx="4" fill="${PAL[k]}"/><text x="358" y="${80+k*48}" font-size="22" font-weight="700" fill="#14212A">${esc(lab)}: ${c.series[0].vals[k]}%</text>`).join("");
+    return `<div class="chart"><h4>${esc(c.title)}</h4><svg viewBox="0 0 640 300" role="img" aria-label="${esc(c.title)}">${s}</svg></div>`;
+  }
+  const tot=c.type==="stacked"?c.x.map((_,i)=>c.series.reduce((a,se)=>a+se.vals[i],0)):[];
+  const max=c.max||niceMax(Math.max(...(c.type==="stacked"?tot:c.series.flatMap(se=>se.vals))));
+  const y=v=>T+ph-v/max*ph;
+  for(let k=0;k<=4;k++){const v=max*k/4;s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#E2E8EA"/><text x="${L-8}" y="${y(v)+6}" text-anchor="end" font-size="17" fill="#5A6B73">${fmt(+v.toFixed(1))}</text>`;}
+  const n=c.x.length,step=pw/n;
+  c.x.forEach((lab,i)=>{const ls=small&&lab.length>7?lab.split(" "):[lab];ls.forEach((w,q)=>{s+=`<text x="${L+step*(i+.5)}" y="${H-B+30+q*19}" text-anchor="middle" font-size="${small?16:18}" font-weight="700" fill="#14212A">${esc(w)}</text>`;});});
+  if(c.type==="bar"||c.type==="stacked"){
+    const bw=Math.min(90,step*.6);
+    c.x.forEach((_,i)=>{let base=0;const x=L+step*(i+.5)-bw/2;
+      c.series.forEach((se,k)=>{const v=se.vals[i];s+=`<rect x="${x}" y="${y(base+v)}" width="${bw}" height="${y(base)-y(base+v)}" fill="${PAL[k]}"/>`;
+        if(c.type==="stacked")s+=`<text x="${x+bw/2}" y="${(y(base)+y(base+v))/2+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">${fmt(v)}</text>`;base+=v;});
+      s+=`<text x="${x+bw/2}" y="${y(base)-8}" text-anchor="middle" font-size="18" font-weight="800" fill="#14212A">${c.type==="stacked"?"Total "+fmt(base):fmt(base)}</text>`;});
+  }else{
+    c.series.forEach((se,k)=>{const pts=se.vals.map((v,i)=>[L+step*(i+.5),y(v)]);
+      s+=`<polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${PAL[k]}" stroke-width="4" stroke-linejoin="round"/>`;
+      pts.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5.5" fill="${PAL[k]}"/><text x="${p[0]}" y="${p[1]+(c.series.length>1&&se.vals[i]<c.series[1-k].vals[i]&&p[1]<T+ph-24?26:-12)}" text-anchor="middle" font-size="${n>8?14:16}" font-weight="700" fill="${PAL[k]}" stroke="#fff" stroke-width="4" paint-order="stroke">${fmt(se.vals[i])}</text>`;});});
+  }
+  return `<div class="chart"><h4>${esc(c.title)}</h4>${legend}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(c.title)}">${s}</svg></div>`;
+}
+
+/* ---------- setup ---------- */
+const GROUPS=[["All eight",Object.keys(MODS)],["Ideas and markets (1.1–1.4)",["1.1","1.2","1.3","1.4"]],["Vision and ethics (1.5–1.6)",["1.5","1.6"]],["Running the business (1.7–1.8)",["1.7","1.8"]],["Clear",[]]];
+function renderSetup(){
+  const saved=loadSaved(),pr=progress();
+  const cnt=(k,arr,f)=>arr.filter(x=>k.includes(f(x))).length,gm=q=>q.g.slice(0,3);
+  const n={v:cnt(cfg.mods,TERMS,t=>t[0]),c:cnt(cfg.mods,MC,gm),m:cnt(cfg.mods,MATH,gm),f:cnt(cfg.mods,FR,gm)};
+  const have={all:n.v,vocab:n.v,goals:n.c,math:n.m,frq:n.f}[cfg.mix];
+  const same=l=>l.length===cfg.mods.length&&l.every(x=>cfg.mods.includes(x));
+  app.innerHTML=`<main class="wrap">
+   <a class="home" href="index.html">← All business games</a>
+   <h1>Open for Business</h1>
+   <p class="lede">Unit 1 review: Businesses, Competition, and New Ideas. Pick your modules, then practice. Questions and answers are shuffled every game.</p>
+   <div class="group"><span class="lab">Modules</span>
+     <div class="quick" id="quick">${GROUPS.map(([a,l],k)=>`<button data-k="${k}" aria-pressed="${same(l)}">${a}</button>`).join("")}</div>
+     <div class="seg mods" id="mods">${Object.entries(MODS).map(([k,v])=>{const p=modPct(pr,k);return `<button data-v="${k}" aria-pressed="${cfg.mods.includes(k)}"><b>${k}</b><small>${v}</small>${p===null?"":`<i>${p}%</i>`}</button>`;}).join("")}</div></div>
+   <div class="group"><span class="lab">What to practice</span><div class="seg" id="mix">
+     ${[["all","Everything","mixed together"],["vocab","Vocabulary",n.v+" terms"],["goals","Learning goals",n.c+" questions"],["math","Math practice",n.m?"new numbers each time":"none in these modules"],["frq","Free response",n.f+" prompts"]].map(([k,a,b])=>`<button data-v="${k}" aria-pressed="${cfg.mix===k}">${a}<small>${b}</small></button>`).join("")}</div></div>
+   <div class="group"><span class="lab">How many questions</span><div class="seg" id="len">${(cfg.mix==="frq"?[3,5,10,0]:cfg.mix==="math"?[10,20,30]:[15,30,50,0]).map(x=>`<button data-v="${x}" aria-pressed="${cfg.len===x}">${x||"All"}</button>`).join("")}</div></div>
+   <div class="row" style="margin-top:1.2em"><button class="btn big" id="start" ${have?"":"disabled"}>Start</button>
+     ${saved?`<button class="btn ghost" id="resume">Resume (question ${saved.i+1} of ${saved.deck.length})</button>`:""}${cfg.mods.length?"":`<span class="hint">Choose at least one module.</span>`}</div>
+   <div class="how">
+     <div><b>Vocabulary</b>Match each term to its meaning.</div>
+     <div><b>Learning goals</b>Apply ideas to scenarios, tables, graphs and an organizational chart, the way the AP exam asks.</div>
+     <div><b>Math practice</b>Consumer surplus, profit, average cost, net benefit and supplier savings.</div>
+     <div><b>Free response</b>Write your answer, then check it against a checklist and a sample answer.</div>
+   </div>
+   <p class="hint" style="margin-top:1em">Your progress is saved on this device only. No account needed.</p></main>`;
+  document.getElementById("quick").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.mods=GROUPS[+b.dataset.k][1].slice();renderSetup();};
+  document.getElementById("mods").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;cfg.mods=cfg.mods.includes(v)?cfg.mods.filter(x=>x!==v):[...cfg.mods,v].sort();renderSetup();};
+  document.getElementById("mix").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.mix=b.dataset.v;cfg.len={frq:3,math:10}[cfg.mix]||30;renderSetup();};
+  document.getElementById("len").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.len=+b.dataset.v;renderSetup();};
+  document.getElementById("start").onclick=()=>start();
+  if(saved)document.getElementById("resume").onclick=()=>{S=saved;render();};
+}
+
+/* ---------- deck ---------- */
+function vocabItem(i){
+  const m=TERMS[i][0];let pool=TERMS.map((t,k)=>k).filter(k=>k!==i&&TERMS[k][0]===m);
+  if(pool.length<3)pool=pool.concat(shuffle(TERMS.map((t,k)=>k).filter(k=>k!==i&&TERMS[k][0]!==m)).slice(0,3-pool.length));
+  return {t:"v",i,mode:Math.random()<.65?"d2t":"t2d",opts:shuffle([i,...shuffle(pool).slice(0,3)])};
+}
+function mathItem(i){let x;do{x=MATH[i].f();}while(new Set(x.a).size<4);return {t:"m",i,q:x.q,a:x.a,w:x.w,opts:shuffle([0,1,2,3])};}
+function buildDeck(items){
+  return items.map(it=>it.t==="v"?vocabItem(it.i):it.t==="m"?mathItem(it.i):it.t==="c"?{t:"c",i:it.i,opts:shuffle([0,1,2,3])}:{t:"f",i:it.i});
+}
+function start(retry){
+  let items;
+  if(retry)items=shuffle(retry);
+  else{
+    const m=cfg.mods;
+    const V=shuffle(TERMS.map((t,i)=>i).filter(i=>m.includes(TERMS[i][0]))).map(i=>({t:"v",i}));
+    const C=shuffle(MC.map((q,i)=>i).filter(i=>m.includes(MC[i].g.slice(0,3)))).map(i=>({t:"c",i}));
+    const F=shuffle(FR.map((q,i)=>i).filter(i=>m.includes(FR[i].g.slice(0,3)))).map(i=>({t:"f",i}));
+    const mi=MATH.map((q,i)=>i).filter(i=>m.includes(MATH[i].g.slice(0,3))),M=[];
+    const want=cfg.mix==="math"?cfg.len:mi.length;while(mi.length&&M.length<want)M.push(...shuffle(mi).map(i=>({t:"m",i})));
+    if(cfg.mix==="math")items=M.slice(0,cfg.len);
+    else if(cfg.mix==="vocab")items=cfg.len?V.slice(0,cfg.len):V;
+    else if(cfg.mix==="goals")items=cfg.len?C.slice(0,cfg.len):C;
+    else if(cfg.mix==="frq")items=cfg.len?F.slice(0,cfg.len):F;
+    else{
+      const n=cfg.len||V.length+C.length+F.length+M.length;
+      const nf=cfg.len?Math.min(F.length,Math.max(1,Math.round(n*.1))):F.length,nm=cfg.len?Math.min(M.length,Math.round(n*.17)):M.length;
+      let nv=Math.min(V.length,Math.round((n-nf-nm)*.4)),nc=Math.min(C.length,n-nf-nm-nv);
+      nv=Math.min(V.length,n-nf-nm-nc);
+      const mcq=shuffle([...V.slice(0,nv),...C.slice(0,nc),...M.slice(0,nm)]),fr=F.slice(0,nf);
+      items=[];const gap=(mcq.length+fr.length)/Math.max(1,fr.length);let fi=0;
+      const total=mcq.length+fr.length;
+      for(let k=0;k<total;k++){if(fi<fr.length&&k>=Math.round(gap*(fi+.6)))items.push(fr[fi++]);else items.push(mcq.shift()||fr[fi++]);}
+    }
+  }
+  if(!items.length){renderSetup();return;}
+  S={screen:"q",deck:buildDeck(items),i:0,score:0,streak:0,best:0,res:[],state:"ask",pick:-1,draft:"",checks:[]};
+  render();
+}
+
+/* ---------- question views ---------- */
+function render(){save();if(S.screen==="q")renderQ();else renderResults();}
+function header(it){
+  const d=S.deck,pct=Math.round(S.i/d.length*100);
+  let chip;
+  if(it.t==="v")chip=`<span class="chip v">Vocabulary · Module ${TERMS[it.i][0]}</span>`;
+  else if(it.t==="m")chip=`<span class="chip m">Math practice · Module ${modOf(it)}</span><div class="goal">${esc(MATH[it.i].n)}</div>`;
+  else if(it.t==="c")chip=`<span class="chip c">Learning goal ${MC[it.i].g}</span><div class="goal">${esc(GOALS[MC[it.i].g])}</div>`;
+  else chip=`<span class="chip f">Free response · Learning goal ${FR[it.i].g}</span><div class="goal">${esc(GOALS[FR[it.i].g])}</div>`;
+  return `<div class="top"><div class="meta">Question ${S.i+1} of ${d.length}<small>${esc(MODS[modOf(it)])}</small></div><div class="spacer"></div><div class="score">${S.score.toLocaleString()} pts<small>${S.streak>1?S.streak+" in a row":" "}</small></div></div>
+   <div class="prog"><i style="width:${pct}%"></i></div>${chip}`;
+}
+function mcParts(it){
+  if(it.t==="v"){const T=TERMS[it.i];
+    return it.mode==="d2t"
+      ?{q:`<div class="qcard def"><span class="lbl">Which term matches this definition?</span>${esc(T[2])}</div>`,opt:k=>TERMS[it.opts[k]][1],ok:k=>it.opts[k]===it.i,long:false,why:`<b>${esc(T[1])}</b>: ${esc(T[2])}`}
+      :{q:`<div class="qcard"><span class="lbl">What does this term mean?</span>${esc(T[1])}</div>`,opt:k=>TERMS[it.opts[k]][2],ok:k=>it.opts[k]===it.i,long:true,why:`<b>${esc(T[1])}</b>: ${esc(T[2])}`};}
+  if(it.t==="m")return {q:`<div class="qcard">${esc(it.q)}</div>`,opt:k=>it.a[it.opts[k]],ok:k=>it.opts[k]===0,long:false,why:esc(it.w)};
+  const Q=MC[it.i];
+  return {q:(Q.ch?chartHTML(Q.ch):"")+`<div class="qcard">${esc(Q.q)}</div>`,opt:k=>Q.a[it.opts[k]],ok:k=>it.opts[k]===0,long:Q.a.some(x=>x.length>48),why:esc(Q.why)};
+}
+function renderQ(){
+  const it=S.deck[S.i];
+  if(it.t==="f")return renderFR(it);
+  const P=mcParts(it),done=S.state==="done",okK=[0,1,2,3].find(P.ok),got=S.pick===okK,last=S.i+1>=S.deck.length;
+  app.innerHTML=`<main class="wrap ${done?"done":""}">${header(it)}${P.q}
+   <div class="tiles ${P.long?"long":""}">${[0,1,2,3].map(k=>`<button class="tile ${COLORS[k]} ${done?(P.ok(k)?"ok":"no"):""} ${k===S.pick?"mine":""}" data-k="${k}" ${done?"disabled":""}>${SHAPES[k]}<span class="lt">${LET[k]}</span><span class="tx">${esc(P.opt(k))}</span></button>`).join("")}</div>
+   ${done?`<div class="why"><span class="${got?"y":"n"}">${got?"Correct! +100":"Not quite."}</span> ${got?"":`The answer is <b>${LET[okK]}</b>. `}${P.why}</div>`:""}
+   <div class="bar"><button class="btn ghost" id="quit">Finish early</button><span class="hint">${done?"":"Tap an answer, or press 1 to 4."}</span><div class="spacer"></div>${done?`<button class="btn big" id="next">${last?"See my results":"Next"}</button>`:""}</div></main>`;
+  app.querySelector(".tiles").onclick=e=>{const b=e.target.closest("button[data-k]");if(b&&!b.disabled)answer(+b.dataset.k);};
+  bindBar();
+}
+function answer(k){
+  if(S.state!=="ask")return;
+  const it=S.deck[S.i],P=mcParts(it),ok=P.ok(k);
+  S.pick=k;S.state="done";
+  if(ok){S.score+=100;S.streak++;S.best=Math.max(S.best,S.streak);}else S.streak=0;
+  S.res.push({t:it.t,i:it.i,m:modOf(it),earned:ok?1:0,max:1,...(it.t==="m"?{q:it.q,x:it.a[0],w:it.w}:{})});logProgress(modOf(it),ok?1:0);
+  render();
+}
+function renderFR(it){
+  const Q=FR[it.i],last=S.i+1>=S.deck.length;
+  const top=header(it)+(Q.s?`<div class="scen">${Q.s}</div>`:"")+(Q.ch?chartHTML(Q.ch):"")+`<div class="qcard">${esc(Q.q)}</div>`;
+  if(S.state==="ask"){
+    app.innerHTML=`<main class="wrap">${top}
+     <textarea id="ans" placeholder="Write your answer in complete sentences. Name the concept, then explain why it fits the scenario.">${esc(S.draft)}</textarea>
+     <div class="bar"><button class="btn ghost" id="quit">Finish early</button><button class="btn ghost" id="stuck">I'm stuck, show me</button><div class="spacer"></div><button class="btn big" id="check">Check my answer</button></div></main>`;
+    const ta=document.getElementById("ans");
+    ta.oninput=()=>{S.draft=ta.value;save();};
+    document.getElementById("check").onclick=()=>{if(!S.draft.trim()){ta.focus();ta.placeholder="Write something first, even a sentence or two. Or tap “I'm stuck” to see what a full answer looks like.";return;}S.state="grade";S.checks=Q.pts.map(()=>false);render();};
+    document.getElementById("stuck").onclick=()=>{S.state="grade";S.checks=Q.pts.map(()=>false);render();};
+    bindBar();return;
+  }
+  const graded=S.state==="done",have=S.checks.filter(Boolean).length;
+  app.innerHTML=`<main class="wrap">${top}
+   ${S.draft.trim()?`<div class="yours"><b>Your answer</b>${esc(S.draft)}</div>`:`<div class="yours"><b>Your answer</b><i>(left blank)</i></div>`}
+   <div class="rubric"><h3>${graded?"Your score":"Check what your answer does. A full-credit answer would:"}</h3>
+     ${Q.pts.map((p,k)=>`<label><input type="checkbox" data-k="${k}" ${S.checks[k]?"checked":""} ${graded||!S.draft.trim()?"disabled":""}><span>${esc(p)}</span></label>`).join("")}</div>
+   <div class="model"><h3>Sample full-credit answer</h3>${esc(Q.model)}</div>
+   ${graded?`<div class="why"><span class="${have===Q.pts.length?"y":"n"}">${have} of ${Q.pts.length} points (+${have*100})</span> ${have===Q.pts.length?"Full credit. Nice work.":"Compare your answer with the sample, and notice what the missing points ask for. This prompt goes on your study list."}</div>`:""}
+   <div class="bar"><button class="btn ghost" id="quit">Finish early</button><div class="spacer"></div>
+     ${graded?`<button class="btn big" id="next">${last?"See my results":"Next"}</button>`:`<button class="btn big" id="score">Score it: ${have} of ${Q.pts.length} points</button>`}</div></main>`;
+  app.querySelectorAll(".rubric input").forEach(cb=>cb.onchange=()=>{S.checks[+cb.dataset.k]=cb.checked;const b=document.getElementById("score");if(b)b.textContent=`Score it: ${S.checks.filter(Boolean).length} of ${Q.pts.length} points`;save();});
+  const sc=document.getElementById("score");
+  if(sc)sc.onclick=()=>{const h=S.checks.filter(Boolean).length;S.score+=h*100;if(h===Q.pts.length){S.streak++;S.best=Math.max(S.best,S.streak);}else S.streak=0;S.res.push({t:"f",i:it.i,m:modOf(it),earned:h,max:Q.pts.length});logProgress(modOf(it),h/Q.pts.length);S.state="done";render();};
+  bindBar();
+}
+function bindBar(){
+  const q=document.getElementById("quit");if(q)q.onclick=()=>{S.screen="results";render();};
+  const n=document.getElementById("next");if(n){n.onclick=next;n.focus({preventScroll:true});}
+}
+function next(){
+  if(S.i+1>=S.deck.length){S.screen="results";render();return;}
+  S.i++;S.state="ask";S.pick=-1;S.draft="";S.checks=[];render();window.scrollTo({top:0});
+}
+
+/* ---------- results ---------- */
+function renderResults(){
+  clearSaved();
+  const R=S.res,sum=(f,arr=R)=>arr.reduce((a,r)=>a+f(r),0);
+  const by=t=>R.filter(r=>r.t===t),pct=(a,b)=>b?Math.round(a/b*100):0;
+  const tot=sum(r=>r.earned/r.max),overall=pct(tot,R.length);
+  const v=by("v"),c=by("c"),mt=by("m"),f=by("f");
+  const mods=Object.keys(MODS).filter(k=>R.some(r=>r.m===k)).map(k=>{const rs=R.filter(r=>r.m===k);return [k,pct(sum(r=>r.earned/r.max,rs),rs.length),rs.length];});
+  const missed=R.filter(r=>r.earned<r.max);
+  const weak=mods.filter(m=>m[1]<70).map(m=>m[0]);
+  const item=r=>{if(r.t==="v"){const T=TERMS[r.i];return `<li><span>Vocabulary · ${T[0]}</span><em>${esc(T[1])}</em>: ${esc(T[2])}</li>`;}
+    if(r.t==="c"){const Q=MC[r.i];return `<li><span>Learning goal ${Q.g}</span>${esc(Q.q)} <em>${esc(Q.a[0])}</em></li>`;}
+    if(r.t==="m")return `<li><span>Math practice · ${r.m} ${esc(MATH[r.i].n)}</span>${esc(r.q)} <em>${esc(r.x)}</em><br>${esc(r.w)}</li>`;
+    const Q=FR[r.i];return `<li><span>Free response · ${Q.g} · ${r.earned} of ${r.max} points</span>${esc(Q.q)}<br><em>Sample answer:</em> ${esc(Q.model)}</li>`;};
+  app.innerHTML=`<main class="wrap res">
+   <h2>Your results</h2>
+   ${R.length?`<div class="pct">${overall}%<span> overall</span></div>
+   <div class="tally">
+     ${v.length?`<div><b>${sum(r=>r.earned,v)} / ${v.length}</b>Vocabulary</div>`:""}
+     ${c.length?`<div><b>${sum(r=>r.earned,c)} / ${c.length}</b>Learning goals</div>`:""}
+     ${mt.length?`<div><b>${sum(r=>r.earned,mt)} / ${mt.length}</b>Math practice</div>`:""}
+     ${f.length?`<div><b>${sum(r=>r.earned,f)} / ${sum(r=>r.max,f)}</b>Free-response points</div>`:""}
+     <div><b>${S.score.toLocaleString()}</b>Points · best streak ${S.best}</div>
+   </div>
+   <h3 style="margin:.4em 0 .2em">By module</h3>
+   <div class="mbars">${mods.map(([k,p,n])=>`<div class="mb"><span>${k} ${esc(MODS[k])}</span><span class="tr"><i style="width:${Math.max(3,p)}%;background:${p>=80?"var(--good)":p>=60?"#D9A21B":"var(--bad)"}"></i></span><span class="pc">${p}%</span></div>`).join("")}</div>
+   <p class="hint" style="font-size:1.05rem">${weak.length?`Spend extra time on Module${weak.length>1?"s":""} ${weak.join(", ")}: reread your class packet for ${weak.length>1?"those lessons":"that lesson"}, then retry the questions you missed.`:"Every module is at 70% or higher. Try a longer round or the free-response practice to lock it in."}</p>`:`<p class="hint">You didn't answer any questions this time.</p>`}
+   <div class="row" style="margin:1em 0">${missed.length?`<button class="btn big" id="retry">Retry the ${missed.length} I missed</button>`:""}<button class="btn ${missed.length?"ghost":"big"}" id="again">New game</button><a class="btn ghost" href="index.html">All games</a></div>
+   ${missed.length?`<div class="study"><h3>Study these</h3><ol>${missed.map(item).join("")}</ol></div>`:""}
+  </main>`;
+  const rt=document.getElementById("retry");if(rt)rt.onclick=()=>start(missed.map(r=>({t:r.t,i:r.i})));
+  document.getElementById("again").onclick=()=>{S=null;renderSetup();window.scrollTo({top:0});};
+  window.scrollTo({top:0});
+}
+
+document.addEventListener("keydown",e=>{
+  if(!S||S.screen!=="q"||e.target.tagName==="TEXTAREA")return;
+  const it=S.deck[S.i];
+  if(it.t!=="f"&&S.state==="ask"&&/^[1-4]$/.test(e.key)){answer(+e.key-1);return;}
+  if(e.key==="Enter"&&S.state==="done"&&e.target.tagName!=="BUTTON"){e.preventDefault();next();}
+});
+
+window.claude?.hot?.snapshot?.(()=>S?{S}:{});
+const boot=data=>{if(data&&data.S){S=data.S;render();}else renderSetup();};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

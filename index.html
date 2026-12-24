@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Business Study Games</title>
+<meta name="description" content="Free review games for a high school business and personal finance class, by unit and module.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#EEF1F6;--ink:#17202E;--soft:#4A5668;--line:#C9D1DE;--card:#fff;--display:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 var(--body)}
+a:focus-visible,button:focus-visible{outline:3px solid #1B66C4;outline-offset:3px}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,16px)}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1em 2em;align-items:end;margin-bottom:1.6em}
+h1{font:800 clamp(2.4rem,6.4vw,4rem)/1 var(--display);letter-spacing:-.03em;margin:0 0 .3em}
+header p{margin:0;font-size:1.15rem;color:var(--soft);max-width:34em}
+.exam{text-align:right;line-height:1.25}
+.exam b{display:block;font:800 clamp(2.6rem,6vw,3.6rem)/1 var(--display);letter-spacing:-.03em}
+.exam span{display:block;font-weight:700}
+.exam small{color:var(--soft);font-size:1rem}
+.next{display:flex;flex-wrap:wrap;gap:.3em .6em;align-items:baseline;background:#FFF3C9;border-radius:12px;padding:.7em 1em;margin-bottom:1.2em;font-size:1.08rem}
+.next a{font-weight:800;color:var(--ink)}
+.unit{background:var(--card);border-radius:18px;overflow:hidden;margin-bottom:18px;border:1px solid var(--line)}
+.head{background:var(--c);color:#fff;padding:1.1em 1.3em;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.8em 1.4em;align-items:center}
+.head h2{font:800 clamp(1.4rem,3.2vw,1.95rem)/1.12 var(--display);letter-spacing:-.015em;margin:0}
+.head p{margin:.25em 0 0;font-size:1.05rem}
+.play{background:#fff;color:var(--c);font-weight:800;font-size:1.15rem;text-decoration:none;border-radius:12px;padding:.7em 1.3em;white-space:nowrap}
+.play:hover{filter:brightness(.94)}
+.mods{list-style:none;margin:0;padding:.5em;display:grid;grid-template-columns:1fr 1fr;gap:0 .5em}
+.mods a{display:grid;grid-template-columns:2.3em minmax(0,1fr) auto;gap:.3em;align-items:baseline;padding:.55em .8em;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
+.mods a:hover{background:var(--bg)}
+.mods b{color:var(--c);font-weight:800;font-variant-numeric:tabular-nums}
+.mods em{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.mods em.none{font-weight:600;color:var(--soft)}
+.soon h2{font:700 1.4rem/1.2 var(--display);margin:0}
+.soon{border-style:dashed;border-width:2px;background:transparent;padding:1em 1.3em}
+.soon p{margin:.3em 0 0;color:var(--soft);font-size:1.02rem}
+.soon .tag{font-weight:800;color:var(--c)}
+.facts{margin-top:2em;border-top:2px solid var(--ink);padding-top:1em}
+.facts h2{font:800 1.5rem/1.2 var(--display);margin:0 0 .5em}
+.facts dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:.35em 1.4em}
+.facts dt{font-weight:800}.facts dd{margin:0}
+.note{color:var(--soft);font-size:1rem;margin-top:1.6em}
+.note button{font:inherit;font-weight:700;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;padding:0}
+@media(max-width:680px){body{font-size:17px}header{grid-template-columns:1fr}.exam{text-align:left}.head{grid-template-columns:1fr}.play{justify-self:start}.mods{grid-template-columns:1fr}.facts dl{grid-template-columns:1fr;gap:0}.facts dd{margin-bottom:.5em}}
+</style>
+</head>
+<body>
+<main class="wrap" id="app"></main>
+<script>
+/* TO ADD A GAME: upload its .html file next to this page, then put the file name in "file" for its unit. */
+const UNITS=[
+ {n:1,name:"Businesses, Competition, and New Ideas",weight:"20–30% of the multiple choice",color:"#B01E52",file:"unit1.html",game:"Open for Business",
+  mods:{"1.1":"What Is a Business?","1.2":"Markets and Competitive Advantage","1.3":"PESTEL Factors and the Business Environment","1.4":"How Do Business Ideas Originate?","1.5":"Vision","1.6":"Business Ethics","1.7":"Organization, Roles, and Responsibilities","1.8":"Supply Chains"}},
+ {n:2,name:"Marketing",weight:"20–30% of the multiple choice",color:"#12505A",file:"unit2.html",game:"Market Mastery",
+  mods:{"2.1":"Marketing to Customers","2.2":"Consumer Behavior","2.3":"Market Research","2.4":"Product","2.5":"Price","2.6":"Place and Channels","2.7":"Promotion and Marketing Communications"}},
+ {n:3,name:"Personal Saving and Borrowing; Business Finance and Accounting",weight:"25–35% of the multiple choice",color:"#0E6B45",file:"unit3.html",game:"The Bottom Line",
+  mods:{"3.1":"Saving for Future Purchases","3.2":"Borrowing, Credit, and Debt","3.3":"Accounting and Financial Management","3.4":"Business Expenses","3.5":"Financial Capital","3.6":"The Income Statement","3.7":"The Balance Sheet and Net Worth","3.8":"The Cash Flow Statement","3.9":"Ethics and Financial Reporting"}},
+ {n:4,name:"Management and Strategy",weight:"15–20% of the multiple choice",color:"#3B4DA3",file:"",game:"",
+  mods:{"4.1":"Management and Leadership","4.2":"Evaluating Performance Using KPIs","4.3":"Strategy and Decision Making","4.4":"Porter’s Five Forces and SWOT Analysis"}},
+ {n:5,name:"Personal Goals, Budgeting, and Investing",weight:"Taught after the AP Exam",color:"#8B2F66",file:"",game:"",
+  mods:{"5.1":"Taxes, Net Income, and Budgeting","5.2":"Managing Personal Risk","5.3":"Saving and Investing for Education, Housing, and Retirement"}}
+];
+const EXAM=new Date(2027,4,4);
+const PROG="ap-business-progress-v1";
+const read=()=>{try{return JSON.parse(localStorage.getItem(PROG)||"{}")||{};}catch(e){return {};}};
+const pct=o=>o&&o.last&&o.last.length?Math.round(o.last.reduce((a,b)=>a+b,0)/o.last.length*100):null;
+function examBox(){
+  const t=new Date();t.setHours(0,0,0,0);const d=Math.round((EXAM-t)/864e5);
+  if(d<0)return "";
+  return `<div class="exam"><b>${d||"Today"}</b><span>${d===0?"is the AP Exam":d===1?"day until the AP Exam":"days until the AP Exam"}</span><small>Tuesday, May 4, 2027, in the morning</small></div>`;
+}
+function suggestion(p){
+  const live=UNITS.filter(u=>u.file).flatMap(u=>Object.entries(u.mods).map(([k,v])=>({k,v,u,o:p[k],s:pct(p[k])})));
+  const weak=live.filter(m=>m.s!==null&&m.o.n>=5&&m.s<80).sort((a,b)=>a.s-b.s)[0];
+  if(!weak)return "";
+  return `<div class="next"><span>Study next:</span><a href="${weak.u.file}#${weak.k}">${weak.k} ${weak.v}</a><span>You got ${weak.s}% on your most recent questions.</span></div>`;
+}
+function draw(){
+  const p=read(),any=Object.keys(p).length>0;
+  document.getElementById("app").innerHTML=`<header><div><h1>Business Study Games</h1><p>For AP® Business with Personal Finance. Play a whole unit, or tap one module to practice just that lesson.</p></div>${examBox()}</header>
+  ${suggestion(p)}
+  ${UNITS.map(u=>u.file?`<section class="unit" style="--c:${u.color}"><div class="head"><div><h2>Unit ${u.n}: ${u.name}</h2><p>${u.game} · ${u.weight}</p></div><a class="play" href="${u.file}">Play Unit ${u.n}</a></div>
+    <ul class="mods">${Object.entries(u.mods).map(([k,v])=>{const s=pct(p[k]);return `<li><a href="${u.file}#${k}"><b>${k}</b><span>${v}</span>${s===null?`<em class="none">${any?"Not yet":""}</em>`:`<em>${s}%</em>`}</a></li>`;}).join("")}</ul></section>`
+   :`<section class="unit soon" style="--c:${u.color}"><h2>Unit ${u.n}: ${u.name}</h2><p><span class="tag">Game coming soon</span> · ${u.weight}</p></section>`).join("")}
+  <section class="facts"><h2>What's on the exam</h2><dl>
+   <dt>Multiple choice</dt><dd>60 questions in 70 minutes, worth 60%</dd>
+   <dt>Business Canvas Project question</dt><dd>1 question in 25 minutes, worth 15%</dd>
+   <dt>Other free response</dt><dd>3 questions in 65 minutes: Personal Finance (5%), Business Concept Application (5%) and Business Decision (15%)</dd></dl></section>
+  <p class="note">Percentages show your last 20 answers in each module. They're saved only on this device${any?`. <button id="clr">Clear my progress</button>`:"."}</p>
+  <p class="note" style="margin-top:.6em">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</p>`;
+  const c=document.getElementById("clr");
+  if(c)c.onclick=()=>{if(c.dataset.sure){try{localStorage.removeItem(PROG);}catch(e){}draw();}else{c.dataset.sure="1";c.textContent="Tap again to clear everything";}};
+}
+draw();
+addEventListener("pageshow",e=>{if(e.persisted)draw();});
+</script>
+</body>
+</html>
