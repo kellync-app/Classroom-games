@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>We the People: Civics Unit 2 Review Game</title>
+<meta name="description" content="Civics Unit 2 review game: the Articles of Confederation, the Constitution, federalism, civil liberties and landmark Supreme Court cases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@700&family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#E4EFE3;--rule:#CFE0D0;--bg2:#F7FBF5;--line:#9DB9A4;--card:#fff;--ink:#12291D;--soft:#456152;--accent:#0E6B45;--on:#fff;--good:#1E8A50;--bad:#C2352B;--a0:#C8233A;--a1:#1B66C4;--a2:#9A6700;--a3:#217A2B;--display:"Besley",Rockwell,Georgia,serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:18px/1.45 var(--body);overflow-x:clip;background:var(--bg) repeating-linear-gradient(to bottom,transparent 0 35px,var(--rule) 35px 36px)}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:var(--accent)}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #1B66C4;outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,16px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(4vw,16px,env(safe-area-inset-left,0px))}
+.home{font-weight:700;text-decoration:none}.home:hover{text-decoration:underline}
+.btn{border:0;border-radius:10px;padding:.7em 1.3em;font-weight:800;font-size:1.05rem;background:var(--accent);color:var(--on);white-space:nowrap;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.btn.ghost{background:var(--bg2);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.btn.ghost:hover{filter:brightness(.97)}
+.btn.big{font-size:1.25rem;padding:.75em 1.6em}
+.row{display:flex;flex-wrap:wrap;gap:.6em;align-items:center}
+.spacer{flex:1}
+.hint{color:var(--soft);font-size:.98rem}
+/* setup */
+h1{font:900 clamp(2.5rem,7.4vw,4.4rem)/1 var(--display);letter-spacing:-.02em;margin:.35em 0 .35em;padding-bottom:.16em;width:fit-content;border-bottom:.11em double var(--ink)}
+.lede{color:var(--soft);font-size:1.15rem;margin:0 0 1.4em;max-width:38em}
+.group{margin-bottom:1.2em}
+.lab{display:block;font-weight:800;font-size:1.1rem;margin-bottom:.45em}
+.seg{display:flex;flex-wrap:wrap;gap:.45em}
+.seg button{border:2px solid var(--line);background:var(--bg2);border-radius:10px;padding:.5em .85em;font-weight:700;font-size:1rem;text-align:left}
+.seg button:hover{border-color:var(--accent)}
+.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.seg button small{display:block;font-weight:600;font-size:.86rem;line-height:1.25}
+.quick{display:flex;flex-wrap:wrap;gap:.2em 1.1em;margin-bottom:.55em}
+.quick button{border:0;background:none;padding:.25em 0;font-weight:700;font-size:1rem;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.quick button[aria-pressed=true]{color:var(--ink);text-decoration:none}
+.seg.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em}
+.mods button{position:relative;padding-right:3.4em}
+.mods i{position:absolute;right:.7em;top:.5em;font-style:normal;font-weight:800;font-size:.9rem;font-variant-numeric:tabular-nums}
+.how{margin-top:1.6em;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:1em 1.2em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em 1.6em}
+.how div b{display:block;font:700 1.1rem var(--display);color:var(--accent);margin-bottom:.1em}
+.how div{font-size:1rem;color:var(--soft)}
+/* game */
+.top{display:flex;align-items:center;gap:.8em;flex-wrap:wrap;margin-bottom:.5em}
+.top .meta{font-weight:800}
+.top .meta small{display:block;font-weight:600;color:var(--soft);font-size:.95rem}
+.score{font-weight:800;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.score small{display:block;font-weight:600;color:var(--soft);font-size:.95rem}
+.prog{height:8px;background:#C4D8C7;border-radius:99px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.chip{display:inline-block;font-weight:800;font-size:.92rem;border-radius:999px;padding:.2em .8em;margin-bottom:.6em;background:var(--bg2);border:2px solid var(--line)}
+.chip.v{border-color:#1B66C4;color:#154F98}.chip.c{border-color:#9A6700;color:#754E00}.chip.m{border-color:#7A3EA8;color:#642F8C}.chip.f{border-color:var(--accent);color:var(--accent)}
+.goal{color:var(--soft);font-size:1rem;margin:-.3em 0 .6em}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);font-weight:700;font-size:clamp(1.25rem,2.6vw,1.7rem);line-height:1.3}
+.qcard .lbl{display:block;font-size:.65em;font-weight:800;color:var(--soft);margin-bottom:.3em}
+.qcard.def{font-weight:600}
+.scen{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.8em 1em;margin-bottom:12px;font-size:1.1rem}
+.chart{background:#fff;border:2px solid var(--line);border-radius:16px;padding:10px 14px;margin-bottom:12px}
+.chart h4{margin:.2em .2em .4em;font-size:1.08rem}
+.chart svg{display:block;width:100%;height:auto;max-height:40vh}
+.stmt table{width:100%;border-collapse:collapse;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.stmt th{text-align:left;font-size:.95rem;color:var(--soft);border-bottom:2px solid var(--ink);padding:.15em .4em}
+.stmt td{padding:.22em .4em;border-bottom:1px solid #E1EBE2}
+.stmt td.num{text-align:right;white-space:nowrap}
+.stmt tr.b td{font-weight:800;border-top:1.5px solid var(--ink)}
+.stmt tr.last td{border-bottom:4px double var(--ink)}
+.stmt th.num{text-align:right}
+.stmt.wide td:nth-child(3),.stmt.wide th:nth-child(3){padding-left:1.4em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{display:flex;align-items:center;gap:.6em;border:0;border-radius:14px;padding:.75em .9em;min-height:76px;text-align:left;font-weight:800;font-size:clamp(1.05rem,2vw,1.3rem);line-height:1.2;color:#fff;transition:opacity .25s,transform .25s}
+.tiles.long .tile{font-weight:700;font-size:1.08rem}
+.tile svg{flex:none;width:1.4em;height:1.4em}
+.tile .lt{flex:none;font:900 1.05em var(--display)}
+.tile .tx{flex:1;font-variant-numeric:tabular-nums}
+button.tile:not(:disabled):hover{filter:brightness(1.12)}
+button.tile:disabled{cursor:default}
+.c0{background:var(--a0)}.c1{background:var(--a1)}.c2{background:var(--a2)}.c3{background:var(--a3)}
+.done .tile.no{opacity:.38;transform:scale(.98)}
+.done .tile.ok{box-shadow:0 0 0 3px var(--bg),0 0 0 7px var(--ink)}
+.done .tile.no.mine{opacity:.8;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--bad)}
+.why{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.7em 1em;margin-top:16px;font-size:1.12rem}
+.why .y{color:#146C3D;font-weight:800}.why .n{color:#A8281F;font-weight:800}
+textarea{width:100%;min-height:170px;margin-top:12px;font:inherit;font-size:1.1rem;line-height:1.45;padding:.8em 1em;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+textarea::placeholder{color:#5F7568}
+.yours{background:#fff;border:2px solid var(--line);border-radius:14px;padding:.8em 1em;margin-top:12px;white-space:pre-wrap;font-size:1.05rem}
+.yours b{display:block;font-size:.95rem;color:var(--soft);margin-bottom:.2em}
+.rubric{margin-top:12px;background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.8em 1em}
+.rubric h3,.model h3{margin:0 0 .4em;font-size:1.1rem}
+.rubric label{display:flex;gap:.7em;align-items:flex-start;padding:.45em 0;border-top:1px solid var(--rule);font-size:1.05rem;cursor:pointer}
+.rubric label:first-of-type{border-top:0}
+.rubric input{width:24px;height:24px;flex:none;margin-top:.1em;accent-color:var(--good)}
+.model{margin-top:12px;background:var(--bg2);border:2px dashed var(--line);border-radius:14px;padding:.8em 1em;font-size:1.05rem}
+.bar{display:flex;flex-wrap:wrap;gap:.6em;align-items:center;margin-top:16px}
+/* results */
+.res h2{font:900 clamp(2rem,5vw,3rem)/1.05 var(--display);margin:.2em 0 .3em}
+.res .pct{font:900 clamp(3.6rem,10vw,6rem)/1 var(--display);width:fit-content;padding-bottom:.08em;border-bottom:.09em double var(--ink);font-variant-numeric:lining-nums}
+.res .pct span{font-size:.36em;color:var(--soft)}
+.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:18px 0}
+.tally div{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:.6em .8em;font-weight:700}
+.tally b{display:block;font:900 1.6rem var(--display)}
+.mbars{display:grid;gap:8px;margin:10px 0 18px}
+.mb{display:grid;grid-template-columns:minmax(0,18em) minmax(0,1fr) 3.2em;gap:.6em;align-items:center;font-weight:700;font-size:1rem}
+.mb .tr{height:18px;background:#C4D8C7;border-radius:99px;overflow:hidden}
+.mb .tr i{display:block;height:100%;border-radius:99px}
+.mb .pc{text-align:right;font-variant-numeric:tabular-nums}
+.study{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:.4em 1.2em 1.2em}
+.study h3{font:900 1.5rem var(--display);margin:.6em 0 .4em}
+.study ol{margin:0;padding-left:1.3em;display:grid;gap:.9em}
+.study li span{display:block;color:var(--soft);font-size:.95rem;font-weight:700}
+.study li em{font-style:normal;color:#0B5B3A;font-weight:800}
+@media(max-width:640px){body{font-size:17px}.tiles{grid-template-columns:1fr}.tile{min-height:58px}.how{grid-template-columns:1fr}.seg.mods{grid-template-columns:1fr 1fr}.mods button{padding:.45em .7em}.mods i{right:.6em}.mb{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 3em}.stmt table{font-size:.98rem}.stmt.wide table{font-size:.8rem}.stmt.wide th{font-size:.8rem}.stmt.wide td,.stmt.wide th{padding-inline:.2em}.stmt.wide td:nth-child(3),.stmt.wide th:nth-child(3){padding-left:.7em}.chart{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.top{flex-wrap:nowrap}.top .meta{flex:1 1 auto}.top .spacer{display:none}.score{flex:none}
+/* Civics Unit 2: a Continental Army coat and flag. Blue wool, buff trim, thirteen stars across the top, Caslon type like the first printed Declaration */
+:root{--bg:#A9C6EA;--rule:#C9D8EC;--bg2:#F5F9FF;--line:#5E83B5;--ink:#0E1F3D;--soft:#2C4266;--accent:#173E7A;--display:"Libre Caslon Text","Big Caslon","Times New Roman",serif}
+body{background:var(--bg)}
+body::before{content:"";display:block;height:48px;border-bottom:6px solid #F2E3BC;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23fff' d='M20 6 23.3 15.5 33.3 15.7 25.3 21.7 28.2 31.3 20 25.6 11.8 31.3 14.7 21.7 6.7 15.7 16.7 15.5Z'/%3E%3C/svg%3E") 0 50%/calc(100%/13) 34px repeat-x}
+h1{font-weight:700;letter-spacing:-.025em;border-bottom:0;padding-bottom:0;font-size:clamp(2.6rem,8.2vw,5.2rem);margin:.35em 0 .2em}
+.how div b,.res h2,.res .pct,.tally b,.study h3{font-weight:700}
+.lede,.hint,.goal{color:var(--soft)}
+.goal{font-weight:600}
+.res .pct{border-bottom:0;color:var(--accent)}
+.prog,.mb .tr{background:#86A9D6}
+.prog i{background:var(--ink)}
+.chart{overflow-x:auto}
+.stmt td{border-bottom-color:#D8E2F0;vertical-align:top}
+.stmt td:first-child{font-weight:800}
+.stmt tr.last td{border-bottom:1px solid #D8E2F0}
+.study li em{color:#173E7A}
+textarea::placeholder{color:#4B607F}
+.tile .lt{font-family:var(--body);font-weight:800}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+/* =================== CONTENT =================== */
+const MODS={"2A":"The Articles of Confederation","2B":"The Constitutional Convention","2C":"Principles and Ratification","2D":"How Federalism Works","2E":"Who Holds Which Power?","2F":"First Amendment Freedoms","2G":"Rights, Courts, and Privacy"};
+/* the 25 topics on the Unit 2 study guide. A question's code is section + topic: "2A.4" is Section 2A, study guide topic 4 */
+const GOALS={
+"1":"Name the first government of the United States",
+"2":"Explain the weaknesses of the Articles of Confederation",
+"3":"Explain how the Articles handled the Northwest Territory",
+"4":"Describe the Newburgh Conspiracy and Shays' Rebellion",
+"5":"Explain the purpose of the Constitutional Convention",
+"6":"Compare the Virginia Plan and the New Jersey Plan",
+"7":"Explain the Great Compromise",
+"8":"Explain the Three-Fifths Compromise",
+"9":"Describe the five constitutional principles",
+"10":"Explain what ratification means",
+"11":"Compare the Federalists and the Anti-Federalists",
+"12":"Identify the first President",
+"13":"Explain federalism and why the United States chose it",
+"14":"Give examples of national, state, and concurrent powers",
+"15":"Explain the supremacy clause",
+"16":"Compare expressed, implied, and inherent powers",
+"17":"Identify the amendment that reserves powers to the states",
+"18":"Give examples of powers denied to the governments",
+"19":"Compare dual and cooperative federalism",
+"20":"Compare civil rights and civil liberties",
+"21":"Describe the Bill of Rights",
+"22":"Explain what the landmark cases decided",
+"23":"Explain the limits on peaceful assembly",
+"24":"Explain what the Patriot Act allowed",
+"25":"Explain incorporation"};
+const sec=g=>g.split(".")[0],topic=g=>g.split(".")[1];
+
+const TERMS=[
+["2A","Articles of Confederation","The first constitution of the United States, in effect from 1781 to 1789."],
+["2A","confederation","A loose union in which independent states keep most of the power."],
+["2A","sovereignty","A government's independence and power to rule itself."],
+["2A","judiciary","A system of courts, which the national government lacked under the Articles."],
+["2A","Shays' Rebellion","A 1786 uprising of Massachusetts farmers who were losing their land and going to jail over debts."],
+["2A","Newburgh Conspiracy","A plot by unpaid army officers to take over the government and make George Washington king."],
+["2A","Treaty of Paris","The agreement in which Britain recognized American independence."],
+["2A","Land Ordinance of 1785","A law that divided western land into townships to be sold, with some of the money going to schools."],
+["2A","Northwest Ordinance of 1787","A law that split a western territory into three to five parts and set the steps for each to become a state."],
+["2B","delegate","A person chosen to represent a state at a meeting such as the Constitutional Convention."],
+["2B","bicameral","Having two houses, like today's Congress."],
+["2B","unicameral","Having only one house."],
+["2B","Virginia Plan","The large states' plan: two houses, with representation based on population."],
+["2B","New Jersey Plan","The small states' plan: one house, with one vote for every state."],
+["2B","Great Compromise","The deal that based the House on population and gave every state equal votes in the Senate."],
+["2B","Three-Fifths Compromise","The deal that counted three of every five enslaved people when deciding a state's seats in the House."],
+["2B","commerce","The buying and selling of goods, including trade between states and with other countries."],
+["2C","republican government","Rule by representatives who are chosen by the voters and must answer to them."],
+["2C","separation of powers","Splitting the national government into legislative, executive, and judicial branches."],
+["2C","checks and balances","The system that lets each branch limit the other two."],
+["2C","popular sovereignty","The idea that the government's power comes from the people."],
+["2C","veto","The President's power to reject a bill that Congress has passed."],
+["2C","amendment","A formal change to the Constitution."],
+["2C","ratification","The official approval of a document, such as the Constitution."],
+["2C","Federalists","People who supported the new Constitution and a stronger national government."],
+["2C","Anti-Federalists","People who opposed the new Constitution and feared a strong national government."],
+["2C","Federalist Papers","Essays by Hamilton, Madison, and Jay that urged people to approve the Constitution."],
+["2D","federalism","The division of power between a national government and state governments."],
+["2D","supremacy clause","The part of the Constitution that makes it and federal law the highest law in the country."],
+["2D","dual federalism","“Layer cake” federalism, in which national and state powers are kept clearly apart."],
+["2D","cooperative federalism","“Marble cake” federalism, in which levels of government share programs and work together."],
+["2D","commerce clause","The part of the Constitution that lets Congress regulate trade between the states."],
+["2D","New Deal","Franklin Roosevelt's programs during the Great Depression, which expanded the national government's role."],
+["2D","block grant","National money that states may spend in their own way within a broad purpose."],
+["2D","New Federalism","The effort by Presidents Nixon and Reagan to return some power to the states."],
+["2E","delegated powers","All of the powers that the Constitution gives to the national government."],
+["2E","expressed powers","Powers that are written directly in the Constitution, such as coining money."],
+["2E","implied powers","Powers that aren't listed but are reasonably suggested by the ones that are."],
+["2E","inherent powers","Powers a national government has simply because it runs an independent country."],
+["2E","reserved powers","Powers that the 10th Amendment leaves to the states, such as running public schools."],
+["2E","concurrent powers","Powers that the national and state governments both have, such as collecting taxes."],
+["2E","Necessary and Proper Clause","The part of the Constitution that is the source of implied powers."],
+["2F","civil liberties","Personal freedoms that the government may not take away, such as freedom of speech."],
+["2F","civil rights","Guarantees of equal treatment, no matter a person's race, sex, or religion."],
+["2F","Bill of Rights","The first ten amendments to the Constitution."],
+["2F","symbolic speech","Expressing an idea without words, such as by wearing an armband."],
+["2F","establishment clause","The First Amendment rule that government may not create or favor a religion."],
+["2F","free exercise clause","The First Amendment rule that government may not unreasonably interfere with how people practice their religion."],
+["2F","prior restraint","When the government stops something from being published before it comes out."],
+["2F","clear and present danger","The test from Schenck v. United States for when the government could limit speech."],
+["2F","time, place, and manner limits","Rules on when, where, and how people may hold a protest."],
+["2G","probable cause","A good reason to believe a crime took place, which police need to get a warrant."],
+["2G","search warrant","A judge's written permission for police to search a certain place."],
+["2G","exclusionary rule","The rule that evidence from an illegal search can't be used in court."],
+["2G","Miranda warnings","What police must tell suspects before questioning them, including the right to remain silent."],
+["2G","incorporation","The process of applying the Bill of Rights to state governments through the 14th Amendment."],
+["2G","due process","The fair legal steps government must follow before taking away life, liberty, or property."],
+["2G","cruel and unusual punishment","What the Eighth Amendment forbids."],
+["2G","Patriot Act","A law passed after the 9/11 attacks that expanded the government's power to watch and search."],
+["2G","wiretapping","Secretly listening to someone's phone calls or other communications."]
+];
+const AVOID=[["Articles of Confederation","confederation"],["federalism","dual federalism"],["federalism","cooperative federalism"],["federalism","New Federalism"],["federalism","confederation"],["cooperative federalism","New Deal"],["delegated powers","expressed powers"],["delegated powers","implied powers"],["delegated powers","inherent powers"],["implied powers","Necessary and Proper Clause"],["block grant","New Federalism"],["due process","Miranda warnings"],["probable cause","search warrant"],["Patriot Act","wiretapping"],["Bill of Rights","civil liberties"],["symbolic speech","civil liberties"],["veto","checks and balances"],["separation of powers","checks and balances"],["Great Compromise","bicameral"],["Virginia Plan","bicameral"],["New Jersey Plan","unicameral"],["Federalists","Federalist Papers"],["confederation","sovereignty"],["republican government","popular sovereignty"]];
+
+const CHARTS={
+could:{type:"table",title:"What Congress could do under the Articles of Confederation",head:["Job","Could Congress do it?"],rows:[["Declare war","Yes"],["Make treaties","Yes"],["Collect taxes","No, it could only ask the states for money"],["Set up national courts","No"],["Change the Articles","Only if all 13 states agreed"]]},
+plans:{type:"table",title:"Two plans for Congress, 1787",head:["","Plan 1","Plan 2"],rows:[["Number of houses","Two","One"],["Votes for each state","Based on population","One vote each"],["Main supporters","Large states","Small states"]]},
+views:{type:"table",title:"Two farmers in 1788",head:["Question","Samuel","Abigail"],rows:[["Is the national government strong enough now?","No, it can't even pay its army","Yes, the states should stay in charge"],["Is one President a good idea?","Yes, someone must carry out the laws","No, he might turn into a king"],["Should we approve the Constitution?","Yes, as soon as we can","Not without a list of our rights"]]},
+powers:{type:"table",title:"Division of powers",head:["List 1","List 2","List 3"],rows:[["Coin money","Collect taxes","Run public schools"],["Declare war","Borrow money","Conduct elections"],["Make treaties","Set up courts","License doctors and teachers"]]},
+cake:{type:"table",title:"Two ways to run a highway program",head:["","Program 1","Program 2"],rows:[["Who pays","The state only","National and state governments"],["Who sets the rules","The state only","Both, working together"],["National role","None, since roads are the state's job","Gives money if the state follows safety rules"]]},
+order:{type:"table",title:"From highest law to lowest",head:["Rank","Type of law"],rows:[["1","?"],["2","Acts of Congress and treaties"],["3","State constitutions"],["4","State laws"],["5","City and county laws"]]},
+arrest:{type:"table",title:"What happened to Jordan",head:["Step","What police or the court did"],rows:[["1","Searched his home without a warrant or a good reason"],["2","Questioned him without telling him his rights"],["3","Told him he'd have no lawyer, because he couldn't pay for one"]]}
+};
+
+/* a[0] is correct; choices shuffle every game */
+const MC=[
+/* 2A */
+{g:"2A.1",q:"Before the Constitution, which document set up the government of the United States?",a:["The Articles of Confederation","The Declaration of Independence","The Bill of Rights","The Federalist Papers"],why:"The Articles were the country's first constitution, in effect from 1781 to 1789."},
+{g:"2A.1",q:"The Articles created only a “firm league of friendship.” What does that tell you about the national government?",a:["It was weak, because the states kept most of the power","It was strong, because the states had to obey it","It was a monarchy that shared power with the states","It was run by the army until the war was over"],why:"The states were jealous of their power, so they agreed to only a loose union."},
+{g:"2A.1",q:"John Dickinson first proposed a strong central government. Why did the states water down his plan?",a:["They feared losing their own power","They wanted to rejoin Great Britain","They thought it would cost too little","They had already chosen a king"],why:"Having just fought a powerful government, the states didn't want to create another one."},
+{g:"2A.2",ch:"could",q:"Congress needs money to pay its soldiers. What can it do?",a:["Ask the states and hope they pay","Put a new tax on imported goods","Take the states to a national court","Require every citizen to pay a fee"],why:"Congress could not tax. States could simply refuse, and they often did."},
+{g:"2A.2",ch:"could",q:"Twelve states want to change the Articles so that Congress can tax. One state says no. What happens?",a:["The change fails","The change passes, because most states agree","Congress decides whether to accept it","A national court settles the disagreement"],why:"Amending the Articles took all 13 states, so a single state could block any change."},
+{g:"2A.2",q:"Two states argue over a border. Why was this hard to settle under the Articles?",a:["There were no national courts","The Constitution did not allow it","The President always chose one side","States were not allowed to disagree"],why:"The Articles set up no judiciary, so no national court could decide the case."},
+{g:"2A.2",q:"Under the Articles, how many of the 13 states had to agree before an important law could pass?",a:["9","7","12","5"],why:"Important laws took 9 votes. Changing the Articles took all 13."},
+{g:"2A.2",q:"In the 1780s, merchants stopped accepting many states' paper money. What had caused the problem?",a:["States could print their own money","Congress printed too much gold coin","Britain banned the use of paper money","The Constitution made paper money illegal"],why:"State notes often became worthless, so merchants asked for hard money or goods instead."},
+{g:"2A.2",q:"Britain kept its forts near the Great Lakes after the war. What weakness of the Articles did this show?",a:["Congress couldn't make states follow a treaty","Congress had too many soldiers to pay","The President had too much power","The states had no land of their own"],why:"States ignored parts of the Treaty of Paris, and Britain used that as an excuse to stay."},
+{g:"2A.3",q:"How did the Land Ordinance of 1785 organize western land?",a:["It divided the land into townships for sale","It gave all of the land to army officers","It returned the land to Great Britain","It let each state claim whatever it wanted"],why:"The land sold for $1 an acre, and part of the money went to schools."},
+{g:"2A.3",q:"Why is the Northwest Ordinance of 1787 considered a success of the Articles?",a:["It set clear steps for a territory to become a state","It gave Congress the power to tax settlers","It ended the fighting over the slave trade","It moved the capital to the Northwest"],why:"It split the territory into three to five parts and explained how each could join as a state."},
+{g:"2A.4",q:"Why were the farmers in Shays' Rebellion angry?",a:["They were losing land and going to jail over debts","They wanted George Washington to become king","They had not been allowed to own any weapons","They were against the new Bill of Rights"],why:"They had bought land at high prices and couldn't pay during the depression after the war."},
+{g:"2A.4",q:"How did Shays' Rebellion help lead to a new constitution?",a:["It showed that the government was too weak","It forced Congress to lower the price of land","It gave the farmers control of Massachusetts","It convinced Britain to leave its forts"],why:"The uprising alarmed leaders, who decided that the Articles needed to be replaced."},
+{g:"2A.4",q:"Who planned the Newburgh Conspiracy?",a:["Army officers who had not been paid","Farmers who had been put in jail","Delegates from Rhode Island","British soldiers near the Great Lakes"],why:"They threatened to overthrow Congress because they hadn't received what they were promised."},
+{g:"2A.4",q:"How did George Washington respond when officers wanted to make him king?",a:["He refused, and the officers were moved to tears","He agreed, but only for a four-year term","He asked Congress to vote on the idea","He left the army and moved to New York"],why:"He cared more about the country than about power, and the plot fell apart."},
+/* 2B */
+{g:"2B.5",q:"What did the delegates in Philadelphia decide on May 30, 1787?",a:["To replace the Articles, not just repair them","To make small changes and go home early","To give every state its own army","To ask Britain to settle their arguments"],why:"Their first big question was why they were meeting. They chose to start over with a stronger government."},
+{g:"2B.5",q:"Which state sent no delegates to the Constitutional Convention?",a:["Rhode Island","Virginia","New Jersey","Delaware"],why:"Fifty-five delegates came from the other 12 states."},
+{g:"2B.5",q:"Who was chosen to lead the Constitutional Convention?",a:["George Washington","Thomas Jefferson","Patrick Henry","Daniel Shays"],why:"The delegates' choice of Washington was unanimous."},
+{g:"2B.5",q:"Thomas Jefferson called the delegates “an assembly of demigods.” What did he mean?",a:["They were unusually talented people","They believed that kings came from God","They refused to listen to the public","They wanted a national religion"],why:"A demigod is almost a god. He was praising how remarkable the group was."},
+{g:"2B.6",ch:"plans",q:"Which plan is the Virginia Plan?",a:["Plan 1","Plan 2","Both of them","Neither of them"],why:"James Madison's Virginia Plan had two houses and based representation on population."},
+{g:"2B.6",ch:"plans",q:"A delegate from tiny Delaware studies both plans. Which one would he most likely support, and why?",a:["Plan 2, because small states get an equal vote","Plan 1, because small states get the most seats","Plan 1, because it has only one house of Congress","Plan 2, because it is based on population"],why:"Under Plan 1, large states could always outvote small ones."},
+{g:"2B.6",q:"William Paterson's New Jersey Plan was meant to protect which states?",a:["Small states","Large states","Southern states","Western states"],why:"One vote for each state kept large states from controlling Congress."},
+{g:"2B.7",q:"How did the Great Compromise use an idea from each side?",a:["The House follows population, and the Senate is equal","The House is equal, and the Senate follows population","Both houses are equal, but large states vote twice","Both houses follow population, but small states vote first"],why:"Large states got their way in the House, and small states got theirs in the Senate."},
+{g:"2B.7",q:"Today California has 52 House members and Wyoming has 1. How many Senators does each state have?",a:["Two each","California 52, Wyoming 1","California 4, Wyoming 2","One each"],why:"The Great Compromise gave every state equal representation in the Senate."},
+{g:"2B.7",q:"Which delegate from Connecticut offered the Great Compromise?",a:["Roger Sherman","James Madison","William Paterson","Alexander Hamilton"],why:"It's also called the Connecticut Compromise."},
+{g:"2B.8",q:"What question did the Three-Fifths Compromise answer?",a:["How enslaved people would count toward a state's seats","How long a President would be allowed to serve","How many states had to approve the Constitution","How much each state would pay for the army"],why:"Three of every five enslaved people were counted for representation in the House, and for taxes."},
+{g:"2B.8",q:"Enslaved people could not vote. Which states gained power in the House when three-fifths of them were counted?",a:["States where slavery was common","States that had banned slavery","States with the smallest populations","States on the western frontier"],why:"Those states got extra seats, while the people being counted had no rights or voice."},
+{g:"2B.8",q:"The delegates let Congress regulate trade. What was Congress NOT allowed to do for twenty years?",a:["Interfere with the slave trade","Trade with other countries","Settle trade fights between states","Admit any new states"],why:"The trade compromise also banned taxes on exports."},
+/* 2C */
+{g:"2C.9",q:"Which principle is shown by the words “We the People”?",a:["Popular sovereignty","Checks and balances","Separation of powers","Federalism"],why:"The government's power comes from the people."},
+{g:"2C.9",q:"Congress makes laws, the President carries them out, and courts decide what they mean. Which principle is this?",a:["Separation of powers","Popular sovereignty","Republican government","Federalism"],why:"The power is split among three branches so that no one group gets too much."},
+{g:"2C.9",q:"The President vetoes a bill, and Congress overrides the veto. Which principle is this?",a:["Checks and balances","Popular sovereignty","Federalism","Republican government"],why:"Each branch can limit the others. Overriding a veto takes two-thirds of both houses."},
+{g:"2C.9",q:"The Supreme Court rules that a new law violates the Constitution. Which two branches does this power check?",a:["Legislative and executive","Judicial and executive","Judicial and legislative","State and local"],why:"The courts can strike down acts of Congress and actions of the President."},
+{g:"2C.9",q:"Citizens elect lawmakers and can vote them out of office. Which principle does this show best?",a:["Republican government","Separation of powers","Federalism","Checks and balances"],why:"In a republic, representatives are chosen by the voters and answer to them."},
+{g:"2C.9",q:"What is the difference between federalism and separation of powers?",a:["Federalism divides levels; separation divides branches","Federalism divides branches; separation divides levels","Federalism is for states only; separation is for cities","Federalism is in the Constitution; separation is not"],why:"Levels are national and state. Branches are legislative, executive and judicial."},
+{g:"2C.10",q:"What did it mean for a state to ratify the Constitution?",a:["To officially approve it","To rewrite it","To send it to the President","To vote against it"],why:"Ratification is official approval."},
+{g:"2C.10",q:"How many of the 13 states had to ratify the Constitution before it took effect?",a:["9","7","11","13"],why:"The delegates avoided the Articles' rule that all 13 had to agree."},
+{g:"2C.10",q:"Which state was the first to ratify the Constitution?",a:["Delaware","Virginia","New York","Rhode Island"],why:"Delaware's vote on December 7, 1787, was unanimous."},
+{g:"2C.10",q:"Why did it matter so much whether Virginia and New York ratified?",a:["Without them, the country would be split apart","They were the only two states left to vote","They had written the Articles by themselves","They were the smallest states in the union"],why:"The South and New England would have been cut off from the other states."},
+{g:"2C.11",ch:"views",q:"Which farmer is a Federalist?",a:["Samuel","Abigail","Both of them","Neither of them"],why:"Federalists supported the Constitution and wanted a stronger national government."},
+{g:"2C.11",ch:"views",q:"What would most likely change Abigail's mind about the Constitution?",a:["Adding a Bill of Rights","Giving the President more power","Taking more power from the states","Getting rid of the Senate"],why:"Anti-Federalists wanted people's rights protected in writing."},
+{g:"2C.11",q:"What promise helped win over Virginia in a close vote of 89 to 79?",a:["James Madison's promise of a Bill of Rights","George Washington's promise to be king","Thomas Jefferson's promise of lower taxes","Patrick Henry's promise to leave office"],why:"Soon after Virginia ratified, New York did too, 30 to 27."},
+{g:"2C.11",q:"Which three men wrote the Federalist Papers?",a:["Hamilton, Madison, and Jay","Jefferson, Adams, and Franklin","Henry, Clinton, and Yates","Washington, Sherman, and Paterson"],why:"Henry, Clinton and Yates were among the writers on the Anti-Federalist side."},
+{g:"2C.11",q:"Why did many Anti-Federalists dislike the idea of a single President?",a:["He might become like a king","He would be too weak to lead","He would be chosen by the courts","He could serve for only one year"],why:"They wanted Congress to have more power than the executive branch."},
+{g:"2C.12",q:"Who became the first President under the Constitution, by a unanimous vote of the electors?",a:["George Washington","John Adams","James Madison","Benjamin Franklin"],why:"John Adams became the first Vice President. Washington took the oath in New York City in April 1789."},
+/* 2D */
+{g:"2D.13",q:"Which sentence describes federalism?",a:["National and state governments divide power","One national government holds all the power","The states hold power, and the nation has none","Three branches of government divide power"],why:"The Constitution gives some jobs to each level."},
+{g:"2D.13",q:"Why did the framers choose a federal system instead of keeping a confederation?",a:["The nation needed a stronger central government","The states wanted to give up all of their power","Britain required it in the Treaty of Paris","A confederation cost too much to run"],why:"Federalism strengthened the center but still let states keep some power."},
+{g:"2D.13",q:"The framers believed government power could threaten freedom. How does federalism help?",a:["Dividing power makes it harder to abuse","Joining power together makes it easier to use","Giving power to one leader makes it faster","Ending all state power makes laws simpler"],why:"This is the idea of limited government."},
+{g:"2D.13",q:"One state tries a new law on clean air. It works, so other states copy it. Which phrase describes this strength of federalism?",a:["States as “laboratories of democracy”","States as a “firm league of friendship”","The nation as a “layer cake”","Congress as an “assembly of demigods”"],why:"States can test ideas without the whole country having to try them at once."},
+{g:"2D.15",ch:"order",q:"What belongs in the empty box?",a:["The U.S. Constitution","The President's speeches","The Articles of Confederation","The state governor's orders"],why:"The supremacy clause calls the Constitution and federal laws the supreme law of the land."},
+{g:"2D.15",ch:"order",q:"A state law conflicts with a valid act of Congress. Which one wins?",a:["The act of Congress","The state law","Whichever is newer","Whichever is stricter"],why:"Federal law ranks above state constitutions and state laws."},
+{g:"2D.15",q:"In 1957, President Eisenhower sent soldiers to protect nine Black students entering a high school in Little Rock, Arkansas. What did this show?",a:["The national government can enforce federal law in a state","A state can ignore a federal court if its people agree","The army is in charge of public schools during peacetime","A President can choose the leaders of a state's schools"],why:"Arkansas's governor had tried to keep the students out, but a federal court had ordered the school to let them in."},
+{g:"2D.19",ch:"cake",q:"Which program is an example of marble cake federalism?",a:["Program 2","Program 1","Both programs","Neither program"],why:"The levels share money and rules, so their roles are swirled together."},
+{g:"2D.19",ch:"cake",q:"Why is Program 1 called layer cake federalism?",a:["Each level sticks to its own separate jobs","Each level shares its money with the others","The national level controls every part","The program is paid for by several states"],why:"In dual federalism, the line between levels is clear, like layers in a cake."},
+{g:"2D.19",q:"In 1984, states that kept a drinking age below 21 risked losing highway money. What does this show?",a:["The national government can use money to influence states","The states can use money to control the national government","The national government sets every state's drinking law directly","The states cannot accept any money from the national government"],why:"Drinking ages are a state matter, but every state raised its age to 21 to keep the funds."},
+{g:"2D.19",q:"How did Franklin Roosevelt's New Deal change federalism?",a:["The national government took on a much bigger role","The states took over all national programs","The Constitution was replaced with a new one","The Supreme Court ended all federal programs"],why:"During the Great Depression, the country moved from dual toward cooperative federalism."},
+{g:"2D.19",q:"Congress gives a state money for “community health” and lets the state decide how to spend it. What kind of grant is this?",a:["A block grant","A project grant","A land grant","A tax grant"],why:"Block grants give states more freedom. Presidents Nixon and Reagan favored them as part of New Federalism."},
+{g:"2D.19",q:"Which part of the Constitution has Congress used to regulate many kinds of business across the country?",a:["The commerce clause","The establishment clause","The Preamble","The Tenth Amendment"],why:"It lets Congress regulate trade between the states."},
+/* 2E */
+{g:"2E.14",ch:"powers",q:"Which list shows concurrent powers?",a:["List 2","List 1","List 3","None of them"],why:"Both levels can tax, borrow money and set up courts."},
+{g:"2E.14",ch:"powers",q:"Who holds the powers in List 1?",a:["The national government","The state governments","Both levels of government","City governments"],why:"These are delegated to the national government."},
+{g:"2E.14",ch:"powers",q:"Which power belongs in List 3?",a:["Setting up local governments","Raising an army","Admitting new states","Regulating foreign trade"],why:"List 3 shows powers reserved to the states."},
+{g:"2E.14",q:"You pay income tax to Washington, D.C., and to California. Why is this allowed?",a:["Taxing is a concurrent power","Taxing is an inherent power","Taxing is denied to both levels","Taxing is a reserved power"],why:"Concurrent powers belong to both levels of government."},
+{g:"2E.16",q:"The Constitution says Congress may coin money. What kind of power is this?",a:["Expressed","Implied","Inherent","Reserved"],why:"It's written directly in the Constitution."},
+{g:"2E.16",q:"The Constitution never mentions a national bank, but Congress created one to help it manage money. What kind of power did it use?",a:["Implied","Reserved","Expressed","Concurrent"],why:"The bank was suggested by the listed powers to coin and borrow money."},
+{g:"2E.16",q:"The United States decides whether to recognize a new country's government. What kind of power is this?",a:["Inherent","Reserved","Concurrent","Denied"],why:"Any independent country can do this, so the power doesn't have to be written down."},
+{g:"2E.16",q:"Which clause is the source of Congress's implied powers?",a:["The Necessary and Proper Clause","The supremacy clause","The free exercise clause","The establishment clause"],why:"It lets Congress make laws needed to carry out its listed powers."},
+{g:"2E.17",q:"The Constitution says nothing about who runs public schools. Who gets that power?",a:["The states","The President","The Supreme Court","The United Nations"],why:"The Tenth Amendment reserves powers to the states if they aren't given to the national government or denied to the states."},
+{g:"2E.17",q:"A governor says, “The Constitution doesn't give this power to Washington, so it's ours.” Which amendment supports her?",a:["The 10th","The 1st","The 4th","The 19th"],why:"The Tenth Amendment is the source of reserved powers."},
+{g:"2E.18",q:"Congress wants to give a hero the title “Duke.” Why can't it?",a:["Titles of nobility are denied to all levels","Only the states may grant titles of nobility","Only the Supreme Court may grant titles","Titles must be approved by three states"],why:"The Constitution bans titles of nobility from both the national and state governments."},
+{g:"2E.18",q:"A national law puts a tax on goods that Americans sell to other countries. What's wrong with it?",a:["The national government can't tax exports","The national government can't tax anything","Only the President can create a new tax","Only states can trade with other countries"],why:"Taxing exports is a power denied to the national government."},
+{g:"2E.18",q:"Which of these can NEITHER the national government nor a state do?",a:["Ban people from criticizing the government","Collect taxes from workers and businesses","Set up courts to hear criminal trials","Borrow money to pay for new projects"],why:"First Amendment rights are protected from both levels. The other three are concurrent powers."},
+/* 2F */
+{g:"2F.20",q:"Which is an example of a civil liberty?",a:["Practicing your religion without government control","Being hired without discrimination based on race","Being served at any restaurant regardless of sex","Attending a school that isn't segregated by race"],why:"Civil liberties are freedoms the government can't take away. The others are about equal treatment, so they're civil rights."},
+{g:"2F.20",q:"A restaurant refuses to serve people because of their race. What is being violated?",a:["Civil rights","Civil liberties","Reserved powers","Prior restraint"],why:"Civil rights guarantee equal treatment and protect people from discrimination."},
+{g:"2F.20",q:"Some liberties limit WHAT the government can do. Others limit HOW it can act. Which one limits how it can act?",a:["The right to a fair trial","Freedom of speech","Freedom of religion","Freedom of the press"],why:"Procedural liberties are about the steps government must follow. Substantive liberties, like speech, limit what it can do."},
+{g:"2F.21",q:"What is the Bill of Rights?",a:["The first ten amendments","The first section of the Constitution","The last ten amendments","The list of Congress's powers"],why:"James Madison proposed it, and the states ratified it in 1791."},
+{g:"2F.21",q:"The Bill of Rights was proposed in 1789. When did the states ratify it?",a:["1791","1776","1787","1865"],why:"It came after the Constitution was already in effect."},
+{g:"2F.21",q:"Someone claims, “If a right isn't listed in the Bill of Rights, you don't have it.” Which amendment says otherwise?",a:["The 9th","The 2nd","The 3rd","The 7th"],why:"The Ninth Amendment says people have rights beyond the ones listed."},
+{g:"2F.21",q:"Which freedom is NOT in the First Amendment?",a:["The right to a lawyer","Freedom of the press","The right to petition","Freedom of religion"],why:"The First Amendment covers religion, speech, press, assembly and petition. The right to a lawyer is in the Sixth."},
+{g:"2F.22",q:"During World War I, a man was convicted for handing out leaflets against the draft. What did the Supreme Court say in Schenck v. United States?",a:["Speech can be limited if it creates a clear and present danger","Speech can never be limited, even during a war or an emergency","Speech is protected only when it is spoken out loud","Speech against the draft is always protected"],why:"Schenck lost. Later cases made it harder for the government to limit speech."},
+{g:"2F.22",q:"Students wear black armbands to school to protest a war, and no one disrupts class. Which case protects them?",a:["Tinker v. Des Moines","Engel v. Vitale","Gideon v. Wainwright","Mapp v. Ohio"],why:"Armbands are symbolic speech, and students keep their free speech rights at school."},
+{g:"2F.22",q:"In Texas v. Johnson, why did the Court protect burning the American flag?",a:["It is symbolic speech, even if many are offended","It is a religious act that the state must allow","It is legal as long as it is done at home","It is allowed only at political conventions"],why:"The government can't ban an idea just because people find it offensive."},
+{g:"2F.22",q:"A public school opens each day with an official prayer. Which case says this is not allowed?",a:["Engel v. Vitale","Wisconsin v. Yoder","Texas v. Johnson","Miranda v. Arizona"],why:"School-sponsored prayer violates the establishment clause."},
+{g:"2F.22",q:"In Wisconsin v. Yoder, Amish parents didn't want to send their children to school past eighth grade. What did the Court decide?",a:["The state had to respect their religious practice","The children had to finish high school anyway","The parents had to start a public school","The state could ban the Amish religion"],why:"The free exercise clause protected the families."},
+{g:"2F.22",q:"The government tried to stop newspapers from printing secret papers about the Vietnam War. Who won New York Times v. United States?",a:["The newspapers, because prior restraint is rarely allowed","The government, because the papers were marked secret","The government, because the country was at war","The newspapers, because the papers were fake"],why:"The Pentagon Papers could be published. The government hadn't met the heavy burden needed to block them."},
+{g:"2F.23",q:"A group plans a peaceful march. Which limit could a city legally set?",a:["The march may not block a busy highway","The march may not criticize the mayor","The march may not include certain religions","The march may not support a new law"],why:"Cities can limit the time, place and manner of a protest, but not its message."},
+{g:"2F.23",q:"Why can a city ban loud protests outside homes at 2 a.m.?",a:["The rule limits the time and noise, not the message","The First Amendment doesn't protect any protests","The city can ban any message it does not like","The First Amendment applies only during the day"],why:"Rules like this must treat every message the same way."},
+/* 2G */
+{g:"2G.22",ch:"arrest",q:"Which amendment protects Jordan from what happened in step 1?",a:["The 4th","The 1st","The 8th","The 10th"],why:"The Fourth Amendment bans unreasonable searches. Police usually need probable cause and a warrant."},
+{g:"2G.22",ch:"arrest",q:"Police found evidence in step 1. Because of Mapp v. Ohio, what should happen to it?",a:["It can't be used against him in court","It must be returned after his trial","It can be used only if he confesses","It must be shown to the newspapers"],why:"This is the exclusionary rule, which applies in state courts too."},
+{g:"2G.22",ch:"arrest",q:"Which case deals with the problem in step 2?",a:["Miranda v. Arizona","Engel v. Vitale","Schenck v. United States","Wisconsin v. Yoder"],why:"Police must tell suspects about their rights, including the right to remain silent, before questioning them in custody."},
+{g:"2G.22",ch:"arrest",q:"Jordan is charged with a serious crime. According to Gideon v. Wainwright, what must the state do about step 3?",a:["Give him a lawyer for free","Let him go without a trial","Wait until he can afford a lawyer","Allow his family to act as his lawyer"],why:"The Sixth Amendment right to a lawyer applies in state courts, even for people who can't pay."},
+{g:"2G.22",q:"In District of Columbia v. Heller, what did the Court say the Second Amendment protects?",a:["A person's right to keep a handgun at home for self-defense","A state's right to keep an army that no one else can control","A person's right to carry any weapon in every public place","A city's right to ban every handgun within its borders"],why:"The Court struck down Washington, D.C.'s handgun ban."},
+{g:"2G.22",q:"In 1973, Roe v. Wade ruled that the right to privacy covered the decision to have an abortion. What happened in 2022?",a:["The Supreme Court overturned Roe","Congress added Roe to the Constitution","The states voted to approve Roe","The President signed Roe into law"],why:"In Dobbs v. Jackson Women's Health Organization, the Court returned the issue to elected lawmakers, including those in the states."},
+{g:"2G.21",q:"A state wants to use torture as a punishment. Which amendment forbids it?",a:["The 8th","The 2nd","The 6th","The 9th"],why:"The Eighth Amendment bans cruel and unusual punishment."},
+{g:"2G.21",q:"A city takes a family's home to build a public road. What does the Fifth Amendment require the city to do?",a:["Pay a fair price for the home","Get the family's permission first","Build the road somewhere else","Give the family a new job"],why:"Government may take private property for public use, but it must pay for it."},
+{g:"2G.24",q:"Which event led Congress to pass the Patriot Act?",a:["The 9/11 terrorist attacks","The Vietnam War","Shays' Rebellion","The Great Depression"],why:"Congress passed it in October 2001 to help prevent more terrorism."},
+{g:"2G.24",q:"What did the Patriot Act make easier for the government?",a:["Monitoring phone calls, emails, and records","Printing newspapers without permission","Taking away the right to a jury trial","Drafting people into the armed forces"],why:"It lowered some of the standards for wiretapping and surveillance."},
+{g:"2G.24",q:"Critics of the Patriot Act often point to which amendment?",a:["The 4th, because of its limits on searches","The 2nd, because of its right to bear arms","The 3rd, because of its rule about soldiers","The 10th, because of its reserved powers"],why:"Supporters answer that the law helps keep people safe. The debate is about balancing security and privacy."},
+{g:"2G.25",q:"Before incorporation, whose power did the Bill of Rights limit?",a:["Only the national government's","Only the state governments'","Both levels of government equally","No one's power at all"],why:"States weren't bound by it until the Supreme Court applied it to them, case by case."},
+{g:"2G.25",q:"Which amendment has the Supreme Court used to apply the Bill of Rights to the states?",a:["The 14th","The 10th","The 1st","The 19th"],why:"Its due process clause says no state may take away life, liberty or property without due process of law."},
+{g:"2G.25",q:"Why is Gideon v. Wainwright an example of incorporation?",a:["It made states follow a right in the Bill of Rights","It removed a right from the Bill of Rights","It let states ignore the Bill of Rights","It added a new amendment to the Constitution"],why:"The Sixth Amendment right to a lawyer had only been guaranteed in federal courts for people who couldn't pay."}
+];
+
+/* ---------- quick drills: a new question every time ---------- */
+/* a bag hands out every item once before any repeats */
+function bag(list){let b=[];return ()=>{if(!b.length)b=shuffle(list);return b.pop();};}
+const EV=[
+{n:"Congress votes to draft a plan for uniting the colonies",b:1776.4,d:"June 1776"},
+{n:"All 13 states have approved the Articles",b:1781,d:"1781"},
+{n:"The Treaty of Paris ends the Revolutionary War",b:1783,d:"1783",x:1},
+{n:"Officers plot the Newburgh Conspiracy",b:1783,d:"1783",x:1},
+{n:"Shays' Rebellion breaks out",b:1786,d:"1786"},
+{n:"The Constitutional Convention opens",b:1787.4,d:"May 1787"},
+{n:"Delaware ratifies the Constitution",b:1787.9,d:"December 1787"},
+{n:"Washington takes the oath as President",b:1789,d:"April 1789"},
+{n:"The Bill of Rights is ratified",b:1791,d:"1791"}];
+/* two events happened in 1783, so they never appear in the same question */
+function evs(n){let a;do{a=shuffle(EV).slice(0,n);}while(a.filter(e=>e.x).length>1);return a.sort((p,q)=>p.b-q.b);}
+const when=l=>"In order: "+l.map(e=>`${e.n} (${e.d})`).join("; ")+".";
+const WHO=["The national government only","State governments only","Both levels of government","Neither level of government"];
+const POW=[["Coin money",0],["Declare war",0],["Make treaties with other countries",0],["Regulate trade between states",0],["Raise and maintain an army",0],["Admit new states",0],["Regulate trade with other countries",0],
+["Set up public schools",1],["Conduct elections",1],["Regulate trade inside one state",1],["License doctors and teachers",1],["Set up local governments",1],
+["Collect taxes",2],["Borrow money",2],["Set up courts",2],["Define crimes and set punishments",2],["Take private property for public use",2],
+["Grant titles of nobility",3],["Take away freedom of speech",3],["Create an official religion",3],["Ban peaceful assembly",3]];
+const POWWHY=["This is a delegated power, given to the national government by the Constitution.","This is a reserved power, kept by the states under the Tenth Amendment.","This is a concurrent power, shared by the national and state governments.","The Constitution denies this power to both the national government and the states."];
+const powBag=bag(POW);
+const CASES=[
+["2F","Schenck v. United States","limited speech that creates a clear and present danger","It upheld a conviction for handing out leaflets against the draft during World War I."],
+["2F","Tinker v. Des Moines","protected students who wore armbands to protest a war","Symbolic speech is protected at school as long as it doesn't seriously disrupt learning."],
+["2F","Texas v. Johnson","protected burning the American flag as a protest","Flag burning is symbolic speech."],
+["2F","Engel v. Vitale","ended official prayer in public schools","School-sponsored prayer violates the establishment clause."],
+["2F","Wisconsin v. Yoder","let Amish families keep their children out of high school","The free exercise clause protected their religious practice."],
+["2F","New York Times v. United States","let newspapers print the Pentagon Papers","The government rarely has the right to stop a story before it's published."],
+["2G","District of Columbia v. Heller","struck down a ban on keeping handguns at home","The Second Amendment protects a person's right to have a handgun at home for self-defense."],
+["2G","Mapp v. Ohio","kept illegally seized evidence out of state courts","This is the exclusionary rule, based on the Fourth Amendment."],
+["2G","Miranda v. Arizona","made police tell suspects about their rights","Suspects must hear their rights, including the right to remain silent, before being questioned in custody."],
+["2G","Gideon v. Wainwright","made states provide lawyers for people who can't afford one","The Sixth Amendment right to a lawyer applies in state courts."],
+["2G","Roe v. Wade","said the right to privacy covered abortion, until it was overturned in 2022","Dobbs v. Jackson Women's Health Organization overturned it."]];
+const caseQ=b=>()=>{const c=b();return{q:`Which Supreme Court case ${c[2]}?`,a:[c[1],...shuffle(CASES.filter(x=>x!==c)).slice(0,3).map(x=>x[1])],w:`${c[1]}: ${c[3]}`};};
+const AM={"1st":"freedom of religion, speech, press, assembly and petition","2nd":"the right to bear arms","3rd":"no housing of soldiers in homes during peacetime without the owner's consent","4th":"no unreasonable searches and seizures","5th":"due process, no double jeopardy, and the right not to testify against yourself","6th":"a speedy, public trial by jury, and a lawyer","8th":"no cruel and unusual punishment","10th":"powers kept by the states and the people","14th":"citizenship, due process and equal protection from the states","19th":"the right of women to vote"};
+const SITU=[["1st","A newspaper prints a story that criticizes the mayor."],["1st","Neighbors gather peacefully in a park to protest a new law."],["1st","A student prays quietly on her own at lunch."],["2nd","A homeowner legally keeps a handgun for self-defense."],["3rd","In peacetime, the army can't move soldiers into your house without your permission."],["4th","Police ask a judge for a warrant before they search a garage."],["5th","A suspect refuses to answer questions that could be used against him."],["5th","A woman found not guilty can't be tried again for the same crime."],["6th","A defendant who can't pay for a lawyer is given one."],["6th","A person charged with a crime gets a speedy trial with a jury."],["8th","A judge may not order a punishment that amounts to torture."],["10th","A state sets its own rules for public schools."],["14th","A state must give everyone equal protection of the laws."],["19th","Women across the country gain the right to vote."]];
+const situBag=bag(SITU);
+const TIME=[
+{g:"2A.2",n:"Timeline: which came first?",f(){const l=evs(4);return{q:"Which of these came first?",a:l.map(e=>e.n),w:when(l)};}},
+{g:"2B.5",n:"Timeline: which came last?",f(){const l=evs(4);return{q:"Which of these is the most recent?",a:l.slice().reverse().map(e=>e.n),w:when(l)};}},
+{g:"2C.10",n:"Timeline: what came next?",f(){const l=evs(5),k=Math.floor(Math.random()*4),X=l[k],o=l.filter((e,i)=>i!==k&&i!==k+1);return{q:`Which of these came soonest after this event: ${X.n}?`,a:[l[k+1],...o].map(e=>e.n),w:when(l)};}},
+{g:"2E.14",n:"Who holds this power?",f(){const [p,k]=powBag();return{q:`Who has this power? ${p}`,a:[WHO[k],...WHO.filter((x,i)=>i!==k)],w:`${p}: ${WHO[k].toLowerCase()}. ${POWWHY[k]}`};}},
+{g:"2F.22",n:"Match the case",f:caseQ(bag(CASES.filter(c=>c[0]==="2F")))},
+{g:"2F.21",n:"Which amendment?",f(){const [k,s]=situBag();return{q:`Which amendment fits best? ${s}`,a:[k,...shuffle(Object.keys(AM).filter(x=>x!==k)).slice(0,3)].map(x=>x+" Amendment"),w:`${k} Amendment: ${AM[k]}.`};}},
+{g:"2G.22",n:"Match the case",f:caseQ(bag(CASES.filter(c=>c[0]==="2G")))}
+];
+
+const FR=[
+{g:"2A.2",q:"List three weaknesses of the Articles of Confederation. For each one, explain a problem it caused.",pts:["Names a weakness and a problem it caused","Names a second weakness and a problem it caused","Names a third weakness and a problem it caused"],model:"First, Congress could not collect taxes, so it couldn't pay the army. Second, there was no national court system, so there was no good way to settle fights between states. Third, all 13 states had to agree to change the Articles, so problems were nearly impossible to fix. (Also correct: a powerless executive, no power over trade between states, and 9 of 13 votes needed for important laws.)"},
+{g:"2A.4",q:"Describe the Newburgh Conspiracy and Shays' Rebellion. Then explain what both events showed about the government under the Articles.",pts:["Newburgh: unpaid army officers threatened to overthrow Congress and make Washington king","Shays: Massachusetts farmers in debt used force to close the courts","Explains that the national government was too weak to pay its army or keep order"],model:"In the Newburgh Conspiracy, army officers who hadn't been paid threatened to overthrow Congress and make George Washington king, but he refused. In Shays' Rebellion, Massachusetts farmers who couldn't pay their debts used force to close the courts. Both events showed that the national government was too weak. It couldn't raise money to pay its army, and it couldn't keep order."},
+{g:"2A.3",q:"Describe one success of the government under the Articles of Confederation and explain why it mattered.",pts:["Names a success, such as the Treaty of Paris or the Northwest Ordinance","Describes what it did","Explains why it mattered"],model:"One success was the Northwest Ordinance of 1787. It divided the Northwest Territory into three to five parts and set out the steps for each to become a state. It mattered because it gave the country a fair and orderly way to grow. (The Treaty of Paris also works. It made Britain recognize American independence.)"},
+{g:"2B.7",ch:"plans",q:"Explain the Great Compromise. Tell what the large states wanted, what the small states wanted, and how the compromise gave something to each side.",pts:["Large states wanted representation based on population (Virginia Plan)","Small states wanted equal votes for every state (New Jersey Plan)","Compromise: a House based on population and a Senate with equal votes"],model:"Large states supported the Virginia Plan, which based representation on population. Small states supported the New Jersey Plan, which gave every state one vote. The Great Compromise created two houses. In the House of Representatives, seats depend on population, which pleased the large states. In the Senate, every state has equal votes, which pleased the small states."},
+{g:"2B.8",q:"What did the Three-Fifths Compromise decide? Explain which states gained power from it and why it was unjust.",pts:["Three of every five enslaved people counted toward a state's population","States with many enslaved people gained seats in the House","Explains the injustice, such as that enslaved people were counted but had no rights or vote"],model:"The Three-Fifths Compromise counted three of every five enslaved people when deciding how many House seats a state got. States with many enslaved people gained more power in Congress. It was unjust because enslaved people were treated as less than full people. They were counted to give power to the states that enslaved them, but they had no rights and couldn't vote."},
+{g:"2C.9",q:"Choose three of the five constitutional principles. Define each one.",pts:["Defines one principle correctly","Defines a second principle correctly","Defines a third principle correctly"],model:"Popular sovereignty means the government's power comes from the people. Separation of powers means the government is split into three branches with different jobs. Checks and balances means each branch can limit the others, such as when the President vetoes a bill. (Also correct: federalism divides power between national and state governments, and republican government means voters choose representatives who answer to them.)"},
+{g:"2C.11",ch:"views",q:"Identify which farmer is a Federalist and which is an Anti-Federalist. Then explain how the Bill of Rights helped settle their disagreement.",pts:["Samuel is a Federalist, with evidence from the table","Abigail is an Anti-Federalist, with evidence from the table","Explains that promising a Bill of Rights won over people who feared for their freedoms"],model:"Samuel is a Federalist, because he wants a stronger national government and wants to approve the Constitution. Abigail is an Anti-Federalist, because she wants the states to stay in charge and worries that a President might become a king. The promise of a Bill of Rights helped because it protected people's freedoms in writing. That convinced enough people, such as those in Virginia, to ratify the Constitution."},
+{g:"2D.13",q:"What is federalism, and why did the United States choose it? Use what happened under the Articles of Confederation in your answer.",pts:["Defines federalism as dividing power between national and state governments","Explains that the government under the Articles was too weak","Explains that states still wanted to keep some power, or that dividing power prevents abuse"],model:"Federalism is a system that divides power between a national government and state governments. Under the Articles, the national government was too weak to tax or keep order, so the framers wanted a stronger one. The states still wanted to keep some of their power, though. Federalism gave the nation a stronger government without taking away all of the states' power."},
+{g:"2D.19",ch:"cake",q:"Identify which program shows dual federalism and which shows cooperative federalism. Explain how you know.",pts:["Program 1 is dual (layer cake) federalism","Program 2 is cooperative (marble cake) federalism","Uses evidence from the table: separate roles in one, shared money or rules in the other"],model:"Program 1 is dual federalism, or layer cake federalism, because the state does everything and the national government stays out. Program 2 is cooperative federalism, or marble cake federalism, because both levels pay for the roads and set the rules together."},
+{g:"2D.15",s:"<b>A state</b> passes a law that says companies there may ignore a national clean water law passed by Congress.",q:"Which law must the companies follow? Name the part of the Constitution that decides this and explain what it says.",pts:["The national law wins","Names the supremacy clause","Explains that the Constitution and federal laws are the supreme law of the land"],model:"The companies must follow the national clean water law. The supremacy clause says that the Constitution and federal laws are the supreme law of the land. When a state law conflicts with a valid federal law, the federal law wins."},
+{g:"2E.16",q:"Explain the difference between expressed, implied, and inherent powers. Give one example of each.",pts:["Expressed: written in the Constitution, with an example such as coining money","Implied: suggested by the listed powers, with an example such as a national bank","Inherent: held by any independent nation, with an example such as controlling borders"],model:"Expressed powers are written in the Constitution, such as the power to coin money. Implied powers aren't written but are suggested by the ones that are, such as creating a national bank. Inherent powers belong to any independent country, such as controlling its borders."},
+{g:"2E.14",ch:"powers",q:"Explain what the powers in each list have in common and who holds them.",pts:["List 1: national (delegated) powers","List 2: concurrent powers shared by both levels","List 3: state (reserved) powers"],model:"List 1 shows powers delegated to the national government, such as declaring war. List 2 shows concurrent powers, which both the national and state governments have, such as collecting taxes. List 3 shows powers reserved to the states by the Tenth Amendment, such as running public schools."},
+{g:"2F.20",q:"Explain the difference between civil liberties and civil rights. Give an example of each.",pts:["Civil liberties: freedoms the government can't take away","Civil rights: guarantees of equal treatment","Gives a correct example of each"],model:"Civil liberties are personal freedoms that the government can't take away, such as freedom of speech. Civil rights are guarantees of equal treatment, such as not being turned away from a restaurant because of your race."},
+{g:"2F.22",s:"<b>Lena</b> wears a shirt to her public high school that says “End the War.” No one is bothered by it and classes go on as usual. The principal suspends her.",q:"Which Supreme Court case would help Lena? Explain what the Court decided and how it applies to her.",pts:["Names Tinker v. Des Moines","Explains that students' symbolic speech is protected at school","Applies it: her shirt didn't disrupt school, so it should be protected"],model:"Tinker v. Des Moines would help Lena. In that case, the Court said students could wear black armbands to protest a war, because students keep their free speech rights at school. Lena's shirt also expresses an opinion about a war, and it didn't disrupt classes, so it should be protected."},
+{g:"2G.22",ch:"arrest",q:"Choose two of the steps. For each one, name the case or amendment that protects Jordan and explain the rule.",pts:["Step 1: 4th Amendment or Mapp v. Ohio. Step 2: 5th Amendment or Miranda. Step 3: 6th Amendment or Gideon","Explains the rule for the first step chosen","Explains the rule for the second step chosen"],model:"Step 1 broke the Fourth Amendment, which bans unreasonable searches. Because of Mapp v. Ohio, evidence from an illegal search can't be used in court. Step 3 broke the Sixth Amendment. Gideon v. Wainwright says that states must provide a lawyer to people charged with serious crimes who can't afford one. (Step 2: Miranda v. Arizona says police must tell suspects their rights before questioning them in custody.)"},
+{g:"2G.25",q:"What is incorporation, and which amendment allows it? Explain how it changed what states can do.",pts:["Defines incorporation as applying the Bill of Rights to the states","Names the 14th Amendment (its due process clause)","Explains that states can no longer violate those rights"],model:"Incorporation is the process of applying the Bill of Rights to state governments. The Supreme Court has done this through the due process clause of the 14th Amendment. Before incorporation, the Bill of Rights limited only the national government. Now states must respect those rights too. For example, states must provide a lawyer to people who can't afford one."},
+{g:"2G.24",q:"Why was the Patriot Act passed, and what did it let the government do? Is it an invasion of privacy? Support your opinion with a reason.",pts:["Passed after the 9/11 attacks to help prevent terrorism","Expanded surveillance, such as wiretaps and collecting phone or email records","Takes a position and supports it with a reason"],model:"The Patriot Act was passed in 2001 after the 9/11 attacks to help prevent terrorism. It made it easier for the government to use wiretaps and collect information about phone calls and emails. Some people say it invades privacy, because the Fourth Amendment protects people from unreasonable searches. Others say it doesn't go too far, because stopping an attack can save lives. (Either position earns the point if you give a reason.)"}
+];
+
+/* =================== GAME =================== */
+const COLORS=["c0","c1","c2","c3"],LET=["A","B","C","D"];
+const SHAPES=['<svg viewBox="0 0 40 40"><path d="M20 4 37 34H3Z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><path d="M20 3 37 20 20 37 3 20Z" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="#fff"/></svg>','<svg viewBox="0 0 40 40"><rect x="5" y="5" width="30" height="30" rx="2" fill="#fff"/></svg>'];
+const KEY="civics-unit2-review-v1";
+const app=document.getElementById("app");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a0=>{const a=a0.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const bank=t=>t==="c"?MC:t==="m"?TIME:FR;
+const modOf=it=>it.t==="v"?TERMS[it.i][0]:sec(bank(it.t)[it.i].g);
+/* progress shared with the main Civics page: the last 20 answers in each section */
+const PROG="civics-progress-v1";
+/* the link back to the main page shows only for students who came from it (civics.html adds ?home) */
+const HOME=new URLSearchParams(location.search).has("home");
+function progress(){try{return JSON.parse(localStorage.getItem(PROG)||"{}")||{};}catch(e){return {};}}
+function logProgress(m,x){try{const p=progress(),o=p[m]||{n:0,last:[]};o.n++;o.last=[...o.last,+x.toFixed(2)].slice(-20);p[m]=o;localStorage.setItem(PROG,JSON.stringify(p));}catch(e){}}
+const modPct=(p,m)=>p[m]&&p[m].last.length?Math.round(p[m].last.reduce((a,b)=>a+b,0)/p[m].last.length*100):null;
+const cfg={mods:Object.keys(MODS),mix:"all",len:30};
+/* a link ending in #2A (or #2A,2B) opens with only those modules chosen */
+function fromHash(){const h=decodeURIComponent(location.hash.slice(1)).split(",").filter(k=>MODS[k]);if(h.length){cfg.mods=h.sort();return true;}return false;}
+fromHash();
+addEventListener("hashchange",()=>{if(fromHash()&&(!S||S.screen!=="q"))renderSetup();});
+let S=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function loadSaved(){try{const s=JSON.parse(localStorage.getItem(KEY)||"null");return s&&s.screen==="q"?s:null;}catch(e){return null;}}
+function clearSaved(){try{localStorage.removeItem(KEY);}catch(e){}}
+
+/* ---------- tables ---------- */
+function chartHTML(key){const t=CHARTS[key];
+  return `<div class="chart stmt"><h4>${esc(t.title)}</h4><table><thead><tr>${t.head.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(w=>`<tr>${w.map(x=>`<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;}
+
+/* ---------- setup ---------- */
+const GROUPS=[["Whole unit",Object.keys(MODS)],["Confederation to Constitution",["2A","2B","2C"]],["Federalism",["2D","2E"]],["Civil liberties and rights",["2F","2G"]],["Clear",[]]];
+function renderSetup(){
+  const saved=loadSaved(),pr=progress();
+  const cnt=(k,arr,f)=>arr.filter(x=>k.includes(f(x))).length,gm=q=>sec(q.g);
+  const n={v:cnt(cfg.mods,TERMS,t=>t[0]),c:cnt(cfg.mods,MC,gm),m:cnt(cfg.mods,TIME,gm),f:cnt(cfg.mods,FR,gm)};
+  const have={all:n.v,vocab:n.v,goals:n.c,math:n.m,frq:n.f}[cfg.mix];
+  const same=l=>l.length===cfg.mods.length&&l.every(x=>cfg.mods.includes(x));
+  app.innerHTML=`<main class="wrap">
+   ${HOME?`<a class="home" href="civics.html">← All civics games</a>`:""}
+   <h1>We the People</h1>
+   <p class="lede">Civics Unit 2 review: The Constitution, Federalism, and Civil Liberties. Pick your sections, then practice. Questions and answers are shuffled every game.</p>
+   <div class="group"><span class="lab">Sections</span>
+     <div class="quick" id="quick">${GROUPS.map(([a,l],k)=>`<button data-k="${k}" aria-pressed="${same(l)}">${a}</button>`).join("")}</div>
+     <div class="seg mods" id="mods">${Object.entries(MODS).map(([k,v])=>{const p=modPct(pr,k);return `<button data-v="${k}" aria-pressed="${cfg.mods.includes(k)}"><b>${k}</b><small>${v}</small>${p===null?"":`<i>${p}%</i>`}</button>`;}).join("")}</div></div>
+   <div class="group"><span class="lab">What to practice</span><div class="seg" id="mix">
+     ${[["all","Everything","mixed together"],["vocab","Vocabulary",n.v+" terms"],["goals","Multiple choice",n.c+" questions"],["math","Quick drills",n.m?"new questions each time":"none in these sections"],["frq","Short answer",n.f+" prompts"]].map(([k,a,b])=>`<button data-v="${k}" aria-pressed="${cfg.mix===k}">${a}<small>${b}</small></button>`).join("")}</div></div>
+   <div class="group"><span class="lab">How many questions</span><div class="seg" id="len">${(cfg.mix==="frq"?[3,5,10,0]:cfg.mix==="math"?[10,20,30]:[15,30,50,0]).map(x=>`<button data-v="${x}" aria-pressed="${cfg.len===x}">${x||"All"}</button>`).join("")}</div></div>
+   <div class="row" style="margin-top:1.2em"><button class="btn big" id="start" ${have?"":"disabled"}>Start</button>
+     ${saved?`<button class="btn ghost" id="resume">Resume (question ${saved.i+1} of ${saved.deck.length})</button>`:""}${cfg.mods.length?"":`<span class="hint">Choose at least one section.</span>`}</div>
+   <div class="how">
+     <div><b>Vocabulary</b>Match each term to its meaning.</div>
+     <div><b>Multiple choice</b>Use ideas from your notes and class activities. Each question shows its study guide topic.</div>
+     <div><b>Quick drills</b>Put events in order, sort powers, and match court cases and amendments.</div>
+     <div><b>Short answer</b>Write your answer, then check it against a checklist and a sample answer.</div>
+   </div>
+   <p class="hint" style="margin-top:1em">Your progress is saved on this device only. No account needed.</p></main>`;
+  document.getElementById("quick").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.mods=GROUPS[+b.dataset.k][1].slice();renderSetup();};
+  document.getElementById("mods").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;cfg.mods=cfg.mods.includes(v)?cfg.mods.filter(x=>x!==v):[...cfg.mods,v].sort();renderSetup();};
+  document.getElementById("mix").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.mix=b.dataset.v;cfg.len={frq:3,math:10}[cfg.mix]||30;renderSetup();};
+  document.getElementById("len").onclick=e=>{const b=e.target.closest("button");if(!b)return;cfg.len=+b.dataset.v;renderSetup();};
+  document.getElementById("start").onclick=()=>start();
+  if(saved)document.getElementById("resume").onclick=()=>{S=saved;render();};
+}
+
+/* ---------- deck ---------- */
+function vocabItem(i){
+  const m=TERMS[i][0];let pool;const clash=(a,b)=>AVOID.some(p=>p.includes(TERMS[a][1])&&p.includes(TERMS[b][1]));
+  pool=TERMS.map((t,k)=>k).filter(k=>k!==i&&TERMS[k][0]===m&&!clash(i,k));
+  if(pool.length<3)pool=pool.concat(shuffle(TERMS.map((t,k)=>k).filter(k=>k!==i&&TERMS[k][0]!==m&&!clash(i,k))).slice(0,3-pool.length));
+  return {t:"v",i,mode:Math.random()<.65?"d2t":"t2d",opts:shuffle([i,...shuffle(pool).slice(0,3)])};
+}
+function mathItem(i){let x;do{x=TIME[i].f();}while(new Set(x.a).size<4);return {t:"m",i,q:x.q,a:x.a,w:x.w,opts:shuffle([0,1,2,3])};}
+function buildDeck(items){
+  return items.map(it=>it.t==="v"?vocabItem(it.i):it.t==="m"?mathItem(it.i):it.t==="c"?{t:"c",i:it.i,opts:shuffle([0,1,2,3])}:{t:"f",i:it.i});
+}
+function start(retry){
+  let items;
+  if(retry)items=shuffle(retry);
+  else{
+    const m=cfg.mods;
+    const V=shuffle(TERMS.map((t,i)=>i).filter(i=>m.includes(TERMS[i][0]))).map(i=>({t:"v",i}));
+    const C=shuffle(MC.map((q,i)=>i).filter(i=>m.includes(sec(MC[i].g)))).map(i=>({t:"c",i}));
+    const F=shuffle(FR.map((q,i)=>i).filter(i=>m.includes(sec(FR[i].g)))).map(i=>({t:"f",i}));
+    const mi=TIME.map((q,i)=>i).filter(i=>m.includes(sec(TIME[i].g))),M=[];
+    const want=cfg.mix==="math"?cfg.len:mi.length;while(mi.length&&M.length<want)M.push(...shuffle(mi).map(i=>({t:"m",i})));
+    if(cfg.mix==="math")items=M.slice(0,cfg.len);
+    else if(cfg.mix==="vocab")items=cfg.len?V.slice(0,cfg.len):V;
+    else if(cfg.mix==="goals")items=cfg.len?C.slice(0,cfg.len):C;
+    else if(cfg.mix==="frq")items=cfg.len?F.slice(0,cfg.len):F;
+    else{
+      const n=cfg.len||V.length+C.length+F.length+M.length;
+      const nf=cfg.len?Math.min(F.length,Math.max(1,Math.round(n*.1))):F.length,nm=cfg.len?Math.min(M.length,Math.round(n*.17)):M.length;
+      let nv=Math.min(V.length,Math.round((n-nf-nm)*.4)),nc=Math.min(C.length,n-nf-nm-nv);
+      nv=Math.min(V.length,n-nf-nm-nc);
+      const mcq=shuffle([...V.slice(0,nv),...C.slice(0,nc),...M.slice(0,nm)]),fr=F.slice(0,nf);
+      items=[];const gap=(mcq.length+fr.length)/Math.max(1,fr.length);let fi=0;
+      const total=mcq.length+fr.length;
+      for(let k=0;k<total;k++){if(fi<fr.length&&k>=Math.round(gap*(fi+.6)))items.push(fr[fi++]);else items.push(mcq.shift()||fr[fi++]);}
+    }
+  }
+  if(!items.length){renderSetup();return;}
+  S={screen:"q",deck:buildDeck(items),i:0,score:0,streak:0,best:0,res:[],state:"ask",pick:-1,draft:"",checks:[]};
+  render();
+}
+
+/* ---------- question views ---------- */
+function render(){save();if(S.screen==="q")renderQ();else renderResults();}
+function header(it){
+  const d=S.deck,pct=Math.round(S.i/d.length*100);
+  let chip;
+  if(it.t==="v")chip=`<span class="chip v">Vocabulary · Section ${TERMS[it.i][0]}</span>`;
+  else if(it.t==="m")chip=`<span class="chip m">Quick drill · Section ${modOf(it)}</span><div class="goal">${esc(TIME[it.i].n)}</div>`;
+  else if(it.t==="c")chip=`<span class="chip c">Study guide topic ${topic(MC[it.i].g)}</span><div class="goal">${esc(GOALS[topic(MC[it.i].g)])}</div>`;
+  else chip=`<span class="chip f">Short answer · Study guide topic ${topic(FR[it.i].g)}</span><div class="goal">${esc(GOALS[topic(FR[it.i].g)])}</div>`;
+  return `<div class="top"><div class="meta">Question ${S.i+1} of ${d.length}<small>${esc(MODS[modOf(it)])}</small></div><div class="spacer"></div><div class="score">${S.score.toLocaleString()} pts<small>${S.streak>1?S.streak+" in a row":" "}</small></div></div>
+   <div class="prog"><i style="width:${pct}%"></i></div>${chip}`;
+}
+function mcParts(it){
+  if(it.t==="v"){const T=TERMS[it.i];
+    return it.mode==="d2t"
+      ?{q:`<div class="qcard def"><span class="lbl">Which term matches this definition?</span>${esc(T[2])}</div>`,opt:k=>TERMS[it.opts[k]][1],ok:k=>it.opts[k]===it.i,long:false,why:`<b>${esc(T[1])}</b>: ${esc(T[2])}`}
+      :{q:`<div class="qcard"><span class="lbl">What does this term mean?</span>${esc(T[1])}</div>`,opt:k=>TERMS[it.opts[k]][2],ok:k=>it.opts[k]===it.i,long:true,why:`<b>${esc(T[1])}</b>: ${esc(T[2])}`};}
+  if(it.t==="m")return {q:`<div class="qcard">${esc(it.q)}</div>`,opt:k=>it.a[it.opts[k]],ok:k=>it.opts[k]===0,long:false,why:esc(it.w)};
+  const Q=MC[it.i];
+  return {q:(Q.ch?chartHTML(Q.ch):"")+`<div class="qcard">${esc(Q.q)}</div>`,opt:k=>Q.a[it.opts[k]],ok:k=>it.opts[k]===0,long:Q.a.some(x=>x.length>48),why:esc(Q.why)};
+}
+function renderQ(){
+  const it=S.deck[S.i];
+  if(it.t==="f")return renderFR(it);
+  const P=mcParts(it),done=S.state==="done",okK=[0,1,2,3].find(P.ok),got=S.pick===okK,last=S.i+1>=S.deck.length;
+  app.innerHTML=`<main class="wrap ${done?"done":""}">${header(it)}${P.q}
+   <div class="tiles ${P.long?"long":""}">${[0,1,2,3].map(k=>`<button class="tile ${COLORS[k]} ${done?(P.ok(k)?"ok":"no"):""} ${k===S.pick?"mine":""}" data-k="${k}" ${done?"disabled":""}>${SHAPES[k]}<span class="lt">${LET[k]}</span><span class="tx">${esc(P.opt(k))}</span></button>`).join("")}</div>
+   ${done?`<div class="why"><span class="${got?"y":"n"}">${got?"Correct! +100":"Not quite."}</span> ${got?"":`The answer is <b>${LET[okK]}</b>. `}${P.why}</div>`:""}
+   <div class="bar"><button class="btn ghost" id="quit">Finish early</button><span class="hint">${done?"":"Tap an answer, or press 1 to 4."}</span><div class="spacer"></div>${done?`<button class="btn big" id="next">${last?"See my results":"Next"}</button>`:""}</div></main>`;
+  app.querySelector(".tiles").onclick=e=>{const b=e.target.closest("button[data-k]");if(b&&!b.disabled)answer(+b.dataset.k);};
+  bindBar();
+}
+function answer(k){
+  if(S.state!=="ask")return;
+  const it=S.deck[S.i],P=mcParts(it),ok=P.ok(k);
+  S.pick=k;S.state="done";
+  if(ok){S.score+=100;S.streak++;S.best=Math.max(S.best,S.streak);}else S.streak=0;
+  S.res.push({t:it.t,i:it.i,m:modOf(it),earned:ok?1:0,max:1,...(it.t==="m"?{q:it.q,x:it.a[0],w:it.w}:{})});logProgress(modOf(it),ok?1:0);
+  render();
+}
+function renderFR(it){
+  const Q=FR[it.i],last=S.i+1>=S.deck.length;
+  const top=header(it)+(Q.s?`<div class="scen">${Q.s}</div>`:"")+(Q.ch?chartHTML(Q.ch):"")+`<div class="qcard">${esc(Q.q)}</div>`;
+  if(S.state==="ask"){
+    app.innerHTML=`<main class="wrap">${top}
+     <textarea id="ans" placeholder="Write your answer in complete sentences. Answer every part of the question.">${esc(S.draft)}</textarea>
+     <div class="bar"><button class="btn ghost" id="quit">Finish early</button><button class="btn ghost" id="stuck">I'm stuck, show me</button><div class="spacer"></div><button class="btn big" id="check">Check my answer</button></div></main>`;
+    const ta=document.getElementById("ans");
+    ta.oninput=()=>{S.draft=ta.value;save();};
+    document.getElementById("check").onclick=()=>{if(!S.draft.trim()){ta.focus();ta.placeholder="Write something first, even a sentence or two. Or tap “I'm stuck” to see what a full answer looks like.";return;}S.state="grade";S.checks=Q.pts.map(()=>false);render();};
+    document.getElementById("stuck").onclick=()=>{S.state="grade";S.checks=Q.pts.map(()=>false);render();};
+    bindBar();return;
+  }
+  const graded=S.state==="done",have=S.checks.filter(Boolean).length;
+  app.innerHTML=`<main class="wrap">${top}
+   ${S.draft.trim()?`<div class="yours"><b>Your answer</b>${esc(S.draft)}</div>`:`<div class="yours"><b>Your answer</b><i>(left blank)</i></div>`}
+   <div class="rubric"><h3>${graded?"Your score":"Check what your answer does. A full-credit answer would:"}</h3>
+     ${Q.pts.map((p,k)=>`<label><input type="checkbox" data-k="${k}" ${S.checks[k]?"checked":""} ${graded||!S.draft.trim()?"disabled":""}><span>${esc(p)}</span></label>`).join("")}</div>
+   <div class="model"><h3>Sample full-credit answer</h3>${esc(Q.model)}</div>
+   ${graded?`<div class="why"><span class="${have===Q.pts.length?"y":"n"}">${have} of ${Q.pts.length} points (+${have*100})</span> ${have===Q.pts.length?"Full credit. Nice work.":"Compare your answer with the sample, and notice what the missing points ask for. This prompt goes on your study list."}</div>`:""}
+   <div class="bar"><button class="btn ghost" id="quit">Finish early</button><div class="spacer"></div>
+     ${graded?`<button class="btn big" id="next">${last?"See my results":"Next"}</button>`:`<button class="btn big" id="score">Score it: ${have} of ${Q.pts.length} points</button>`}</div></main>`;
+  app.querySelectorAll(".rubric input").forEach(cb=>cb.onchange=()=>{S.checks[+cb.dataset.k]=cb.checked;const b=document.getElementById("score");if(b)b.textContent=`Score it: ${S.checks.filter(Boolean).length} of ${Q.pts.length} points`;save();});
+  const sc=document.getElementById("score");
+  if(sc)sc.onclick=()=>{const h=S.checks.filter(Boolean).length;S.score+=h*100;if(h===Q.pts.length){S.streak++;S.best=Math.max(S.best,S.streak);}else S.streak=0;S.res.push({t:"f",i:it.i,m:modOf(it),earned:h,max:Q.pts.length});logProgress(modOf(it),h/Q.pts.length);S.state="done";render();};
+  bindBar();
+}
+function bindBar(){
+  const q=document.getElementById("quit");if(q)q.onclick=()=>{S.screen="results";render();};
+  const n=document.getElementById("next");if(n){n.onclick=next;n.focus({preventScroll:true});}
+}
+function next(){
+  if(S.i+1>=S.deck.length){S.screen="results";render();return;}
+  S.i++;S.state="ask";S.pick=-1;S.draft="";S.checks=[];render();window.scrollTo({top:0});
+}
+
+/* ---------- results ---------- */
+function renderResults(){
+  clearSaved();
+  const R=S.res,sum=(f,arr=R)=>arr.reduce((a,r)=>a+f(r),0);
+  const by=t=>R.filter(r=>r.t===t),pct=(a,b)=>b?Math.round(a/b*100):0;
+  const tot=sum(r=>r.earned/r.max),overall=pct(tot,R.length);
+  const v=by("v"),c=by("c"),mt=by("m"),f=by("f");
+  const mods=Object.keys(MODS).filter(k=>R.some(r=>r.m===k)).map(k=>{const rs=R.filter(r=>r.m===k);return [k,pct(sum(r=>r.earned/r.max,rs),rs.length),rs.length];});
+  const missed=R.filter(r=>r.earned<r.max);
+  const weak=mods.filter(m=>m[1]<70).map(m=>m[0]);
+  const item=r=>{if(r.t==="v"){const T=TERMS[r.i];return `<li><span>Vocabulary · ${T[0]}</span><em>${esc(T[1])}</em>: ${esc(T[2])}</li>`;}
+    if(r.t==="c"){const Q=MC[r.i];return `<li><span>Section ${sec(Q.g)} · Study guide topic ${topic(Q.g)}</span>${esc(Q.q)} <em>${esc(Q.a[0])}</em></li>`;}
+    if(r.t==="m")return `<li><span>Quick drill · ${esc(TIME[r.i].n)}</span>${esc(r.q)} <em>${esc(r.x)}</em><br>${esc(r.w)}</li>`;
+    const Q=FR[r.i];return `<li><span>Short answer · Section ${sec(Q.g)} · ${r.earned} of ${r.max} points</span>${esc(Q.q)}<br><em>Sample answer:</em> ${esc(Q.model)}</li>`;};
+  app.innerHTML=`<main class="wrap res">
+   <h2>Your results</h2>
+   ${R.length?`<div class="pct">${overall}%<span> overall</span></div>
+   <div class="tally">
+     ${v.length?`<div><b>${sum(r=>r.earned,v)} / ${v.length}</b>Vocabulary</div>`:""}
+     ${c.length?`<div><b>${sum(r=>r.earned,c)} / ${c.length}</b>Multiple choice</div>`:""}
+     ${mt.length?`<div><b>${sum(r=>r.earned,mt)} / ${mt.length}</b>Quick drills</div>`:""}
+     ${f.length?`<div><b>${sum(r=>r.earned,f)} / ${sum(r=>r.max,f)}</b>Short-answer points</div>`:""}
+     <div><b>${S.score.toLocaleString()}</b>Points · best streak ${S.best}</div>
+   </div>
+   <h3 style="margin:.4em 0 .2em">By section</h3>
+   <div class="mbars">${mods.map(([k,p,n])=>`<div class="mb"><span>${k} ${esc(MODS[k])}</span><span class="tr"><i style="width:${Math.max(3,p)}%;background:${p>=80?"var(--good)":p>=60?"#D9A21B":"var(--bad)"}"></i></span><span class="pc">${p}%</span></div>`).join("")}</div>
+   <p class="hint" style="font-size:1.05rem">${weak.length?`Spend extra time on Section${weak.length>1?"s":""} ${weak.join(", ")}: reread ${weak.length>1?"those sections":"that section"} and your guided notes, then retry the questions you missed.`:"Every section is at 70% or higher. Try a longer round or the short-answer practice to lock it in."}</p>`:`<p class="hint">You didn't answer any questions this time.</p>`}
+   <div class="row" style="margin:1em 0">${missed.length?`<button class="btn big" id="retry">Retry the ${missed.length} I missed</button>`:""}<button class="btn ${missed.length?"ghost":"big"}" id="again">New game</button>${HOME?`<a class="btn ghost" href="civics.html">All civics games</a>`:""}</div>
+   ${missed.length?`<div class="study"><h3>Study these</h3><ol>${missed.map(item).join("")}</ol></div>`:""}
+  </main>`;
+  const rt=document.getElementById("retry");if(rt)rt.onclick=()=>start(missed.map(r=>({t:r.t,i:r.i})));
+  document.getElementById("again").onclick=()=>{S=null;renderSetup();window.scrollTo({top:0});};
+  window.scrollTo({top:0});
+}
+
+document.addEventListener("keydown",e=>{
+  if(!S||S.screen!=="q"||e.target.tagName==="TEXTAREA")return;
+  const it=S.deck[S.i];
+  if(it.t!=="f"&&S.state==="ask"&&/^[1-4]$/.test(e.key)){answer(+e.key-1);return;}
+  if(e.key==="Enter"&&S.state==="done"&&e.target.tagName!=="BUTTON"){e.preventDefault();next();}
+});
+
+window.claude?.hot?.snapshot?.(()=>S?{S}:{});
+const boot=data=>{if(data&&data.S){S=data.S;render();}else renderSetup();};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
